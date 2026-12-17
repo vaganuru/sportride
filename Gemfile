@@ -9,6 +9,7 @@ gem "sqlite3", ">= 2.1"         # development and test database
 gem "puma", ">= 5.0"
 gem "bcrypt", "~> 3.1.7"        # has_secure_password
 gem "bootsnap", require: false
+gem "json", "~> 2.9"            # json 3.x drops options Rails 8.0's JSON encoder still passes
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 # Frontend: Hotwire + React islands bundled by esbuild, Tailwind via npm
