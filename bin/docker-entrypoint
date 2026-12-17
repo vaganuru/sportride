@@ -4,6 +4,8 @@
 # before starting the Rails server.
 if [ "$1" == "./bin/rails" ] && [ "$2" == "server" ]; then
   ./bin/rails db:prepare
+  # Create/update the admin from ADMIN_EMAIL / ADMIN_PASSWORD (Render env vars).
+  ./bin/rails admin:ensure || true
 fi
 
 exec "${@}"

@@ -13,6 +13,10 @@ services:
     envVars:
       - key: DATABASE_URL
         sync: false # you enter this in the Render dashboard (Neon connection string)
+      - key: ADMIN_EMAIL
+        value: KSK@thumpnation.in
+      - key: ADMIN_PASSWORD
+        sync: false # you enter this in the Render dashboard (8+ characters)
       - key: SECRET_KEY_BASE
         generateValue: true # Render creates a random secret
       - key: PORT
