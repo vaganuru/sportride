@@ -49,7 +49,23 @@ class MapsAndAdminTest < ActionDispatch::IntegrationTest
     delete session_path
     sign_in_as users(:alex)
     get admin_users_path
-    assert_redirected_to root_path
+    assert_response :forbidden
+  end
+
+  test "admin sign-in lives at /admin" do
+    get admin_root_path
+    assert_response :success
+    assert_match "Admin sign in", response.body
+
+    post admin_session_path, params: { email_address: users(:alex).email_address, password: "password123" }
+    assert_redirected_to admin_root_path
+    follow_redirect!
+    assert_match "Admin sign in", response.body
+
+    post admin_session_path, params: { email_address: users(:organizer).email_address, password: "password123" }
+    assert_redirected_to admin_root_url
+    follow_redirect!
+    assert_match "Waiting for a decision", response.body
   end
 
   test "suspended riders are signed out and cannot sign in" do

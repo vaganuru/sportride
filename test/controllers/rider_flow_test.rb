@@ -56,6 +56,7 @@ class RiderFlowTest < ActionDispatch::IntegrationTest
   test "riders cannot open the organizer area" do
     sign_in_as users(:alex)
     get admin_rides_path
-    assert_redirected_to root_path
+    assert_response :forbidden
+    assert_match "Admin sign in", response.body
   end
 end

@@ -14,6 +14,8 @@ Rails.application.routes.draw do
   # Organizer area
   namespace :admin do
     root "dashboard#show"
+    # Admin sign-in lives at /admin itself: signed-out visitors see the form there.
+    resource :session, only: :create
     resources :rides do
       resources :ride_requests, only: %i[index update]
     end
