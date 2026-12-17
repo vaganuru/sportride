@@ -2,7 +2,7 @@
 # Production image for ThumpNation (runs on Cloudflare Containers or any Docker host).
 # Cloudflare Containers need linux/amd64.
 
-ARG RUBY_VERSION=3.3.6
+ARG RUBY_VERSION=3.3.14
 FROM --platform=linux/amd64 docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
 WORKDIR /rails

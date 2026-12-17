@@ -3,7 +3,7 @@ source "https://rubygems.org"
 ruby ">= 3.2.0"
 
 # Core
-gem "rails", "~> 8.0.1"
+gem "rails", "~> 8.1.0"
 gem "propshaft"                 # asset pipeline
 gem "sqlite3", ">= 2.1"         # development and test database
 gem "puma", ">= 5.0"
