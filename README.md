@@ -49,7 +49,19 @@ Reset the demo data at any time with `bin/rails db:seed:replant`.
 > If `bundle install` complains about `pg` on your laptop, run
 > `bundle config set --local without production` first (Postgres is only used in production).
 
-## Deploy to Cloudflare (Containers + PostgreSQL)
+## Deploy to Render (free)
+
+`render.yaml` defines a free Docker web service in Frankfurt.
+
+1. Create a free PostgreSQL database on [Neon](https://neon.tech) and copy its connection string
+   (with `?sslmode=require`).
+2. In Render: **New → Blueprint**, pick this GitHub repo, and paste the Neon string when asked
+   for `DATABASE_URL`. Render generates `SECRET_KEY_BASE` itself.
+3. Wait for the build (first one takes ~5–10 min). Open the `*.onrender.com` URL.
+
+Free services sleep after 15 minutes without traffic; the next visit takes about a minute.
+
+## Deploy to Cloudflare (Containers + PostgreSQL; needs the Workers Paid plan)
 
 How it works: a small Worker (`cloudflare/src/index.ts`) receives every request and forwards
 it to a Cloudflare Container running the Rails Docker image (`Dockerfile`). The container

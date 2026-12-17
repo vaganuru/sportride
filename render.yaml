@@ -1,0 +1,21 @@
+# Render Blueprint: free Docker web service in Frankfurt.
+# Database: external PostgreSQL (Neon) via DATABASE_URL.
+services:
+  - type: web
+    name: sportride
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false # you enter this in the Render dashboard (Neon connection string)
+      - key: SECRET_KEY_BASE
+        generateValue: true # Render creates a random secret
+      - key: PORT
+        value: "8080"
+      - key: RAILS_LOG_LEVEL
+        value: info
