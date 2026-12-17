@@ -1,5 +1,5 @@
 {
-  "name": "sportride-cloudflare",
+  "name": "thumpnation-cloudflare",
   "private": true,
   "scripts": {
     "deploy": "wrangler deploy",

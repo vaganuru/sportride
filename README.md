@@ -1,6 +1,6 @@
-# SportRide — Rider Membership & Organized Rides (MVP)
+# ThumpNation — Rider Membership & Organized Rides (MVP)
 
-Capstone prototype for the SportRide charter (Jira project **SMR**, Sprint 1).
+Capstone prototype for the ThumpNation charter (Jira project **SMR**, Sprint 1).
 Riders become members, browse organization-announced spring/summer rides, and
 request a place, bringing their own bike or requesting a rental bike and limited
 gear (helmet, jacket, toolkit). Organizers announce rides, manage rental stock and
@@ -71,7 +71,7 @@ and stops after 30 minutes without traffic. Data lives in an external PostgreSQL
 **1. Create a PostgreSQL database.** Cloudflare doesn't host Postgres, so use
 [Neon](https://neon.tech) or [Supabase](https://supabase.com) (both have free tiers).
 Copy the connection string, e.g.
-`postgres://USER:PASSWORD@HOST/sportride?sslmode=require`.
+`postgres://USER:PASSWORD@HOST/thumpnation?sslmode=require`.
 If you use a connection *pooler* URL (PgBouncer, transaction mode), also set
 `DB_PREPARED_STATEMENTS=false` in the Dockerfile `ENV` or in the Worker's env list.
 
@@ -92,11 +92,11 @@ npx wrangler deploy                        # builds the Docker image, pushes it,
 Open the `*.workers.dev` URL Wrangler prints. The first request takes up to a minute
 while the container boots; later requests are fast.
 
-**4. Custom domain (optional).** In the Cloudflare dashboard: Workers & Pages → sportride →
+**4. Custom domain (optional).** In the Cloudflare dashboard: Workers & Pages → thumpnation →
 Settings → Domains & Routes. Then set `"APP_HOST": "your.domain"` under `vars` in
 `cloudflare/wrangler.jsonc` and deploy again.
 
-**Deploy on every push (optional).** Workers & Pages → sportride → Settings → Builds →
+**Deploy on every push (optional).** Workers & Pages → thumpnation → Settings → Builds →
 connect this GitHub repo, root directory `cloudflare`, deploy command `npx wrangler deploy`,
 and add the same two secrets.
 

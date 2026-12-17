@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Production image for SportRide (runs on Cloudflare Containers or any Docker host).
+# Production image for ThumpNation (runs on Cloudflare Containers or any Docker host).
 # Cloudflare Containers need linux/amd64.
 
 ARG RUBY_VERSION=3.3.6

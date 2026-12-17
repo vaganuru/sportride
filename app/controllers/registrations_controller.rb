@@ -10,7 +10,7 @@ class RegistrationsController < ApplicationController
     if @user.save
       start_new_session_for @user
       redirect_to after_authentication_url,
-                  notice: "Welcome to SportRide, #{@user.first_name}! Your membership is active."
+                  notice: "Welcome to ThumpNation, #{@user.first_name}! Your membership is active."
     else
       render :new, status: :unprocessable_entity
     end

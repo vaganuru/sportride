@@ -16,7 +16,7 @@ const BOOT_TIMEOUT_S = 90; // Rails boot + db:prepare
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// One Durable Object owns one container running the SportRide Rails image (../Dockerfile).
+// One Durable Object owns one container running the ThumpNation Rails image (../Dockerfile).
 export class RailsContainer extends DurableObject<Env> {
   private ready: Promise<void> | null = null;
 
@@ -71,7 +71,7 @@ export class RailsContainer extends DurableObject<Env> {
       await this.ready;
     } catch (error) {
       console.error(error);
-      return new Response("SportRide is starting up. Please refresh in a few seconds.", {
+      return new Response("ThumpNation is starting up. Please refresh in a few seconds.", {
         status: 503,
         headers: { "retry-after": "5" },
       });

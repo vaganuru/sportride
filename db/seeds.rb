@@ -2,7 +2,7 @@
 # Every rider, ride, route, price and inventory number below is invented.
 # No real booking, rental stock or insurance arrangement is represented.
 
-puts "Seeding SportRide DEMO DATA..."
+puts "Seeding ThumpNation DEMO DATA..."
 
 RideRequest.suppressing_turbo_broadcasts do
   ActiveRecord::Base.transaction do

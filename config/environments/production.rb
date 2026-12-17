@@ -30,7 +30,7 @@ Rails.application.configure do
   config.active_record.dump_schema_after_migration = false
   config.active_record.attributes_for_inspect = [ :id ]
 
-  # Optional: restrict accepted hosts, e.g. APP_HOST=sportride.example.com
+  # Optional: restrict accepted hosts, e.g. APP_HOST=thumpnation.example.com
   if ENV["APP_HOST"].present?
     config.hosts << ENV["APP_HOST"]
     config.hosts << "localhost" # container health check

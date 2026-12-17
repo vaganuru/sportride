@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html class="h-full bg-gray-50">
   <head>
-    <title><%= content_for(:title).presence || "SportRide — Organized rides" %></title>
+    <title><%= content_for(:title).presence || "ThumpNation — Organized rides" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -18,7 +18,7 @@
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <div class="flex items-center gap-1">
           <%= link_to root_path, class: "mr-4 flex items-center gap-2 text-lg font-extrabold text-white" do %>
-            <span aria-hidden="true">🏍️</span> SportRide
+            <span aria-hidden="true">🏍️</span> ThumpNation
           <% end %>
           <%= nav_link "Rides", rides_path %>
           <%= nav_link "Responsibilities", responsibilities_path %>
@@ -48,7 +48,7 @@
     </main>
 
     <footer class="mx-auto max-w-6xl px-4 pb-10 text-xs text-gray-500">
-      SportRide capstone prototype. A ride request is not a confirmed booking until the organizer confirms it.
+      ThumpNation capstone prototype. A ride request is not a confirmed booking until the organizer confirms it.
       No payment is taken in this prototype.
     </footer>
   </body>
