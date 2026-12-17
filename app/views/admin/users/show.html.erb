@@ -25,7 +25,7 @@
           <%= f.label :role, "Change role", class: "label" %>
           <%= f.select :role, User.roles.keys.map { |r| [ r.humanize, r ] }, {}, class: "input" %>
         </div>
-        <%= f.submit "Save", class: "btn-secondary" %>
+        <%= f.button "Save role", class: "btn-secondary" %>
       <% end %>
 
       <div class="mt-4">

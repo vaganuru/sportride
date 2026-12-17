@@ -6,6 +6,7 @@
               data: { controller: "map",
                       map_rides_value: data.to_json,
                       map_detail_value: local_assigns.fetch(:detail, false) } do %>
-    <p class="p-4 text-sm text-gray-500">Loading map…</p>
+    <div class="skeleton h-full w-full rounded-none" aria-hidden="true"></div>
+    <span class="sr-only">Loading map</span>
   <% end %>
 <% end %>

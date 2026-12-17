@@ -14,7 +14,7 @@
        [ "Upcoming rides", @stats[:upcoming_rides], "#{@stats[:draft_rides]} drafts", admin_rides_path ],
        [ "Waiting for a decision", @stats[:pending], "#{@stats[:waitlisted]} on waitlists", admin_rides_path ],
        [ "Confirmed seats", @stats[:confirmed], "on upcoming rides", admin_rides_path ] ].each do |label, value, sub, path| %>
-    <%= link_to path, class: "card block hover:shadow-md" do %>
+    <%= link_to path, class: "card-link" do %>
       <p class="text-sm text-gray-500"><%= label %></p>
       <p class="mt-1 text-3xl font-extrabold text-gray-900"><%= number_with_delimiter(value) %></p>
       <p class="mt-1 text-xs text-gray-500"><%= sub %></p>

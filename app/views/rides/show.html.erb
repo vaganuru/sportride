@@ -63,7 +63,12 @@
               responsibilitiesUrl: responsibilities_path
             }.to_json
           } do %>
-        <p class="text-sm text-gray-500">Loading booking options…</p>
+        <div class="space-y-3" aria-hidden="true">
+          <div class="skeleton h-5 w-2/3"></div><div class="skeleton h-4 w-1/2"></div>
+          <div class="grid grid-cols-2 gap-2"><div class="skeleton h-14"></div><div class="skeleton h-14"></div></div>
+          <div class="skeleton h-10"></div>
+        </div>
+        <span class="sr-only">Loading booking options</span>
       <% end %>
     <% else %>
       <div class="card">

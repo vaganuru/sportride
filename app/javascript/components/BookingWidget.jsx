@@ -39,7 +39,15 @@ export default function BookingWidget({ availabilityUrl, formAction, csrfToken, 
   }, [data])
 
   if (loadError) return <p className="text-sm text-red-700">{loadError}</p>
-  if (!data) return <p className="text-sm text-gray-500">Loading booking options…</p>
+  if (!data)
+    return (
+      <div className="space-y-3" aria-busy="true" aria-label="Loading booking options">
+        <div className="skeleton h-5 w-2/3" />
+        <div className="skeleton h-4 w-1/2" />
+        <div className="grid grid-cols-2 gap-2"><div className="skeleton h-14" /><div className="skeleton h-14" /></div>
+        <div className="skeleton h-10" />
+      </div>
+    )
 
   const gearIds = Object.values(gearByKind).filter(Boolean)
   const availableBikes = data.bikes.filter((bike) => bike.remaining > 0)
@@ -78,8 +86,10 @@ export default function BookingWidget({ availabilityUrl, formAction, csrfToken, 
           ].map(([value, label]) => (
             <label
               key={value}
-              className={`cursor-pointer rounded-lg border p-3 text-sm font-medium ${
-                bikeChoice === value ? "border-brand-500 bg-brand-50 text-brand-700" : "border-gray-300"
+              className={`cursor-pointer rounded-lg border p-3 text-sm font-medium transition duration-200 ease-out active:scale-[0.97] ${
+                bikeChoice === value
+                  ? "border-brand-500 bg-brand-50 text-brand-700 shadow-sm ring-2 ring-brand-500/20"
+                  : "border-gray-300 hover:border-brand-300 hover:bg-gray-50"
               }`}
             >
               <input
@@ -98,9 +108,14 @@ export default function BookingWidget({ availabilityUrl, formAction, csrfToken, 
         </div>
 
         {bikeChoice === "rental" && (
-          <div className="mt-3 space-y-2">
+          <div className="mt-3 space-y-2" style={{ animation: "toast-in 260ms var(--ease-out) both" }}>
             {data.bikes.map((bike) => (
-              <label key={bike.id} className="flex items-center justify-between rounded-lg border border-gray-200 p-3 text-sm">
+              <label
+                key={bike.id}
+                className={`flex items-center justify-between rounded-lg border p-3 text-sm transition duration-200 ease-out ${
+                  String(bikeId) === String(bike.id) ? "border-brand-500 bg-brand-50" : "border-gray-200 hover:border-gray-300"
+                } ${bike.remaining === 0 ? "opacity-60" : "cursor-pointer"}`}
+              >
                 <span className="flex items-center gap-2">
                   <input
                     type="radio"

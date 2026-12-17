@@ -1,8 +1,19 @@
-<div id="flash" class="space-y-2">
+<%# Toasts: slide in, dismiss themselves (notices 5 s, alerts 9 s), or close with × / Esc %>
+<div id="flash" class="pointer-events-none fixed inset-x-4 top-4 z-[1000] flex flex-col items-end gap-2 sm:left-auto sm:right-6">
   <% if notice.present? %>
-    <div class="mb-6 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-800 ring-1 ring-green-200" role="status"><%= notice %></div>
+    <div class="toast bg-white text-gray-800 ring-green-200" role="status"
+         data-controller="toast" data-toast-delay-value="5000">
+      <span class="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-green-100 text-green-700" aria-hidden="true">✓</span>
+      <p class="flex-1"><%= notice %></p>
+      <button type="button" class="-m-1 rounded p-1 text-gray-400 hover:text-gray-700" data-action="toast#dismiss" aria-label="Dismiss">×</button>
+    </div>
   <% end %>
   <% if alert.present? %>
-    <div class="mb-6 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800 ring-1 ring-red-200" role="alert"><%= alert %></div>
+    <div class="toast bg-white text-gray-800 ring-red-200" role="alert"
+         data-controller="toast" data-toast-delay-value="9000">
+      <span class="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-red-100 text-red-700" aria-hidden="true">!</span>
+      <p class="flex-1"><%= alert %></p>
+      <button type="button" class="-m-1 rounded p-1 text-gray-400 hover:text-gray-700" data-action="toast#dismiss" aria-label="Dismiss">×</button>
+    </div>
   <% end %>
 </div>

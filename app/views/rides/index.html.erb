@@ -37,7 +37,7 @@
 <% if @rides.any? %>
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     <% @rides.each do |ride| %>
-      <%= link_to ride_path(ride), class: "card block transition hover:-translate-y-0.5 hover:shadow-md" do %>
+      <%= link_to ride_path(ride), class: "card-link" do %>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="flex gap-1">
             <span class="badge bg-gray-100 text-gray-700"><%= region_label(ride.region) %></span>
@@ -47,6 +47,8 @@
             <%= status_badge "cancelled" %>
           <% elsif ride.full? %>
             <span class="badge bg-blue-100 text-blue-800">Full · waitlist</span>
+          <% elsif ride.seats_left <= 2 %>
+            <span class="badge bg-amber-100 text-amber-800"><span class="pulse-dot" aria-hidden="true"></span>Only <%= pluralize(ride.seats_left, "seat") %> left</span>
           <% else %>
             <span class="badge bg-green-100 text-green-800"><%= ride.seats_left %> of <%= ride.capacity %> seats left</span>
           <% end %>

@@ -79,7 +79,7 @@
     <div class="mt-1 max-h-40 overflow-y-auto" data-map-picker-target="results"></div>
 
     <div class="relative z-0 mt-3 h-96 overflow-hidden rounded-xl ring-1 ring-gray-200" data-map-picker-target="map">
-      <p class="p-4 text-sm text-gray-500">Loading map…</p>
+      <div class="skeleton h-full w-full rounded-none" aria-hidden="true"></div>
     </div>
 
     <%= form.hidden_field :origin_lat, data: { map_picker_target: "originLat" } %>
@@ -90,7 +90,7 @@
   </fieldset>
 
   <div class="flex items-center gap-3">
-    <%= form.submit "Save ride", class: "btn-primary" %>
+    <%= form.button "Save ride", class: "btn-primary" %>
     <%= link_to "Cancel", admin_rides_path, class: "btn-secondary" %>
   </div>
 <% end %>
