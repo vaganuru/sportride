@@ -18,6 +18,8 @@ test:
 production:
   adapter: postgresql
   encoding: unicode
-  url: <%= ENV["DATABASE_URL"] %>
+  # Neon: use the direct endpoint, not "-pooler" (PgBouncer transaction mode breaks
+  # Rails migration locks and Action Cable's LISTEN/NOTIFY).
+  url: <%= ENV["DATABASE_URL"].to_s.strip.sub("-pooler.", ".") %>
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   prepared_statements: <%= ENV.fetch("DB_PREPARED_STATEMENTS", "true") %>
