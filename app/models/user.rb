@@ -23,8 +23,30 @@ class User < ApplicationRecord
   before_validation :record_consent, on: :create
   validate :consent_given, on: :create
 
+  scope :active, -> { where(suspended_at: nil) }
+  scope :search, ->(q) {
+    term = "%#{sanitize_sql_like(q.to_s.strip.downcase)}%"
+    where("LOWER(name) LIKE :t OR LOWER(email_address) LIKE :t", t: term)
+  }
+
   def first_name
     name.to_s.split.first
+  end
+
+  def suspended?
+    suspended_at.present?
+  end
+
+  # Blocks sign-in and ends every open session.
+  def suspend!
+    transaction do
+      update!(suspended_at: Time.current)
+      sessions.destroy_all
+    end
+  end
+
+  def reactivate!
+    update!(suspended_at: nil)
   end
 
   private

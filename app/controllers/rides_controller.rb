@@ -3,8 +3,18 @@ class RidesController < ApplicationController
 
   def index
     @season = params[:season].presence_in(Ride.seasons.keys)
-    @rides = Ride.published.upcoming
-    @rides = @rides.where(season: @season) if @season
+    @region = params[:region].presence_in(Ride.regions.keys)
+    @near = near_point
+
+    rides = Ride.published.upcoming
+    rides = rides.where(season: @season) if @season
+    rides = rides.where(region: @region) if @region
+    @rides = rides.to_a
+
+    if @near
+      # Rides near me: nearest start points first; rides without a map location last.
+      @rides = @rides.sort_by { |ride| ride.distance_km_from(*@near) || Float::INFINITY }
+    end
   end
 
   def show
@@ -17,4 +27,12 @@ class RidesController < ApplicationController
     ride = Ride.published.find(params[:id])
     render json: ride.availability_payload
   end
+
+  private
+    # Browser location sent by the "Rides near me" button; never stored.
+    def near_point
+      lat = Float(params[:lat], exception: false)
+      lng = Float(params[:lng], exception: false)
+      [ lat, lng ] if Geo.valid_point?(lat, lng)
+    end
 end

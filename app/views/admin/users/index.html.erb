@@ -1,0 +1,50 @@
+<% content_for :title, "Users · Admin" %>
+<%= render "admin/nav" %>
+
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-extrabold">Users</h1>
+    <p class="text-gray-600">Search members, change roles and suspend accounts.</p>
+  </div>
+  <%= form_with url: admin_users_path, method: :get, class: "flex flex-wrap gap-2", data: { turbo_frame: "_top" } do |f| %>
+    <%= f.search_field :q, value: @query, placeholder: "Name or email", class: "rounded-lg border-gray-300 text-sm" %>
+    <%= f.select :role, [ [ "All roles", "" ] ] + User.roles.keys.map { |r| [ r.humanize, r ] }, { selected: @role }, class: "rounded-lg border-gray-300 text-sm" %>
+    <%= f.submit "Search", class: "btn-secondary", name: nil %>
+  <% end %>
+</div>
+
+<div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-gray-200">
+  <table class="min-w-full divide-y divide-gray-200 text-sm">
+    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-500">
+      <tr>
+        <th class="px-4 py-3">Name</th>
+        <th class="px-4 py-3">Email</th>
+        <th class="px-4 py-3">Role</th>
+        <th class="px-4 py-3">Experience</th>
+        <th class="px-4 py-3">Status</th>
+        <th class="px-4 py-3">Joined</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      <% @users.each do |user| %>
+        <tr>
+          <td class="px-4 py-3 font-semibold"><%= link_to user.name, admin_user_path(user), class: "hover:underline" %></td>
+          <td class="px-4 py-3 text-gray-600"><%= user.email_address %></td>
+          <td class="px-4 py-3"><%= user.role.humanize %></td>
+          <td class="px-4 py-3"><%= user.experience_level.humanize %></td>
+          <td class="px-4 py-3">
+            <% if user.suspended? %>
+              <span class="badge bg-red-100 text-red-800">Suspended</span>
+            <% else %>
+              <span class="badge bg-green-100 text-green-800">Active</span>
+            <% end %>
+          </td>
+          <td class="px-4 py-3 text-gray-500"><%= l(user.created_at.to_date, format: :long) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @users.empty? %>
+    <p class="p-6 text-center text-sm text-gray-500">No users match this search.</p>
+  <% end %>
+</div>

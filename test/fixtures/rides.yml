@@ -7,6 +7,29 @@ lakes:
   capacity: 2
   price_cents: 4500
   status: announced
+  region: europe
+  currency: EUR
+  origin_lat: 48.1374
+  origin_lng: 11.5755
+  destination_lat: 47.712
+  destination_lng: 11.758
+  route_points: [[47.999, 11.341]]
+
+leh:
+  title: Manali to Leh
+  origin: Manali
+  destination: Leh
+  starts_at: <%= 4.months.from_now.to_fs(:db) %>
+  season: summer
+  capacity: 10
+  price_cents: 4500000
+  status: announced
+  region: india
+  currency: INR
+  origin_lat: 32.2432
+  origin_lng: 77.1892
+  destination_lat: 34.1526
+  destination_lng: 77.5771
 
 draft:
   title: Draft Ride

@@ -1,0 +1,13 @@
+<% section = controller_name %>
+<nav class="mb-6 flex flex-wrap items-center gap-1 rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-gray-200" aria-label="Admin">
+  <span class="px-3 text-xs font-bold uppercase tracking-wide text-gray-400">Admin</span>
+  <% [ [ "Dashboard", admin_root_path, %w[dashboard] ],
+       [ "Rides & requests", admin_rides_path, %w[rides ride_requests] ],
+       [ "Users", admin_users_path, %w[users] ],
+       [ "Rental stock", admin_rental_items_path, %w[rental_items] ] ].each do |label, path, sections| %>
+    <%= link_to label, path,
+          class: [ "rounded-lg px-3 py-1.5 text-sm font-medium",
+                   sections.include?(section) ? "bg-gray-900 text-white" : "text-gray-700 hover:bg-gray-100" ],
+          aria: { current: sections.include?(section) ? "page" : nil } %>
+  <% end %>
+</nav>

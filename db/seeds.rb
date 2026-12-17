@@ -1,6 +1,7 @@
 # DEMONSTRATION DATA — FICTIONAL SAMPLE DATA ONLY.
 # Every rider, ride, route, price and inventory number below is invented.
 # No real booking, rental stock or insurance arrangement is represented.
+require_relative "demo_rides"
 
 puts "Seeding ThumpNation DEMO DATA..."
 
@@ -53,11 +54,14 @@ RideRequest.suppressing_turbo_broadcasts do
       { title: "Midsummer Night Ride", origin: "Northgate Depot", destination: "Old Mill Viewpoint",
         starts_at: Time.zone.local(year, 6, 20, 19, 0), season: "summer", capacity: 2, price: 30,
         route_description: "Short evening ride. Tiny group to demo the waitlist. (Sample route)" }
-    ].map { |attrs| Ride.create!(attrs.merge(status: "announced")) }
+    ].map { |attrs| Ride.create!(attrs.merge(status: "announced").merge(DemoRides::EUROPE.fetch(attrs[:title], {}))) }
 
     Ride.create!(title: "Autumn Preview (draft)", origin: "Harbor Lot", destination: "Pine Ridge",
                  starts_at: Time.zone.local(year, 9, 12, 9, 0), season: "summer", capacity: 8, price: 50,
-                 status: "draft", route_description: "Not yet announced. (Sample route)")
+                 status: "draft", route_description: "Not yet announced. (Sample route)",
+                 **DemoRides::EUROPE.fetch("Autumn Preview (draft)"))
+
+    DemoRides.india_attributes(year).each { |attrs| Ride.create!(attrs) }
 
     # Sample requests to show every status in the demo.
     alex, sam, robin = riders

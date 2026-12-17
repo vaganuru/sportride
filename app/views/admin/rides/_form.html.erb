@@ -7,42 +7,87 @@
   </div>
   <div class="grid gap-4 sm:grid-cols-2">
     <div>
-      <%= form.label :origin, class: "label" %>
+      <%= form.label :origin, "Start (place name)", class: "label" %>
       <%= form.text_field :origin, required: true, class: "input" %>
     </div>
     <div>
-      <%= form.label :destination, class: "label" %>
+      <%= form.label :destination, "Finish (place name)", class: "label" %>
       <%= form.text_field :destination, required: true, class: "input" %>
     </div>
   </div>
-  <div class="grid gap-4 sm:grid-cols-3">
-    <div>
+  <div class="grid gap-4 sm:grid-cols-4">
+    <div class="sm:col-span-2">
       <%= form.label :starts_at, "Date & time", class: "label" %>
       <%= form.datetime_field :starts_at, required: true, class: "input" %>
     </div>
     <div>
+      <%= form.label :region, class: "label" %>
+      <%= form.select :region, Ride.regions.keys.map { |r| [ region_label(r), r ] }, {}, class: "input" %>
+    </div>
+    <div>
       <%= form.label :season, class: "label" %>
       <%= form.select :season, Ride.seasons.keys.map { |s| [ s.humanize, s ] }, {}, class: "input" %>
+    </div>
+  </div>
+  <div class="grid gap-4 sm:grid-cols-4">
+    <div>
+      <%= form.label :capacity, "Participant limit", class: "label" %>
+      <%= form.number_field :capacity, min: 1, required: true, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :price, "Price per ride", class: "label" %>
+      <%= form.number_field :price, min: 0, step: "0.01", required: true, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :currency, class: "label" %>
+      <%= form.select :currency, Ride::CURRENCIES.map { |c| [ "#{ApplicationHelper::CURRENCY_UNITS[c]} #{c}", c ] }, {}, class: "input" %>
     </div>
     <div>
       <%= form.label :status, class: "label" %>
       <%= form.select :status, Ride.statuses.keys.map { |s| [ s.humanize, s ] }, {}, class: "input" %>
     </div>
   </div>
-  <div class="grid gap-4 sm:grid-cols-2">
-    <div>
-      <%= form.label :capacity, "Participant limit", class: "label" %>
-      <%= form.number_field :capacity, min: 1, required: true, class: "input" %>
-    </div>
-    <div>
-      <%= form.label :price, "Price per ride (€)", class: "label" %>
-      <%= form.number_field :price, min: 0, step: "0.01", required: true, class: "input" %>
-    </div>
-  </div>
   <div>
     <%= form.label :route_description, "Route description", class: "label" %>
     <%= form.text_area :route_description, rows: 4, class: "input" %>
   </div>
+
+  <fieldset class="rounded-xl border border-gray-200 p-4" data-controller="map-picker">
+    <legend class="px-1 text-sm font-semibold text-gray-700">Route on the map</legend>
+    <p class="text-xs text-gray-500">
+      Pick a mode, then click the map. Start → Finish → any number of waypoints in riding order.
+      Map data © OpenStreetMap contributors.
+    </p>
+
+    <div class="mt-3 flex flex-wrap items-center gap-2">
+      <button type="button" class="btn-secondary !py-1 text-xs" data-map-picker-target="modeButton"
+              data-action="map-picker#setMode" data-map-picker-mode-param="start">Set start</button>
+      <button type="button" class="btn-secondary !py-1 text-xs" data-map-picker-target="modeButton"
+              data-action="map-picker#setMode" data-map-picker-mode-param="finish">Set finish</button>
+      <button type="button" class="btn-secondary !py-1 text-xs" data-map-picker-target="modeButton"
+              data-action="map-picker#setMode" data-map-picker-mode-param="waypoint">Add waypoints</button>
+      <button type="button" class="btn-secondary !py-1 text-xs" data-action="map-picker#clearWaypoints">Clear waypoints</button>
+      <button type="button" class="btn-secondary !py-1 text-xs text-red-700" data-action="map-picker#clearAll">Clear all</button>
+      <span class="text-xs text-gray-600" data-map-picker-target="summary"></span>
+    </div>
+
+    <div class="mt-3 flex gap-2">
+      <input type="search" placeholder="Find a place (e.g. Leh, Stelvio Pass)" class="input !mt-0 flex-1 text-sm"
+             data-map-picker-target="query" data-action="keydown.enter->map-picker#search">
+      <button type="button" class="btn-secondary" data-action="map-picker#search">Search</button>
+    </div>
+    <div class="mt-1 max-h-40 overflow-y-auto" data-map-picker-target="results"></div>
+
+    <div class="relative z-0 mt-3 h-96 overflow-hidden rounded-xl ring-1 ring-gray-200" data-map-picker-target="map">
+      <p class="p-4 text-sm text-gray-500">Loading map…</p>
+    </div>
+
+    <%= form.hidden_field :origin_lat, data: { map_picker_target: "originLat" } %>
+    <%= form.hidden_field :origin_lng, data: { map_picker_target: "originLng" } %>
+    <%= form.hidden_field :destination_lat, data: { map_picker_target: "destLat" } %>
+    <%= form.hidden_field :destination_lng, data: { map_picker_target: "destLng" } %>
+    <%= form.hidden_field :route_points_json, value: ride.route_points_json, data: { map_picker_target: "route" } %>
+  </fieldset>
 
   <div class="flex items-center gap-3">
     <%= form.submit "Save ride", class: "btn-primary" %>

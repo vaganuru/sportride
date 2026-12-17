@@ -1,0 +1,74 @@
+<% content_for :title, "Admin dashboard · ThumpNation" %>
+<%= render "admin/nav" %>
+
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-extrabold">Dashboard</h1>
+    <p class="text-gray-600">Platform activity across India and Europe.</p>
+  </div>
+  <%= link_to "New ride", new_admin_ride_path, class: "btn-primary" %>
+</div>
+
+<div class="grid grid-cols-2 gap-4 md:grid-cols-4">
+  <% [ [ "Riders", @stats[:riders], "#{@stats[:organizers]} organizers · #{@stats[:suspended]} suspended", admin_users_path ],
+       [ "Upcoming rides", @stats[:upcoming_rides], "#{@stats[:draft_rides]} drafts", admin_rides_path ],
+       [ "Waiting for a decision", @stats[:pending], "#{@stats[:waitlisted]} on waitlists", admin_rides_path ],
+       [ "Confirmed seats", @stats[:confirmed], "on upcoming rides", admin_rides_path ] ].each do |label, value, sub, path| %>
+    <%= link_to path, class: "card block hover:shadow-md" do %>
+      <p class="text-sm text-gray-500"><%= label %></p>
+      <p class="mt-1 text-3xl font-extrabold text-gray-900"><%= number_with_delimiter(value) %></p>
+      <p class="mt-1 text-xs text-gray-500"><%= sub %></p>
+    <% end %>
+  <% end %>
+</div>
+
+<div class="mt-6 grid gap-6 lg:grid-cols-5">
+  <section class="card lg:col-span-3">
+    <div class="flex items-center justify-between">
+      <h2 class="font-bold">Rides on the map</h2>
+      <p class="text-xs text-gray-500">
+        <% Ride.regions.each_key do |region| %>
+          <%= region_label(region) %>: <%= @rides_by_region.fetch(region, 0) %>
+        <% end %>
+        · grey = draft
+      </p>
+    </div>
+    <div class="mt-3">
+      <% if @map_rides.any?(&:mapped?) %>
+        <%= render "shared/map", rides: @map_rides, admin: true, css: "h-80", label: "Map of upcoming and draft rides" %>
+      <% else %>
+        <p class="text-sm text-gray-500">No rides have a map location yet. Set one in a ride's edit form.</p>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="card lg:col-span-2">
+    <h2 class="font-bold">Requests waiting for a decision</h2>
+    <p class="text-xs text-gray-500">Oldest first (first come, first served).</p>
+    <% if @waiting.any? %>
+      <ul class="mt-3 divide-y divide-gray-100">
+        <% @waiting.each do |request| %>
+          <li class="flex items-center justify-between gap-3 py-2 text-sm">
+            <span>
+              <span class="font-semibold"><%= request.user.name %></span>
+              <span class="block text-xs text-gray-500"><%= request.ride.title %> · <%= l(request.requested_at, format: :short) %></span>
+            </span>
+            <%= link_to "Review", admin_ride_ride_requests_path(request.ride), class: "text-sm font-semibold text-brand-600" %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="mt-3 text-sm text-gray-500">Nothing waiting. 🎉</p>
+    <% end %>
+
+    <h2 class="mt-6 font-bold">Newest members</h2>
+    <ul class="mt-2 divide-y divide-gray-100">
+      <% @new_members.each do |user| %>
+        <li class="flex items-center justify-between py-2 text-sm">
+          <%= link_to user.name, admin_user_path(user), class: "font-medium hover:underline" %>
+          <span class="text-xs text-gray-500"><%= user.role.humanize %> · <%= l(user.created_at.to_date, format: :short) %></span>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+</div>

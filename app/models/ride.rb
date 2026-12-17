@@ -1,18 +1,25 @@
 class Ride < ApplicationRecord
+  CURRENCIES = %w[EUR INR].freeze
+
   has_many :ride_requests, dependent: :destroy
 
   enum :status, { draft: "draft", announced: "announced", cancelled: "cancelled" },
        default: "draft", validate: true
   enum :season, { spring: "spring", summer: "summer" }, validate: true
+  enum :region, { india: "india", europe: "europe" }, default: "europe", validate: true
 
   validates :title, :origin, :destination, :starts_at, presence: true
   validates :capacity, numericality: { only_integer: true, greater_than: 0 }
   validates :price_cents, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
+  validates :currency, inclusion: { in: CURRENCIES }
+  validates :origin_lat, :destination_lat, numericality: { greater_than_or_equal_to: -90, less_than_or_equal_to: 90 }, allow_nil: true
+  validates :origin_lng, :destination_lng, numericality: { greater_than_or_equal_to: -180, less_than_or_equal_to: 180 }, allow_nil: true
+  validate :route_points_are_coordinates
 
   scope :upcoming, -> { where(starts_at: Time.current..).order(:starts_at) }
   scope :published, -> { where(status: %w[announced cancelled]) }
 
-  # Form field in euros; stored as integer cents.
+  # Form field in whole currency units; stored as integer cents/paise.
   def price
     price_cents && price_cents / 100.0
   end
@@ -23,6 +30,46 @@ class Ride < ApplicationRecord
     self.price_cents = nil
   end
 
+  # Hidden form field for the map picker: JSON array of [lat, lng] waypoints.
+  def route_points_json
+    Array(route_points).to_json
+  end
+
+  def route_points_json=(value)
+    parsed = value.present? ? JSON.parse(value) : []
+    self.route_points = parsed.is_a?(Array) ? parsed : []
+  rescue JSON::ParserError
+    self.route_points = :invalid
+  end
+
+  # --- map ---------------------------------------------------------------
+  def start_point
+    [ origin_lat.to_f, origin_lng.to_f ] if origin_lat.present? && origin_lng.present?
+  end
+
+  def end_point
+    [ destination_lat.to_f, destination_lng.to_f ] if destination_lat.present? && destination_lng.present?
+  end
+
+  def mapped?
+    start_point.present?
+  end
+
+  def route_line
+    [ start_point, *Array(route_points).map { |p| p.map(&:to_f) }, end_point ].compact
+  end
+
+  # Sum of straight segments between start, waypoints and end (an estimate, not road distance).
+  def route_km
+    line = route_line
+    line.size >= 2 ? Geo.path_km(line).round : nil
+  end
+
+  def distance_km_from(lat, lng)
+    Geo.km([ lat, lng ], start_point).round if mapped?
+  end
+
+  # --- seats -------------------------------------------------------------
   def confirmed_count
     ride_requests.confirmed.count
   end
@@ -54,4 +101,12 @@ class Ride < ApplicationRecord
       gear: RentalItem.gear.order(:kind, :name, :size).map { |item| item.availability_payload(self) }
     }
   end
+
+  private
+    def route_points_are_coordinates
+      points = route_points
+      valid = points.nil? || (points.is_a?(Array) && points.size <= 50 &&
+                              points.all? { |p| p.is_a?(Array) && p.size == 2 && Geo.valid_point?(*p) })
+      errors.add(:route_points, "must be a list of up to 50 map points") unless valid
+    end
 end

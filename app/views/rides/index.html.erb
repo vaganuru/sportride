@@ -1,24 +1,48 @@
 <% content_for :title, "Upcoming rides · ThumpNation" %>
+<% filters = { season: @season, region: @region, lat: @near&.first, lng: @near&.last }.compact %>
 
-<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
   <div>
-    <h1 class="text-3xl font-extrabold tracking-tight">Spring & summer rides</h1>
-    <p class="mt-1 text-gray-600">Organized group rides for sports-bike riders. Bring your own bike or request a rental.</p>
+    <h1 class="text-3xl font-extrabold tracking-tight">Rides in India & Europe</h1>
+    <p class="mt-1 text-gray-600">Organized group rides. Bring your own bike or request a rental.</p>
   </div>
-  <div class="flex gap-2 text-sm">
-    <%= link_to "All", rides_path, class: @season.nil? ? "btn-primary" : "btn-secondary" %>
-    <% Ride.seasons.each_key do |season| %>
-      <%= link_to season.humanize, rides_path(season: season), class: @season == season ? "btn-primary" : "btn-secondary" %>
+  <div data-controller="nearby" class="flex flex-col items-end gap-1">
+    <% if @near %>
+      <%= link_to "Clear location", rides_path(filters.except(:lat, :lng)), class: "btn-secondary text-sm" %>
+    <% else %>
+      <button type="button" class="btn-primary text-sm" data-action="nearby#locate" data-nearby-target="button">
+        📍 Rides near me
+      </button>
     <% end %>
+    <span class="text-xs text-gray-500" data-nearby-target="status">Your location is used once to sort rides and is not saved.</span>
   </div>
+</div>
+
+<div class="mb-6 flex flex-wrap gap-2 text-sm">
+  <%= link_to "All regions", rides_path(filters.except(:region)), class: @region.nil? ? "btn-primary" : "btn-secondary" %>
+  <% Ride.regions.each_key do |region| %>
+    <%= link_to region_label(region), rides_path(filters.merge(region: region)), class: @region == region ? "btn-primary" : "btn-secondary" %>
+  <% end %>
+  <span class="mx-2 self-center text-gray-300">|</span>
+  <%= link_to "All seasons", rides_path(filters.except(:season)), class: @season.nil? ? "btn-primary" : "btn-secondary" %>
+  <% Ride.seasons.each_key do |season| %>
+    <%= link_to season.humanize, rides_path(filters.merge(season: season)), class: @season == season ? "btn-primary" : "btn-secondary" %>
+  <% end %>
+</div>
+
+<div class="mb-8">
+  <%= render "shared/map", rides: @rides, css: "h-72 sm:h-96", label: "Map of upcoming rides" %>
 </div>
 
 <% if @rides.any? %>
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     <% @rides.each do |ride| %>
       <%= link_to ride_path(ride), class: "card block transition hover:-translate-y-0.5 hover:shadow-md" do %>
-        <div class="flex items-center justify-between">
-          <span class="badge bg-brand-100 text-brand-700"><%= ride.season.humanize %></span>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="flex gap-1">
+            <span class="badge bg-gray-100 text-gray-700"><%= region_label(ride.region) %></span>
+            <span class="badge bg-brand-100 text-brand-700"><%= ride.season.humanize %></span>
+          </span>
           <% if ride.cancelled? %>
             <%= status_badge "cancelled" %>
           <% elsif ride.full? %>
@@ -30,10 +54,13 @@
         <h2 class="mt-3 text-lg font-bold text-gray-900"><%= ride.title %></h2>
         <p class="text-sm text-gray-600"><%= ride.origin %> → <%= ride.destination %></p>
         <p class="mt-2 text-sm text-gray-700"><%= ride_time(ride.starts_at) %></p>
-        <p class="mt-3 text-xl font-bold"><%= euros(ride.price_cents) %> <span class="text-sm font-normal text-gray-500">per ride</span></p>
+        <% if @near && (km = ride.distance_km_from(*@near)) %>
+          <p class="mt-1 text-sm font-medium text-brand-700"><%= number_with_delimiter(km) %> km from you to the start</p>
+        <% end %>
+        <p class="mt-3 text-xl font-bold"><%= ride_price(ride) %> <span class="text-sm font-normal text-gray-500">per ride</span></p>
       <% end %>
     <% end %>
   </div>
 <% else %>
-  <div class="card text-center text-gray-600">No rides announced for this season yet. Check back soon.</div>
+  <div class="card text-center text-gray-600">No rides match these filters yet. Check back soon.</div>
 <% end %>

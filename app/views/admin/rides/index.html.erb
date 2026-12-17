@@ -1,9 +1,10 @@
-<% content_for :title, "Organizer · Rides" %>
+<% content_for :title, "Rides · Admin" %>
+<%= render "admin/nav" %>
 
 <div class="mb-6 flex items-center justify-between">
   <div>
-    <h1 class="text-3xl font-extrabold">Organizer: rides</h1>
-    <p class="text-gray-600">Create, announce and manage spring/summer rides.</p>
+    <h1 class="text-3xl font-extrabold">Rides & requests</h1>
+    <p class="text-gray-600">Create, announce and manage rides in India and Europe. Open a ride's requests to confirm riders.</p>
   </div>
   <%= link_to "New ride", new_admin_ride_path, class: "btn-primary" %>
 </div>
@@ -14,7 +15,9 @@
       <tr>
         <th class="px-4 py-3">Ride</th>
         <th class="px-4 py-3">Date</th>
+        <th class="px-4 py-3">Region</th>
         <th class="px-4 py-3">Status</th>
+        <th class="px-4 py-3">Map</th>
         <th class="px-4 py-3">Confirmed</th>
         <th class="px-4 py-3">Pending</th>
         <th class="px-4 py-3">Price</th>
@@ -29,10 +32,12 @@
             <p class="text-gray-500"><%= ride.origin %> → <%= ride.destination %></p>
           </td>
           <td class="px-4 py-3"><%= ride_time(ride.starts_at) %></td>
+          <td class="px-4 py-3"><%= region_label(ride.region) %></td>
           <td class="px-4 py-3"><%= status_badge(ride.status) %></td>
+          <td class="px-4 py-3"><%= ride.mapped? ? "✓" : "—" %></td>
           <td class="px-4 py-3"><%= ride.confirmed_count %> / <%= ride.capacity %></td>
           <td class="px-4 py-3"><%= ride.pending_count %></td>
-          <td class="px-4 py-3"><%= euros(ride.price_cents) %></td>
+          <td class="px-4 py-3"><%= ride_price(ride) %></td>
           <td class="px-4 py-3 text-right whitespace-nowrap">
             <%= link_to "Requests", admin_ride_ride_requests_path(ride), class: "font-semibold text-brand-600" %>
             <span class="text-gray-300">|</span>

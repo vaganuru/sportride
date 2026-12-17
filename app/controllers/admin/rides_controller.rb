@@ -46,7 +46,8 @@ module Admin
 
       def ride_params
         params.expect(ride: %i[title origin destination starts_at season route_description
-                               capacity price status])
+                               capacity price status region currency
+                               origin_lat origin_lng destination_lat destination_lng route_points_json])
       end
   end
 end

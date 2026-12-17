@@ -1,0 +1,42 @@
+import { Controller } from "@hotwired/stimulus"
+import { L, COLORS, createMap, pointMarker, ridePopup } from "../maps/leaflet_setup"
+
+// Read-only map of rides.
+//   rides:  [{ id, title, url, when, price, status, start:[lat,lng], finish:[lat,lng]|null, route:[[lat,lng],...] }]
+//   detail: true → one ride: draw start, finish and route line; false → start markers for many rides.
+export default class extends Controller {
+  static values = { rides: Array, detail: Boolean }
+
+  connect() {
+    this.map = createMap(this.element)
+    const bounds = L.latLngBounds([])
+
+    this.ridesValue.forEach((ride) => {
+      if (!ride.start) return
+      const color = ride.status === "draft" ? COLORS.draft : COLORS.start
+
+      if (this.detailValue && ride.route && ride.route.length > 1) {
+        const line = L.polyline(ride.route, { color: COLORS.route, weight: 4, opacity: 0.85 }).addTo(this.map)
+        bounds.extend(line.getBounds())
+        ride.route.slice(1, -1).forEach((p) => pointMarker(p, COLORS.waypoint, 4).addTo(this.map))
+      }
+
+      pointMarker(ride.start, color).addTo(this.map).bindPopup(ridePopup(ride))
+      bounds.extend(ride.start)
+
+      if (this.detailValue && ride.finish) {
+        pointMarker(ride.finish, COLORS.finish).addTo(this.map).bindTooltip("Finish")
+        bounds.extend(ride.finish)
+      }
+    })
+
+    if (bounds.isValid()) this.map.fitBounds(bounds, { padding: [30, 30], maxZoom: 10 })
+    // Leaflet measures its container on creation; re-measure after layout settles.
+    requestAnimationFrame(() => this.map && this.map.invalidateSize())
+  }
+
+  disconnect() {
+    this.map?.remove()
+    this.map = null
+  }
+}

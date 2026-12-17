@@ -13,8 +13,42 @@ module ApplicationHelper
     tag.span(status.to_s.humanize, class: "badge #{STATUS_CLASSES.fetch(status.to_s, 'bg-gray-100 text-gray-700')}")
   end
 
+  CURRENCY_UNITS = { "EUR" => "€", "INR" => "₹" }.freeze
+
   def euros(cents)
-    number_to_currency(cents.to_i / 100.0, unit: "€", format: "%u%n")
+    money(cents, "EUR")
+  end
+
+  # €45.00 / ₹45,000 (whole rupees shown without decimals)
+  def money(cents, currency)
+    amount = cents.to_i / 100.0
+    precision = currency == "INR" && (cents.to_i % 100).zero? ? 0 : 2
+    number_to_currency(amount, unit: CURRENCY_UNITS.fetch(currency, "#{currency} "), format: "%u%n", precision: precision)
+  end
+
+  def ride_price(ride)
+    money(ride.price_cents, ride.currency)
+  end
+
+  def region_label(region)
+    { "india" => "India", "europe" => "Europe" }.fetch(region.to_s, region.to_s.humanize)
+  end
+
+  # Data for the Leaflet map controller (public ride facts only, never rider locations).
+  def ride_map_data(rides, admin: false)
+    rides.select(&:mapped?).map do |ride|
+      {
+        id: ride.id,
+        title: ride.title,
+        url: admin ? edit_admin_ride_path(ride) : ride_path(ride),
+        when: ride.starts_at ? ride_time(ride.starts_at) : "",
+        price: ride_price(ride),
+        status: ride.status,
+        start: ride.start_point,
+        finish: ride.end_point,
+        route: ride.route_line
+      }
+    end
   end
 
   def ride_time(time)

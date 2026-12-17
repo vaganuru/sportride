@@ -13,11 +13,17 @@ Rails.application.routes.draw do
 
   # Organizer area
   namespace :admin do
-    root "rides#index"
+    root "dashboard#show"
     resources :rides do
       resources :ride_requests, only: %i[index update]
     end
     resources :rental_items, except: :show
+    resources :users, only: %i[index show update] do
+      member do
+        patch :suspend
+        patch :reactivate
+      end
+    end
   end
 
   get "up" => "rails/health#show", as: :rails_health_check
