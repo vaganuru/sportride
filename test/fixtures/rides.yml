@@ -1,0 +1,19 @@
+lakes:
+  title: Spring Lakes Loop
+  origin: Northgate Depot
+  destination: Lakeview Pass
+  starts_at: <%= 2.months.from_now.to_fs(:db) %>
+  season: spring
+  capacity: 2
+  price_cents: 4500
+  status: announced
+
+draft:
+  title: Draft Ride
+  origin: Harbor Lot
+  destination: Pine Ridge
+  starts_at: <%= 3.months.from_now.to_fs(:db) %>
+  season: summer
+  capacity: 5
+  price_cents: 3000
+  status: draft

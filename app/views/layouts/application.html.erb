@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html class="h-full bg-gray-50">
+  <head>
+    <title><%= content_for(:title).presence || "SportRide — Organized rides" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+
+  <body class="h-full">
+    <div class="bg-amber-300 px-4 py-1.5 text-center text-xs font-bold uppercase tracking-wide text-amber-950">
+      Demo data · sample only — no real riders, bookings, rentals, prices or insurance
+    </div>
+
+    <nav class="bg-gray-900">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <div class="flex items-center gap-1">
+          <%= link_to root_path, class: "mr-4 flex items-center gap-2 text-lg font-extrabold text-white" do %>
+            <span aria-hidden="true">🏍️</span> SportRide
+          <% end %>
+          <%= nav_link "Rides", rides_path %>
+          <%= nav_link "Responsibilities", responsibilities_path %>
+          <% if authenticated? %>
+            <%= nav_link "My rides", ride_requests_path %>
+            <% if Current.user.organizer? %>
+              <%= nav_link "Organizer", admin_rides_path %>
+              <%= nav_link "Rental stock", admin_rental_items_path %>
+            <% end %>
+          <% end %>
+        </div>
+        <div class="flex items-center gap-3 text-sm">
+          <% if authenticated? %>
+            <span class="text-gray-300">Hi, <%= Current.user.first_name %></span>
+            <%= button_to "Sign out", session_path, method: :delete, class: "rounded-md px-3 py-2 text-gray-300 hover:bg-gray-700 hover:text-white" %>
+          <% else %>
+            <%= link_to "Sign in", new_session_path, class: "rounded-md px-3 py-2 text-gray-300 hover:text-white" %>
+            <%= link_to "Become a member", new_registration_path, class: "btn-primary" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-4 pb-10 text-xs text-gray-500">
+      SportRide capstone prototype. A ride request is not a confirmed booking until the organizer confirms it.
+      No payment is taken in this prototype.
+    </footer>
+  </body>
+</html>

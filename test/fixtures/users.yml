@@ -1,0 +1,23 @@
+organizer:
+  name: Test Organizer
+  email_address: organizer@example.test
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  role: organizer
+  experience_level: advanced
+  consented_at: <%= 1.week.ago.to_fs(:db) %>
+
+alex:
+  name: Alex Rider
+  email_address: alex@example.test
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  role: rider
+  experience_level: intermediate
+  consented_at: <%= 1.week.ago.to_fs(:db) %>
+
+sam:
+  name: Sam Rider
+  email_address: sam@example.test
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  role: rider
+  experience_level: beginner
+  consented_at: <%= 1.week.ago.to_fs(:db) %>

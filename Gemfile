@@ -1,0 +1,32 @@
+source "https://rubygems.org"
+
+ruby ">= 3.2.0"
+
+# Core
+gem "rails", "~> 8.0.1"
+gem "propshaft"                 # asset pipeline
+gem "sqlite3", ">= 2.1"         # development and test database
+gem "puma", ">= 5.0"
+gem "bcrypt", "~> 3.1.7"        # has_secure_password
+gem "bootsnap", require: false
+gem "tzinfo-data", platforms: %i[ windows jruby ]
+
+# Frontend: Hotwire + React islands bundled by esbuild, Tailwind via npm
+gem "jsbundling-rails"
+gem "cssbundling-rails"
+gem "turbo-rails"
+gem "stimulus-rails"
+
+group :production do
+  gem "pg", "~> 1.5"            # PostgreSQL in production (DATABASE_URL)
+end
+
+group :development, :test do
+  gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
+  gem "brakeman", require: false
+  gem "rubocop-rails-omakase", require: false
+end
+
+group :development do
+  gem "web-console"
+end

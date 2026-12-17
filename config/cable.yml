@@ -1,0 +1,10 @@
+# Turbo Stream broadcasts (live request status updates).
+development:
+  adapter: async
+
+test:
+  adapter: test
+
+# PostgreSQL LISTEN/NOTIFY: works across several containers, no Redis needed.
+production:
+  adapter: postgresql

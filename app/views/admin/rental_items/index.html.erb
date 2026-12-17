@@ -1,0 +1,36 @@
+<% content_for :title, "Rental stock · Organizer" %>
+
+<div class="mb-6 flex items-center justify-between">
+  <div>
+    <h1 class="text-3xl font-extrabold">Rental stock</h1>
+    <p class="text-gray-600">Units available <strong>per ride</strong>. Sample numbers only.</p>
+  </div>
+  <%= link_to "Add item", new_admin_rental_item_path, class: "btn-primary" %>
+</div>
+
+<div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-gray-200">
+  <table class="min-w-full divide-y divide-gray-200 text-sm">
+    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-500">
+      <tr>
+        <th class="px-4 py-3">Type</th>
+        <th class="px-4 py-3">Item</th>
+        <th class="px-4 py-3">Size</th>
+        <th class="px-4 py-3">Per ride</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      <% @rental_items.each do |item| %>
+        <tr>
+          <td class="px-4 py-3"><%= item.kind.humanize %></td>
+          <td class="px-4 py-3 font-semibold"><%= item.name %></td>
+          <td class="px-4 py-3"><%= item.size.presence || "—" %></td>
+          <td class="px-4 py-3"><%= item.quantity %></td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">
+            <%= link_to "Edit", edit_admin_rental_item_path(item), class: "text-brand-600 font-semibold" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

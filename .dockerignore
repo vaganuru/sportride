@@ -1,0 +1,13 @@
+/.git/
+/.github/
+/.bundle
+/log/*
+/tmp/*
+/storage/*
+/node_modules/
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/cloudflare/
+/test/
+.env*
+/config/master.key

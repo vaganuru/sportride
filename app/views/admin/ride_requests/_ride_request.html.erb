@@ -1,0 +1,41 @@
+<%= tag.div id: dom_id(ride_request, :admin), class: "card flex flex-wrap items-start justify-between gap-4" do %>
+  <div>
+    <p class="font-bold"><%= ride_request.user.name %>
+      <span class="ml-1 text-xs font-normal text-gray-500"><%= ride_request.user.experience_level.humanize %> rider</span>
+    </p>
+    <p class="text-xs text-gray-500">Requested <%= l(ride_request.requested_at, format: :long) %></p>
+    <p class="mt-2 text-sm text-gray-700">
+      <% if ride_request.rental? %>
+        Rental bike: <strong><%= ride_request.rental_bike&.label %></strong>
+      <% else %>
+        Own bike
+      <% end %>
+      <% if ride_request.gear_items.any? %>
+        · Gear: <%= ride_request.gear_items.map(&:label).to_sentence %>
+      <% end %>
+    </p>
+    <% if ride_request.notes.present? %>
+      <p class="mt-1 text-sm italic text-gray-600">“<%= ride_request.notes %>”</p>
+    <% end %>
+  </div>
+
+  <div class="flex flex-col items-end gap-2">
+    <%= status_badge(ride_request.status) %>
+    <% unless ride_request.cancelled? %>
+      <div class="flex gap-2">
+        <% unless ride_request.confirmed? %>
+          <%= button_to "Confirm", admin_ride_ride_request_path(ride_request.ride, ride_request),
+                        method: :patch, params: { decision: "confirmed" }, class: "btn-primary !px-3 !py-1" %>
+        <% end %>
+        <% unless ride_request.waitlisted? %>
+          <%= button_to "Waitlist", admin_ride_ride_request_path(ride_request.ride, ride_request),
+                        method: :patch, params: { decision: "waitlisted" }, class: "btn-secondary !px-3 !py-1" %>
+        <% end %>
+        <% unless ride_request.declined? %>
+          <%= button_to "Decline", admin_ride_ride_request_path(ride_request.ride, ride_request),
+                        method: :patch, params: { decision: "declined" }, class: "btn-secondary !px-3 !py-1 text-red-700" %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

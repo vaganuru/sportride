@@ -1,0 +1,9 @@
+#!/bin/bash -e
+
+# Prepare the PostgreSQL database (create + migrate; seeds DEMO DATA on first create)
+# before starting the Rails server.
+if [ "$1" == "./bin/rails" ] && [ "$2" == "server" ]; then
+  ./bin/rails db:prepare
+fi
+
+exec "${@}"

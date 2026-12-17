@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sportride",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // Rails app image, built from the Dockerfile in the repo root.
+  "containers": [
+    {
+      "class_name": "RailsContainer",
+      "scheduling_policy": "durable_object",
+      "images": { "base": { "dockerfile": "../Dockerfile" } }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "RAILS", "class_name": "RailsContainer" }]
+  },
+  "exports": {
+    "RailsContainer": { "type": "durable-object", "storage": "sqlite" }
+  },
+
+  // Non-secret settings. Secrets: DATABASE_URL, SECRET_KEY_BASE (wrangler secret put).
+  "vars": {
+    "RAILS_LOG_LEVEL": "info"
+    // "APP_HOST": "sportride.example.com"  // set once you add a custom domain
+  }
+}

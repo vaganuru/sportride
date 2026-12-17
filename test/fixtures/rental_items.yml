@@ -1,0 +1,10 @@
+sport_bike:
+  kind: bike
+  name: Sport 600
+  quantity: 1
+
+helmet_m:
+  kind: helmet
+  name: Full-face helmet
+  size: M
+  quantity: 1

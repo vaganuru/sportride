@@ -1,0 +1,27 @@
+<% content_for :title, "Requests · #{@ride.title}" %>
+<%= turbo_stream_from @ride, :requests %>
+
+<%= link_to "← All rides", admin_rides_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
+
+<div class="mt-4 mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-3xl font-extrabold"><%= @ride.title %></h1>
+    <p class="text-gray-600"><%= ride_time(@ride.starts_at) %> · <%= @ride.origin %> → <%= @ride.destination %></p>
+  </div>
+  <div class="flex gap-3 text-sm">
+    <span class="badge bg-green-100 text-green-800"><%= @ride.confirmed_count %> / <%= @ride.capacity %> confirmed</span>
+    <span class="badge bg-amber-100 text-amber-800"><%= @ride.pending_count %> pending</span>
+  </div>
+</div>
+
+<p class="mb-3 text-sm text-gray-600">
+  Requests are listed first come, first served. New requests appear here live.
+  Confirming is blocked when seats or rental stock are fully allocated.
+</p>
+
+<div id="ride_requests" class="space-y-3">
+  <%= render partial: "admin/ride_requests/ride_request", collection: @ride_requests %>
+</div>
+<% if @ride_requests.empty? %>
+  <div class="card text-gray-600">No requests yet.</div>
+<% end %>

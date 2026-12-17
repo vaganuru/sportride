@@ -1,0 +1,23 @@
+<% content_for :title, "Sign in · SportRide" %>
+
+<div class="mx-auto max-w-md card">
+  <h1 class="text-2xl font-bold">Sign in</h1>
+  <p class="mt-1 text-sm text-gray-600">Demo accounts use the password <code>demo-password</code>.</p>
+
+  <%= form_with url: session_path, class: "mt-6 space-y-4" do |form| %>
+    <div>
+      <%= form.label :email_address, "Email", class: "label" %>
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username",
+                           value: params[:email_address], class: "input" %>
+    </div>
+    <div>
+      <%= form.label :password, class: "label" %>
+      <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72, class: "input" %>
+    </div>
+    <%= form.submit "Sign in", class: "btn-primary w-full" %>
+  <% end %>
+
+  <p class="mt-6 text-center text-sm text-gray-600">
+    Not a member yet? <%= link_to "Join SportRide", new_registration_path, class: "font-semibold text-brand-600" %>
+  </p>
+</div>

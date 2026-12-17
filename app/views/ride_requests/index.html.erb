@@ -1,0 +1,15 @@
+<% content_for :title, "My rides · SportRide" %>
+<%= turbo_stream_from Current.user, :ride_requests %>
+
+<h1 class="text-3xl font-extrabold">My rides</h1>
+<p class="mt-1 text-gray-600">Statuses update live when the organizer makes a decision.</p>
+
+<div class="mt-6 space-y-4">
+  <% if @ride_requests.any? %>
+    <%= render partial: "ride_requests/ride_request", collection: @ride_requests %>
+  <% else %>
+    <div class="card text-gray-600">
+      You haven't requested any rides yet. <%= link_to "Browse rides", rides_path, class: "font-semibold text-brand-600" %>
+    </div>
+  <% end %>
+</div>

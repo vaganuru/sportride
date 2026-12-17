@@ -1,0 +1,23 @@
+# Development and test use SQLite (no setup needed).
+# Production uses PostgreSQL via DATABASE_URL, e.g. from Neon or Supabase:
+#   postgres://USER:PASSWORD@HOST/DBNAME?sslmode=require
+
+sqlite: &sqlite
+  adapter: sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  <<: *sqlite
+  database: storage/development.sqlite3
+
+test:
+  <<: *sqlite
+  database: storage/test.sqlite3
+
+production:
+  adapter: postgresql
+  encoding: unicode
+  url: <%= ENV["DATABASE_URL"] %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  prepared_statements: <%= ENV.fetch("DB_PREPARED_STATEMENTS", "true") %>
