@@ -111,13 +111,15 @@ class User < ApplicationRecord
     def bike_model_is_recognised
       errors.add(:bike_model, :unknown_bike) if @bike_model_unknown
     end
-    # Ticking the box records consent; unticking it clears the medical details.
+    # Ticking the box records consent. Unticking it later withdraws consent and clears the medical details;
+    # details given without ticking it are not saved (the form says why).
     def record_medical_consent
       return if medical_consent.nil?
 
       if medical_consent
         self.medical_consent_at ||= Time.current
-      else
+      elsif medical_consent_at.present?
+        # Withdrawing consent: forget the medical details.
         self.medical_consent_at = nil
         self.blood_group = self.allergies = self.medical_conditions = nil
       end
