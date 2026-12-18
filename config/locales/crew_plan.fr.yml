@@ -1,0 +1,72 @@
+# Crew planning: date poll, discussion, proposal, ride again (generated)
+fr:
+  crew:
+    members_only: Seuls les membres de la crew peuvent faire cela.
+    progress:
+      label: Où en est ta demande
+      sent: Envoyée
+      reviewing: En cours d'étude
+      proposal: Proposition prête
+      accepted: Acceptée
+      booked: Réservée
+    proposal:
+      kicker: Proposition de ThumpNation
+      price: "%{amount} par motard"
+      included: Ce qui est inclus
+      book: Réserver ma place
+      book_hint: Chaque membre de la crew réserve lui-même sa place sur la balade privée.
+      accept: Accepter cette proposition
+      accept_confirm: Accepter la proposition ? Elle devient une balade privée que ta crew peut réserver.
+      accept_hint: Elle devient une balade privée que seule ta crew peut réserver.
+      waiting_for_lead: En attente de l'accord de %{name}.
+      accepted: Acceptée ! Voici la balade privée de ta crew. Demande ta place ici et dis à ta crew d'en faire autant.
+    poll:
+      heading: Choisir la date de départ
+      lead_hint: Propose jusqu'à 4 dates. Ta crew coche celles qui lui conviennent, puis tu choisis.
+      member_hint: Coche toutes les dates où tu es disponible. Le chef de crew choisit la date finale.
+      votes: 'Disponibles : %{n}'
+      vote: Je suis dispo
+      unvote: Finalement pas dispo
+      choose: Retenir cette date
+      chosen_badge: Retenue
+      empty: Pas encore de dates à voter.
+      add_label: Ajouter une date (JJ-MM-AAAA)
+      add: Ajouter la date
+      added: "%{date} ajoutée au sondage."
+      chosen: Date de départ fixée au %{date}.
+    discussion:
+      heading: Discussion de la crew
+      hint: Organisez les détails ensemble. Seuls ta crew et les organisateurs ThumpNation voient ceci.
+      label: Message
+      placeholder: p. ex. Qui prend la trousse à outils ?
+      send: Envoyer
+    again:
+      button: Rouler à nouveau avec cette crew
+      banner: On repart avec la crew de %{name}. Dès l'envoi, tous les membres de cette crew reçoivent une invitation.
+  notifications:
+    kinds:
+      crew_proposal:
+        title: 'Votre programme est prêt : %{route}'
+        body: L'organisateur a envoyé un programme et un prix (%{price} par motard). Ouvre la page de la crew pour le voir.
+      crew_ride_ready:
+        title: 'Réserve ta place : %{route}'
+        body: La balade privée de ta crew démarre le %{when}. Demande ta place maintenant.
+      crew_ride_again:
+        title: "%{name} veut repartir"
+        body: "%{name} prépare une nouvelle balade avec votre ancienne crew. Ouvre la page de la crew pour la rejoindre."
+  activerecord:
+    errors:
+      models:
+        crew_date_option:
+          too_many_dates: Tu peux proposer jusqu'à 4 dates.
+          attributes:
+            starts_on:
+              in_the_past: ne peut pas être dans le passé
+              too_far: doit être dans les deux ans
+        ride_request:
+          crew_only: C'est une balade privée de crew. Rejoins d'abord la crew.
+    attributes:
+      crew_date_option:
+        starts_on: Date
+      crew_message:
+        body: Message

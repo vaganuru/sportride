@@ -15,7 +15,7 @@
             <p class="text-sm text-gray-600">
               <% if crew.preferred_date %><%= l(crew.preferred_date) %> · <% end %><% if crew.start_city %><%= crew.start_city %> · <% end %><%= t("crew.joined_count", joined: crew.crew_members.size, planned: crew.group_size) %>
             </p>
-            <p class="text-xs text-gray-500"><%= t("crew.status.#{crew.status}") %></p>
+            <p class="text-xs text-gray-500"><%= t("crew.progress.#{crew.progress}") %></p>
           </div>
           <%= link_to t("crew.open_crew"), crew_path(crew.crew_token), class: "btn-secondary" %>
         </li>

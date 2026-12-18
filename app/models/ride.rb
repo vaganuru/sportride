@@ -8,6 +8,7 @@ class Ride < ApplicationRecord
   has_many :ride_stops, -> { in_order }, dependent: :destroy, inverse_of: :ride
   has_many :partners, through: :ride_stops
   belongs_to :insurer, class_name: "Partner", optional: true, inverse_of: :insured_rides
+  belongs_to :group_enquiry, optional: true # set for a private crew ride
 
   INSURANCE_MODES = %w[included bring_own].freeze
   with_options if: -> { has_attribute?(:insurance_mode) } do
@@ -44,6 +45,12 @@ class Ride < ApplicationRecord
 
   after_update_commit :tell_riders_about_changes
   scope :published, -> { where(status: %w[announced cancelled]) }
+  # Public lists leave out private crew rides (those are reached from the crew page).
+  scope :listed, -> { where(group_enquiry_id: nil) }
+
+  def private_crew_ride?
+    has_attribute?(:group_enquiry_id) && group_enquiry_id.present?
+  end
 
   # Form field in whole currency units; stored as integer cents/paise.
   def price

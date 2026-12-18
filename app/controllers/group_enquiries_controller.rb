@@ -8,11 +8,15 @@ class GroupEnquiriesController < ApplicationController
   def new
     @enquiry = GroupEnquiry.new(phone: Current.user.phone, group_size: 6, days: 3, riding_style: "mixed",
                                 region: User.region_for_locale(I18n.locale) || "india")
+    if (previous = previous_crew)
+      @enquiry.assign_attributes(previous.ride_again_attributes.merge(ride_again_of: previous))
+    end
   end
 
   def create
-    @enquiry = GroupEnquiry.new(enquiry_params.merge(user: Current.user, name: Current.user.name,
-                                                     email: Current.user.email_address))
+    @enquiry = GroupEnquiry.new(enquiry_params.except(:ride_again_of_token)
+                                              .merge(user: Current.user, name: Current.user.name,
+                                                     email: Current.user.email_address, ride_again_of: previous_crew))
     if @enquiry.save
       redirect_to crew_path(@enquiry.crew_token), notice: t("crew.created")
     else
@@ -21,8 +25,16 @@ class GroupEnquiriesController < ApplicationController
   end
 
   private
+    # "Ride again": only someone who was in that crew can start a new ride from it.
+    def previous_crew
+      token = params[:again].presence || params.dig(:group_enquiry, :ride_again_of_token).presence
+      crew = token && GroupEnquiry.find_by(crew_token: token)
+      crew if crew&.member_for(Current.user)
+    end
+
     def enquiry_params
       params.expect(group_enquiry: %i[phone group_size pillions rental_bikes preferred_date days flexible_dates
-                                      start_city start_lat start_lng region riding_style budget_band stay route_idea])
+                                      start_city start_lat start_lng region riding_style budget_band stay route_idea
+                                      ride_again_of_token])
     end
 end

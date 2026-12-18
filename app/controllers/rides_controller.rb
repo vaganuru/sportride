@@ -11,11 +11,11 @@ class RidesController < ApplicationController
       @near_place = params[:place].to_s.squish.first(80).presence
     end
 
-    rides = Ride.published.upcoming
+    rides = Ride.published.listed.upcoming
     rides = rides.where(season: @season) if @season
     rides = rides.where(region: @region) if @region
     @rides = rides.to_a
-    @past_rides = Ride.published.past.where(status: "announced").includes(:reviews).limit(6)
+    @past_rides = Ride.published.listed.past.where(status: "announced").includes(:reviews).limit(6)
 
     if @near
       # Rides near me: nearest start points first; rides without a map location last.

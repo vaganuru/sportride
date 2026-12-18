@@ -43,6 +43,7 @@ class RideRequest < ApplicationRecord
   validate :rental_bike_is_a_bike
   validate :gear_items_are_gear
   validate :ride_is_bookable, on: :create
+  validate :crew_only_for_private_rides, on: :create
   validate :stock_is_available, on: :create
 
   before_validation :clear_rental_bike_for_own_bike
@@ -278,6 +279,13 @@ class RideRequest < ApplicationRecord
 
     def ride_postponed_after_booking?
       ride.postponed_at.present? && requested_at.present? && requested_at < ride.postponed_at
+    end
+
+    def crew_only_for_private_rides
+      return unless ride&.private_crew_ride?
+      return if ride.group_enquiry.member_for(user)
+
+      errors.add(:base, :crew_only)
     end
 
     def insurance_policy_is_a_document

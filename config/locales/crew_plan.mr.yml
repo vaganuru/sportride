@@ -1,0 +1,72 @@
+# Crew planning: date poll, discussion, proposal, ride again (generated)
+mr:
+  crew:
+    members_only: हे फक्त क्रू सदस्य करू शकतात.
+    progress:
+      label: तुमची विनंती कुठे आहे
+      sent: पाठवली
+      reviewing: आयोजक पाहत आहेत
+      proposal: प्रस्ताव तयार
+      accepted: स्वीकारला
+      booked: बुक झाले
+    proposal:
+      kicker: ThumpNation चा प्रस्ताव
+      price: प्रति रायडर %{amount}
+      included: काय समाविष्ट आहे
+      book: तुमची सीट बुक करा
+      book_hint: क्रूमधील प्रत्येकजण खाजगी राइडवर आपली सीट स्वतः बुक करतो.
+      accept: हा प्रस्ताव स्वीकारा
+      accept_confirm: प्रस्ताव स्वीकारायचा? ही तुमचा क्रू बुक करू शकेल अशी खाजगी राइड होईल.
+      accept_hint: ही फक्त तुमचा क्रू बुक करू शकेल अशी खाजगी राइड होईल.
+      waiting_for_lead: "%{name} स्वीकारण्याची वाट पाहत आहोत."
+      accepted: स्वीकारला! ही तुमच्या क्रूची खाजगी राइड आहे. इथे तुमच्या सीटची विनंती करा आणि तुमच्या क्रूलाही सांगा.
+    poll:
+      heading: सुरुवातीची तारीख निवडा
+      lead_hint: 4 पर्यंत तारखा सुचवा. तुमचा क्रू ज्या तारखांना येऊ शकतो त्यावर टिक करेल, मग तुम्ही निवडा.
+      member_hint: ज्या तारखांना येऊ शकता त्या सर्वांवर टिक करा. अंतिम तारीख क्रू लीड निवडतील.
+      votes: 'येऊ शकणारे: %{n}'
+      vote: मी येऊ शकतो/शकते
+      unvote: आता येऊ शकणार नाही
+      choose: ही तारीख ठेवा
+      chosen_badge: निवडलेली
+      empty: अजून मतदानासाठी तारखा नाहीत.
+      add_label: तारीख जोडा (DD-MM-YYYY)
+      add: तारीख जोडा
+      added: "%{date} मतदानात जोडली."
+      chosen: सुरुवातीची तारीख %{date} ठरली.
+    discussion:
+      heading: क्रू चर्चा
+      hint: एकत्र तपशील ठरवा. हे फक्त तुमचा क्रू आणि ThumpNation आयोजक पाहतात.
+      label: संदेश
+      placeholder: उदा. टूल किट कोण आणणार?
+      send: पाठवा
+    again:
+      button: याच क्रूसोबत पुन्हा राइड करा
+      banner: "%{name} यांच्या क्रूसोबत पुन्हा राइड. हे पाठवताच त्या क्रूमधील सर्वांना सामील होण्याचे आमंत्रण जाईल."
+  notifications:
+    kinds:
+      crew_proposal:
+        title: 'तुमची राइड योजना तयार आहे: %{route}'
+        body: आयोजकांनी योजना आणि किंमत (प्रति रायडर %{price}) पाठवली आहे. पाहण्यासाठी क्रू पान उघडा.
+      crew_ride_ready:
+        title: 'तुमची सीट बुक करा: %{route}'
+        body: तुमच्या क्रूची खाजगी राइड %{when} रोजी सुरू होते. आत्ताच तुमच्या सीटची विनंती करा.
+      crew_ride_again:
+        title: "%{name} पुन्हा राइड करू इच्छितात"
+        body: "%{name} तुमच्या जुन्या क्रूसोबत आणखी एका राइडचे नियोजन करत आहेत. सामील होण्यासाठी क्रू पान उघडा."
+  activerecord:
+    errors:
+      models:
+        crew_date_option:
+          too_many_dates: तुम्ही 4 पर्यंत तारखा सुचवू शकता.
+          attributes:
+            starts_on:
+              in_the_past: भूतकाळातील असू शकत नाही
+              too_far: दोन वर्षांच्या आत असावी
+        ride_request:
+          crew_only: ही खाजगी क्रू राइड आहे. आधी क्रूमध्ये सामील व्हा.
+    attributes:
+      crew_date_option:
+        starts_on: तारीख
+      crew_message:
+        body: संदेश

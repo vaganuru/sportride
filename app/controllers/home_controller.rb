@@ -3,7 +3,7 @@ class HomeController < ApplicationController
   allow_unauthenticated_access
 
   def show
-    upcoming = Ride.published.upcoming.where(status: "announced").with_attached_cover_photo
+    upcoming = Ride.published.listed.upcoming.where(status: "announced").with_attached_cover_photo
     # India launches first: lead with India rides, fall back to any upcoming ride.
     @rides = upcoming.where(region: "india").limit(2).to_a
     @rides = upcoming.limit(2).to_a if @rides.empty?

@@ -1,0 +1,72 @@
+# Crew planning: date poll, discussion, proposal, ride again (generated)
+en:
+  crew:
+    members_only: Only crew members can do that.
+    progress:
+      label: Where your request is
+      sent: Sent
+      reviewing: Organizer reviewing
+      proposal: Proposal ready
+      accepted: Accepted
+      booked: Booked
+    proposal:
+      kicker: Proposal from ThumpNation
+      price: "%{amount} per rider"
+      included: What's included
+      book: Book your seat
+      book_hint: Everyone in the crew books their own seat on the private ride.
+      accept: Accept this proposal
+      accept_confirm: Accept the proposal? It becomes a private ride your crew can book.
+      accept_hint: It becomes a private ride only your crew can book.
+      waiting_for_lead: Waiting for %{name} to accept.
+      accepted: Accepted! This is your crew's private ride. Request your seat here, and ask your crew to do the same.
+    poll:
+      heading: Pick a start date
+      lead_hint: Offer up to 4 start dates. Your crew ticks the ones they can make, then you choose.
+      member_hint: Tick every date you can make. The crew lead chooses the final date.
+      votes: 'Can make it: %{n}'
+      vote: I can make it
+      unvote: Can't make it after all
+      choose: Use this date
+      chosen_badge: Chosen
+      empty: No dates to vote on yet.
+      add_label: Add a date (DD-MM-YYYY)
+      add: Add date
+      added: "%{date} added to the poll."
+      chosen: Start date set to %{date}.
+    discussion:
+      heading: Crew discussion
+      hint: Plan the details together. Only your crew and ThumpNation organizers see this.
+      label: Message
+      placeholder: e.g. Who's carrying the tool kit?
+      send: Send
+    again:
+      button: Ride again with this crew
+      banner: Riding again with %{name}'s crew. Everyone from that crew gets an invite to join once you send this.
+  notifications:
+    kinds:
+      crew_proposal:
+        title: 'Your ride plan is ready: %{route}'
+        body: The organizer sent a plan and price (%{price} per rider). Open the crew page to see it.
+      crew_ride_ready:
+        title: 'Book your seat: %{route}'
+        body: Your crew's private ride starts %{when}. Request your seat now.
+      crew_ride_again:
+        title: "%{name} wants to ride again"
+        body: "%{name} is planning another ride with your old crew. Open the crew page to join."
+  activerecord:
+    errors:
+      models:
+        crew_date_option:
+          too_many_dates: You can offer up to 4 dates.
+          attributes:
+            starts_on:
+              in_the_past: can't be in the past
+              too_far: must be within two years
+        ride_request:
+          crew_only: This is a private crew ride. Join the crew first.
+    attributes:
+      crew_date_option:
+        starts_on: Date
+      crew_message:
+        body: Message

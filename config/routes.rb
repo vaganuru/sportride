@@ -49,7 +49,9 @@ Rails.application.routes.draw do
       resource :reminder, only: :create
     end
     resources :reminders, only: :create
-    resources :group_enquiries, only: %i[index update]
+    resources :group_enquiries, only: %i[index update] do
+      patch :proposal, on: :member
+    end
     resources :rental_items, except: :show
     resources :partners, except: :show do
       member do
@@ -79,5 +81,13 @@ Rails.application.routes.draw do
   scope "crew/:token", as: :crew do
     resource :membership, controller: "crew_members", only: %i[new create edit update destroy]
     delete "members/:id", to: "crew_members#remove", as: :member
+    resources :dates, controller: "crew_dates", only: %i[create destroy] do
+      member do
+        post :vote
+        post :choose
+      end
+    end
+    resources :messages, controller: "crew_messages", only: :create
+    post "proposal/accept", to: "crew_proposals#accept", as: :accept_proposal
   end
 end

@@ -1,0 +1,72 @@
+# Crew planning: date poll, discussion, proposal, ride again (generated)
+it:
+  crew:
+    members_only: Possono farlo solo i membri della crew.
+    progress:
+      label: A che punto è la richiesta
+      sent: Inviata
+      reviewing: L'organizzatore la sta valutando
+      proposal: Proposta pronta
+      accepted: Accettata
+      booked: Prenotata
+    proposal:
+      kicker: Proposta di ThumpNation
+      price: "%{amount} a persona"
+      included: Cosa è incluso
+      book: Prenota il tuo posto
+      book_hint: Ogni membro della crew prenota da sé il proprio posto sul giro privato.
+      accept: Accetta la proposta
+      accept_confirm: Accettare la proposta? Diventa un giro privato che la tua crew può prenotare.
+      accept_hint: Diventa un giro privato che solo la tua crew può prenotare.
+      waiting_for_lead: In attesa che %{name} accetti.
+      accepted: Accettata! Questo è il giro privato della tua crew. Richiedi qui il tuo posto e chiedi alla crew di fare lo stesso.
+    poll:
+      heading: Scegli la data di partenza
+      lead_hint: Proponi fino a 4 date. La crew spunta quelle in cui può, poi scegli tu.
+      member_hint: Spunta tutte le date in cui puoi. Il capo crew sceglie la data finale.
+      votes: 'Possono: %{n}'
+      vote: Io posso
+      unvote: Alla fine non posso
+      choose: Usa questa data
+      chosen_badge: Scelta
+      empty: Ancora nessuna data da votare.
+      add_label: Aggiungi una data (GG-MM-AAAA)
+      add: Aggiungi data
+      added: "%{date} aggiunta al sondaggio."
+      chosen: Data di partenza fissata al %{date}.
+    discussion:
+      heading: Chat della crew
+      hint: Organizzate insieme i dettagli. Lo vedono solo la tua crew e gli organizzatori ThumpNation.
+      label: Messaggio
+      placeholder: es. Chi porta gli attrezzi?
+      send: Invia
+    again:
+      button: Viaggia di nuovo con questa crew
+      banner: Di nuovo in moto con la crew di %{name}. Appena invii, tutti quelli di quella crew ricevono un invito.
+  notifications:
+    kinds:
+      crew_proposal:
+        title: 'Il piano del vostro giro è pronto: %{route}'
+        body: L'organizzatore ha inviato piano e prezzo (%{price} a persona). Apri la pagina della crew per vederlo.
+      crew_ride_ready:
+        title: 'Prenota il tuo posto: %{route}'
+        body: Il giro privato della tua crew parte il %{when}. Richiedi ora il tuo posto.
+      crew_ride_again:
+        title: "%{name} vuole ripartire"
+        body: "%{name} sta organizzando un altro giro con la vostra vecchia crew. Apri la pagina della crew per unirti."
+  activerecord:
+    errors:
+      models:
+        crew_date_option:
+          too_many_dates: Puoi proporre fino a 4 date.
+          attributes:
+            starts_on:
+              in_the_past: non può essere nel passato
+              too_far: deve essere entro due anni
+        ride_request:
+          crew_only: Questo è un giro privato di una crew. Unisciti prima alla crew.
+    attributes:
+      crew_date_option:
+        starts_on: Data
+      crew_message:
+        body: Messaggio

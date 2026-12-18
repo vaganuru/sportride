@@ -29,6 +29,21 @@ module Notifier
             name: partner.name, place: partner.place
   end
 
+  def crew_proposal(rider, enquiry)
+    deliver rider, :crew_proposal, url: routes.crew_path(enquiry.crew_token, anchor: "proposal"),
+            route: enquiry.proposal_route, price: ApplicationController.helpers.money(enquiry.proposal_price_cents, enquiry.currency)
+  end
+
+  def crew_ride_ready(rider, enquiry, ride)
+    deliver rider, :crew_ride_ready, url: routes.ride_path(ride), route: enquiry.proposal_route,
+            when: when_text(rider, ride)
+  end
+
+  def crew_ride_again(rider, enquiry)
+    deliver rider, :crew_ride_again, url: routes.crew_path(enquiry.crew_token),
+            name: enquiry.user&.first_name || enquiry.name.to_s.split.first
+  end
+
   def crew_joined(lead, member)
     enquiry = member.group_enquiry
     deliver lead, :crew_joined, url: routes.crew_path(enquiry.crew_token),

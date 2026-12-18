@@ -1,0 +1,9 @@
+<%# One crew discussion message (also broadcast live, so no current-user logic here). %>
+<li id="<%= dom_id(message) %>" class="py-2">
+  <p class="text-sm">
+    <span class="font-semibold"><%= message.user.first_name %></span>
+    <% if message.user.organizer? %><span class="badge ml-1 bg-ink text-white">ThumpNation</span><% end %>
+    <time class="ml-1 text-xs text-gray-500" datetime="<%= message.created_at.iso8601 %>"><%= l(message.created_at, format: :short) %></time>
+  </p>
+  <p class="whitespace-pre-line text-sm text-gray-800"><%= message.body %></p>
+</li>

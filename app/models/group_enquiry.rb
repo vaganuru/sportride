@@ -11,6 +11,19 @@ class GroupEnquiry < ApplicationRecord
   belongs_to :user, optional: true # the crew lead; older requests were sent without an account
   has_many :crew_members, dependent: :destroy
   has_many :crew_users, through: :crew_members, source: :user
+  has_many :crew_date_options, -> { in_order }, dependent: :destroy, inverse_of: :group_enquiry
+  has_many :crew_messages, -> { in_order }, dependent: :destroy, inverse_of: :group_enquiry
+  has_one :ride, dependent: :nullify # the private ride created when the lead accepts a proposal
+  belongs_to :ride_again_of, class_name: "GroupEnquiry", optional: true
+
+  # Organizer proposal (Admin → Group enquiries). Checked when the organizer sends it.
+  with_options on: :proposal do
+    validates :proposal_destination, :proposal_route, presence: true
+    validates :proposal_price_cents, numericality: { only_integer: true, greater_than: 0 }
+  end
+  validates :proposal_destination, :proposal_route, length: { maximum: 120 }
+  validates :proposal_itinerary, :proposal_includes, length: { maximum: 4000 }
+  validates :proposal_note, length: { maximum: 1000 }
 
   normalizes :email, with: ->(email) { email.strip.downcase }
   normalizes :phone, with: ->(phone) { phone.gsub(/[\s\-()]/, "").presence }
@@ -48,6 +61,7 @@ class GroupEnquiry < ApplicationRecord
   before_create { self.crew_token ||= SecureRandom.urlsafe_base64(12) }
   after_create :add_lead_to_crew
   after_create_commit :tell_organizers
+  after_create_commit :invite_previous_crew, if: :ride_again_of
 
   def self.budget_label(band, region)
     limits = BUDGET_LIMITS.fetch(region.to_s, BUDGET_LIMITS["india"])
@@ -84,6 +98,75 @@ class GroupEnquiry < ApplicationRecord
     user.present? && (lead?(user) || user.organizer?)
   end
 
+  PROGRESS = %w[sent reviewing proposal accepted booked].freeze
+
+  # Where the request is, Meetup-style: Sent → Organizer reviewing → Proposal ready → Accepted → Booked.
+  def progress
+    return "booked" if ride && ride.ride_requests.where(status: "confirmed").exists?
+    return "accepted" if accepted_at
+    return "proposal" if proposed_at
+    return "reviewing" if status == "contacted"
+
+    "sent"
+  end
+
+  def proposed?
+    proposed_at.present?
+  end
+
+  def currency
+    region == "europe" ? "EUR" : "INR"
+  end
+
+  def proposal_price
+    proposal_price_cents && proposal_price_cents / 100
+  end
+
+  def proposal_price=(value)
+    self.proposal_price_cents = value.present? ? (value.to_s.delete(",").to_d * 100).to_i : nil
+  end
+
+  def proposal_itinerary_items = proposal_itinerary.to_s.lines.map(&:strip).reject(&:blank?)
+  def proposal_include_items = proposal_includes.to_s.lines.map(&:strip).reject(&:blank?)
+
+  # Organizer sends (or revises) the plan and price; the crew is told.
+  def send_proposal!(attrs)
+    assign_attributes(attrs)
+    self.proposed_at = Time.current
+    self.status = "contacted" if status == "new"
+    return false unless save(context: :proposal)
+
+    crew_users.each { |rider| Notifier.crew_proposal(rider, self) }
+    true
+  end
+
+  # The crew lead accepts: the proposal becomes a private ride the crew books like any other.
+  def accept_proposal!
+    raise ArgumentError, "no proposal" unless proposed?
+    return ride if accepted_at && ride
+
+    transaction do
+      starts = (preferred_date || Date.current + 1.month).in_time_zone.change(hour: 7)
+      new_ride = create_ride!(
+        title: I18n.with_locale(:en) { I18n.t("crew.title", name: user&.first_name || name.to_s.split.first) } + ": #{proposal_route}",
+        origin: start_city.presence || "To be confirmed", destination: proposal_destination,
+        starts_at: starts, season: starts.month.between?(6, 9) ? "summer" : "spring",
+        capacity: group_size, price_cents: proposal_price_cents, region: region, currency: currency,
+        status: "announced", route_description: proposal_route, itinerary: proposal_itinerary,
+        inclusions: proposal_includes, origin_lat: start_lat, origin_lng: start_lng
+      )
+      update!(accepted_at: Time.current)
+      crew_users.each { |rider| Notifier.crew_ride_ready(rider, self, new_ride) }
+      new_ride
+    end
+  end
+
+  # Ride again: copy the plan into a new request (new dates come from the form).
+  def ride_again_attributes
+    slice(:group_size, :pillions, :rental_bikes, :days, :flexible_dates, :start_city, :start_lat, :start_lng,
+          :region, :riding_style, :budget_band, :stay, :route_idea)
+  end
+
   def open_for_joining?
     status != "closed" && crew_members.count < MAX_CREW
   end
@@ -107,6 +190,10 @@ class GroupEnquiry < ApplicationRecord
 
     def add_lead_to_crew
       crew_members.create!(user: user, role: "lead") if user
+    end
+
+    def invite_previous_crew
+      ride_again_of.crew_users.where.not(id: user_id).find_each { |rider| Notifier.crew_ride_again(rider, self) }
     end
 
     def tell_organizers

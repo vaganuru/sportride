@@ -1,0 +1,72 @@
+# Crew planning: date poll, discussion, proposal, ride again (generated)
+de:
+  crew:
+    members_only: Das können nur Crew-Mitglieder.
+    progress:
+      label: Wo deine Anfrage steht
+      sent: Gesendet
+      reviewing: Organisator prüft
+      proposal: Angebot bereit
+      accepted: Angenommen
+      booked: Gebucht
+    proposal:
+      kicker: Angebot von ThumpNation
+      price: "%{amount} pro Fahrer"
+      included: Was enthalten ist
+      book: Platz buchen
+      book_hint: Jedes Crew-Mitglied bucht seinen Platz auf der privaten Tour selbst.
+      accept: Angebot annehmen
+      accept_confirm: Angebot annehmen? Daraus wird eine private Tour, die deine Crew buchen kann.
+      accept_hint: Daraus wird eine private Tour, die nur deine Crew buchen kann.
+      waiting_for_lead: Wartet darauf, dass %{name} annimmt.
+      accepted: Angenommen! Das ist die private Tour deiner Crew. Fordere hier deinen Platz an und sag deiner Crew Bescheid.
+    poll:
+      heading: Startdatum wählen
+      lead_hint: Schlag bis zu 4 Startdaten vor. Deine Crew hakt an, was passt, dann entscheidest du.
+      member_hint: Hak jedes Datum an, an dem du kannst. Die Crew-Leitung wählt das endgültige Datum.
+      votes: 'Können: %{n}'
+      vote: Ich kann
+      unvote: Kann doch nicht
+      choose: Dieses Datum nehmen
+      chosen_badge: Gewählt
+      empty: Noch keine Termine zur Abstimmung.
+      add_label: Datum hinzufügen (TT-MM-JJJJ)
+      add: Datum hinzufügen
+      added: "%{date} zur Abstimmung hinzugefügt."
+      chosen: Startdatum auf %{date} gesetzt.
+    discussion:
+      heading: Crew-Chat
+      hint: Plant die Details gemeinsam. Nur deine Crew und die ThumpNation-Organisatoren sehen das.
+      label: Nachricht
+      placeholder: z. B. Wer nimmt das Werkzeug mit?
+      send: Senden
+    again:
+      button: Mit dieser Crew wieder fahren
+      banner: Wieder unterwegs mit der Crew von %{name}. Sobald du das sendest, bekommt jeder aus dieser Crew eine Einladung.
+  notifications:
+    kinds:
+      crew_proposal:
+        title: 'Euer Tourplan ist fertig: %{route}'
+        body: Der Organisator hat Plan und Preis geschickt (%{price} pro Fahrer). Öffne die Crew-Seite, um ihn zu sehen.
+      crew_ride_ready:
+        title: 'Platz buchen: %{route}'
+        body: Die private Tour deiner Crew startet am %{when}. Fordere jetzt deinen Platz an.
+      crew_ride_again:
+        title: "%{name} möchte wieder fahren"
+        body: "%{name} plant eine weitere Tour mit eurer alten Crew. Öffne die Crew-Seite, um beizutreten."
+  activerecord:
+    errors:
+      models:
+        crew_date_option:
+          too_many_dates: Du kannst bis zu 4 Termine vorschlagen.
+          attributes:
+            starts_on:
+              in_the_past: darf nicht in der Vergangenheit liegen
+              too_far: muss innerhalb von zwei Jahren liegen
+        ride_request:
+          crew_only: Das ist eine private Crew-Tour. Tritt zuerst der Crew bei.
+    attributes:
+      crew_date_option:
+        starts_on: Datum
+      crew_message:
+        body: Nachricht

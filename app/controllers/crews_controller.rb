@@ -8,5 +8,9 @@ class CrewsController < ApplicationController
     @members = @enquiry.crew_members.includes(:user).leads_first
     @me = @enquiry.member_for(Current.user)
     @private_details = @enquiry.sees_private_details?(Current.user)
+    @insider = @me.present? || Current.user&.organizer?
+    @lead = @enquiry.lead?(Current.user) || Current.user&.organizer?
+    @dates = @enquiry.crew_date_options.includes(crew_date_votes: { crew_member: :user })
+    @messages = @enquiry.crew_messages.includes(:user).last(100) if @insider
   end
 end

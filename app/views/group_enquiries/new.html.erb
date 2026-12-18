@@ -13,6 +13,12 @@
     <p class="rounded-lg bg-stone px-3 py-2 text-sm text-gray-700">
       <%= t("crew.form.sending_as", name: Current.user.name, email: Current.user.email_address) %>
     </p>
+    <% if @enquiry.ride_again_of %>
+      <%= hidden_field_tag "group_enquiry[ride_again_of_token]", @enquiry.ride_again_of.crew_token %>
+      <p class="rounded-lg bg-saffron-light px-3 py-2 text-sm text-gray-800">
+        <%= t("crew.again.banner", name: @enquiry.ride_again_of.user&.first_name || @enquiry.ride_again_of.name.to_s.split.first) %>
+      </p>
+    <% end %>
 
     <fieldset class="space-y-4">
       <legend class="text-lg font-bold"><%= t("crew.form.crew_heading") %></legend>
