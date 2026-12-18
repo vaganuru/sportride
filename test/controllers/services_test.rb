@@ -78,6 +78,16 @@ class ServicesTest < ActionDispatch::IntegrationTest
     assert_equal "bring_own", @ride.reload.insurance_mode
   end
 
+  test "requesting a seat on a ride with included cover doesn't ask for insurance yet" do
+    sign_in_as users(:alex)
+    post ride_ride_requests_path(@ride), params: { ride_request: { bike_choice: "own_bike", accept_terms: "1" } }
+    assert_redirected_to ride_requests_path
+    request = RideRequest.find_by!(user: users(:alex), ride: @ride)
+    assert_not request.insurance_ready?
+    get ride_requests_path
+    assert_select "a[href='#{edit_ride_request_insurance_path(request)}']" # asked afterwards, on My rides
+  end
+
   test "riders name a nominee for included cover, or add their own policy" do
     request = confirmed_on(@ride, users(:alex))
     sign_in_as users(:alex)

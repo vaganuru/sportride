@@ -22,11 +22,11 @@ class RideRequest < ApplicationRecord
   # Set when the rider fills in the insurance step on My rides.
   attribute :insurance_step, :boolean, default: false
   attribute :own_policy_covers_riding, :boolean, default: false
-  with_options if: :insurance_step? do
-    validates :insurance_nominee_name, :insurance_nominee_relation, presence: true, if: -> { ride.insurance_included? }
-    validates :own_insurer, :own_policy_number, presence: true, unless: -> { ride.insurance_included? }
-    validates :own_policy_covers_riding, acceptance: { accept: true }, unless: -> { ride.insurance_included? }
-  end
+  # Only checked on the insurance step (My rides), never when requesting a seat.
+  validates :insurance_nominee_name, :insurance_nominee_relation, presence: true,
+            if: -> { insurance_step? && ride.insurance_included? }
+  validates :own_insurer, :own_policy_number, presence: true, if: -> { insurance_step? && !ride.insurance_included? }
+  validates :own_policy_covers_riding, acceptance: { accept: true }, if: -> { insurance_step? && !ride.insurance_included? }
   validates :insurance_nominee_name, :own_insurer, length: { maximum: 80 }
   validates :insurance_nominee_relation, :own_policy_number, length: { maximum: 60 }
   validate :insurance_policy_is_a_document
