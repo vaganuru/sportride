@@ -1,0 +1,17 @@
+# Ride stories: rider photos and testimonies (generated)
+de:
+  stories:
+    title: Tourgeschichten
+    intro: Fotos und Worte von Fahrern, die schon mit ThumpNation unterwegs waren.
+    filter: Nach Tour filtern
+    all: Alle Touren
+    empty: Noch keine Geschichten. Nach ihrer Tour können Fahrer Fotos und ein paar Worte teilen.
+    find_ride: Tour finden
+    photos_heading: Fotos von unterwegs
+    words_heading: In den Worten der Fahrer
+    more: Mehr Geschichten zeigen
+    how_to_share: Schon eine ThumpNation-Tour gefahren? Öffne sie unter „Meine Touren“ und teile deine Fotos und Geschichte.
+    see_all: Alle Tourgeschichten ansehen
+    share: Teile deine Tourgeschichte
+    share_hint: Zurück von der Tour? Füge ein paar Fotos und einen Satz für andere Fahrer hinzu.
+    shared: Geschichten von dieser Tour ansehen

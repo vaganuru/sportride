@@ -54,6 +54,14 @@
     <% elsif ride_request.payment_status == "released" %>
       <p class="mt-3 text-sm text-gray-600"><%= t("bookings.released") %></p>
     <% end %>
+    <% if ride_request.can_share_story? %>
+      <div class="mt-3 rounded-lg bg-saffron-light p-3">
+        <p class="text-sm text-gray-800"><%= t("stories.share_hint") %></p>
+        <%= link_to t("stories.share"), ride_path(ride_request.ride, anchor: "reviews"), class: "btn-primary mt-2" %>
+      </div>
+    <% elsif ride_request.confirmed? && ride_request.ride.starts_at&.past? %>
+      <p class="mt-3 text-sm"><%= link_to t("stories.shared"), stories_path(ride: ride_request.ride_id), class: "font-semibold text-brand-700 underline" %></p>
+    <% end %>
   </div>
   <div class="flex flex-col items-end gap-2">
     <%= status_badge(ride_request.status) %>

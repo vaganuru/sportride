@@ -1,0 +1,17 @@
+# Ride stories: rider photos and testimonies (generated)
+es:
+  stories:
+    title: Historias de ruta
+    intro: Fotos y palabras de moteros que ya han rodado con ThumpNation.
+    filter: Filtrar por ruta
+    all: Todas las rutas
+    empty: Aún no hay historias. Después de su ruta, los moteros pueden compartir fotos y unas palabras.
+    find_ride: Buscar una ruta
+    photos_heading: Fotos de la carretera
+    words_heading: En palabras de los moteros
+    more: Mostrar más historias
+    how_to_share: "¿Ya has hecho una ruta con ThumpNation? Ábrela desde Mis rutas y comparte tus fotos y tu historia."
+    see_all: Ver todas las historias
+    share: Comparte tu historia
+    share_hint: "¿De vuelta de la ruta? Añade unas fotos y una frase para otros moteros."
+    shared: Ver historias de esta ruta

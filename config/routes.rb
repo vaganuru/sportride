@@ -61,6 +61,9 @@ Rails.application.routes.draw do
   root "home#show"
   resources :group_enquiries, only: %i[new create], path: "private-rides"
 
+  # Rider photos and stories from past rides.
+  get "stories", to: "stories#index", as: :stories
+
   # Private-ride crew: the invite link is the crew page.
   get "crew/:token", to: "crews#show", as: :crew
   scope "crew/:token", as: :crew do

@@ -76,6 +76,10 @@ module Notifier
     deliver rider, :ride_cancelled, url: routes.ride_path(ride), ride: ride.title, reason: reason_text(rider, ride)
   end
 
+  def review_invite(rider, ride)
+    deliver rider, :review_invite, url: routes.ride_path(ride, anchor: "reviews"), ride: ride.title
+  end
+
   def reminder(rider, ride)
     deliver rider, :reminder, url: routes.ride_path(ride), ride: ride.title, when: when_text(rider, ride),
             start: ride.origin

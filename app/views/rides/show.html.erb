@@ -154,6 +154,7 @@
       <p class="text-sm"><%= stars(@ride.average_rating) %>
         <span class="text-gray-600"><%= @ride.average_rating %> · <%= t("reviews.count", count: @reviews.size) %></span></p>
     <% end %>
+    <%= link_to t("stories.see_all"), stories_path, class: "ml-auto text-sm font-semibold text-brand-700 underline" %>
   </div>
 
   <% if @can_review %>

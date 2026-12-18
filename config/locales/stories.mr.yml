@@ -1,0 +1,17 @@
+# Ride stories: rider photos and testimonies (generated)
+mr:
+  stories:
+    title: राइड कथा
+    intro: ThumpNation राइड्सवर जाऊन आलेल्या रायडर्सचे फोटो आणि शब्द.
+    filter: राइडनुसार पहा
+    all: सर्व राइड्स
+    empty: अजून कथा नाहीत. राइडनंतर रायडर्स फोटो आणि काही शब्द शेअर करू शकतात.
+    find_ride: राइड शोधा
+    photos_heading: रस्त्यावरचे फोटो
+    words_heading: रायडर्सच्या शब्दांत
+    more: आणखी कथा दाखवा
+    how_to_share: ThumpNation राइडवर जाऊन आलात? माझ्या राइड्समधून ती उघडा आणि तुमचे फोटो आणि कथा शेअर करा.
+    see_all: सर्व राइड कथा पहा
+    share: तुमची राइड कथा शेअर करा
+    share_hint: राइडवरून परत आलात? इतर रायडर्ससाठी काही फोटो आणि एक ओळ जोडा.
+    shared: या राइडच्या कथा पहा

@@ -1,0 +1,17 @@
+# Ride stories: rider photos and testimonies (generated)
+fr:
+  stories:
+    title: Récits de balade
+    intro: Photos et mots des motards déjà partis avec ThumpNation.
+    filter: Filtrer par balade
+    all: Toutes les balades
+    empty: Pas encore de récits. Après leur balade, les motards peuvent partager des photos et quelques mots.
+    find_ride: Trouver une balade
+    photos_heading: Photos de la route
+    words_heading: Avec les mots des motards
+    more: Afficher plus de récits
+    how_to_share: Déjà parti avec ThumpNation ? Ouvre ta balade dans Mes balades et partage tes photos et ton récit.
+    see_all: Voir tous les récits
+    share: Partage ton récit
+    share_hint: De retour de balade ? Ajoute quelques photos et une phrase pour les autres motards.
+    shared: Voir les récits de cette balade

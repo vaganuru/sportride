@@ -89,6 +89,15 @@ class Ride < ApplicationRecord
   def exclusion_items = lines_of(exclusions)
   def itinerary_items = lines_of(itinerary)
 
+  # Rides have a start time; the itinerary (one line per day) tells us how long they last.
+  def ends_at
+    starts_at && starts_at + [ itinerary_items.size, 1 ].max.days
+  end
+
+  def finished?
+    ends_at.present? && ends_at.past? && !cancelled?
+  end
+
   def policy
     cancellation_policy || CancellationPolicy.default_policy
   end

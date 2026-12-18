@@ -1,0 +1,17 @@
+# Ride stories: rider photos and testimonies (generated)
+it:
+  stories:
+    title: Storie di viaggio
+    intro: Foto e parole dei motociclisti che hanno viaggiato con ThumpNation.
+    filter: Filtra per giro
+    all: Tutti i giri
+    empty: Ancora nessuna storia. Dopo il giro i motociclisti possono condividere foto e qualche parola.
+    find_ride: Trova un giro
+    photos_heading: Foto dalla strada
+    words_heading: Con le parole dei motociclisti
+    more: Mostra altre storie
+    how_to_share: Hai fatto un giro con ThumpNation? Aprilo da I miei giri e condividi foto e racconto.
+    see_all: Vedi tutte le storie
+    share: Condividi la tua storia
+    share_hint: Tornato dal giro? Aggiungi qualche foto e una riga per gli altri motociclisti.
+    shared: Vedi le storie di questo giro

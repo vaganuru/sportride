@@ -46,6 +46,26 @@ class RideRequest < ApplicationRecord
              .where(rides: { status: "announced", starts_at: Time.current..48.hours.from_now })
   }
 
+  # Confirmed riders on rides that started in the last month and haven't been asked yet.
+  scope :due_for_review_invite, -> {
+    confirmed.where(review_invited_at: nil).joins(:ride)
+             .where(rides: { status: "announced", starts_at: 30.days.ago..Time.current })
+  }
+
+  # After the ride: ask for photos and a few words (once, and only if they haven't shared yet).
+  def send_review_invite!
+    return false unless ride.finished?
+
+    Notifier.review_invite(user, ride) unless Review.exists?(user_id: user_id, ride_id: ride_id)
+    update_column(:review_invited_at, Time.current)
+    true
+  end
+
+  def can_share_story?
+    confirmed? && ride.starts_at&.past? && !ride.cancelled? &&
+      !Review.exists?(user_id: user_id, ride_id: ride_id)
+  end
+
   def checked_in?
     checked_in_at.present?
   end

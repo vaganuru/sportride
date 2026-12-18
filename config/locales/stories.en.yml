@@ -1,0 +1,17 @@
+# Ride stories: rider photos and testimonies (generated)
+en:
+  stories:
+    title: Ride stories
+    intro: Photos and words from riders who've been on ThumpNation rides.
+    filter: Filter by ride
+    all: All rides
+    empty: No ride stories yet. Riders can share photos and a few words after their ride.
+    find_ride: Find a ride
+    photos_heading: Photos from the road
+    words_heading: In riders' words
+    more: Show more stories
+    how_to_share: Been on a ThumpNation ride? Open it from My rides and share your photos and story.
+    see_all: See all ride stories
+    share: Share your ride story
+    share_hint: Back from the ride? Add a few photos and a line about it for other riders.
+    shared: See stories from this ride
