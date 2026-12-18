@@ -5,6 +5,8 @@ module Admin
                with: -> { redirect_to admin_root_path, alert: "Too many attempts. Try again later." }
 
     def create
+      return redirect_to(admin_root_path, alert: t("captcha.failed")) unless captcha_passed?
+
       user = User.authenticate_by(params.permit(:email_address, :password))
 
       if user.nil?

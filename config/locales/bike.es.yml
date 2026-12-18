@@ -1,0 +1,20 @@
+# What do you ride? + free membership + CAPTCHA message
+es:
+  bike:
+    label: ¿Qué moto llevas?
+    placeholder: p. ej. RE Classic 350
+    hint: Escribe tu moto, p. ej. RE Classic 350 o KTM 390 Duke, y elige una sugerencia.
+  membership:
+    free: La membresía es gratis, para siempre. Solo pagas las rutas a las que te unes.
+  activerecord:
+    attributes:
+      user:
+        bike_model: Tu moto
+    errors:
+      models:
+        user:
+          attributes:
+            bike_model:
+              unknown_bike: no es una moto que reconozcamos. Escribe marca y modelo, p. ej. Royal Enfield Classic 350 o KTM 390 Duke.
+  captcha:
+    failed: Completa la verificación de seguridad e inténtalo de nuevo.

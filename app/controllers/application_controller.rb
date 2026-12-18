@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   include Authentication
+  include Captcha
   around_action :switch_locale
   helper_method :language_region
 

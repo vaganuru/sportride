@@ -13,10 +13,7 @@
         <%= form.label :name, t("profiles.name"), class: "label" %>
         <%= form.text_field :name, required: true, autocomplete: "name", class: "input" %>
       </div>
-      <div>
-        <%= form.label :preferred_bike_type, t("profiles.bike_type"), class: "label" %>
-        <%= form.select :preferred_bike_type, User::BIKE_TYPES, { include_blank: "—" }, class: "input" %>
-      </div>
+      <%= render "shared/bike_field", form: form %>
       <div>
         <%= form.label :locale, t("profiles.language"), class: "label" %>
         <%= form.select :locale, grouped_options_for_select(

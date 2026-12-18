@@ -123,6 +123,7 @@
       <div class="card">
         <h2 class="font-bold"><%= t("rides.show.join_heading") %></h2>
         <p class="mt-2 text-sm text-gray-600"><%= t("rides.show.join_body") %></p>
+        <p class="mt-1 text-sm font-semibold text-green-800"><%= t("membership.free") %></p>
         <div class="mt-4 flex gap-2">
           <%= link_to t("nav.join"), new_registration_path, class: "btn-primary" %>
           <%= link_to t("nav.sign_in"), new_session_path, class: "btn-secondary" %>

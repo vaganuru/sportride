@@ -1,0 +1,20 @@
+# What do you ride? + free membership + CAPTCHA message
+te:
+  bike:
+    label: మీరు ఏ బైక్ నడుపుతారు?
+    placeholder: ఉదా. RE Classic 350
+    hint: మీ బైక్ టైప్ చేయండి, ఉదా. RE Classic 350 లేదా KTM 390 Duke, తర్వాత సూచన ఎంచుకోండి.
+  membership:
+    free: సభ్యత్వం ఉచితం, జీవితకాలం. మీరు చేరే రైడ్‌లకు మాత్రమే చెల్లిస్తారు.
+  activerecord:
+    attributes:
+      user:
+        bike_model: మీ బైక్
+    errors:
+      models:
+        user:
+          attributes:
+            bike_model:
+              unknown_bike: మాకు తెలిసిన బైక్ కాదు. కంపెనీ, మోడల్‌తో రాయండి, ఉదా. Royal Enfield Classic 350 లేదా KTM 390 Duke.
+  captcha:
+    failed: దయచేసి భద్రతా తనిఖీ పూర్తి చేసి మళ్ళీ ప్రయత్నించండి.

@@ -1,0 +1,20 @@
+# What do you ride? + free membership + CAPTCHA message
+ta:
+  bike:
+    label: நீங்கள் எந்த பைக் ஓட்டுகிறீர்கள்?
+    placeholder: உ.தா. RE Classic 350
+    hint: உங்கள் பைக்கை உள்ளிடுங்கள், உ.தா. RE Classic 350 அல்லது KTM 390 Duke, பின் பரிந்துரையைத் தேர்ந்தெடுங்கள்.
+  membership:
+    free: உறுப்பினர் சேர்க்கை இலவசம், வாழ்நாள் முழுவதும். நீங்கள் சேரும் ரைடுகளுக்கு மட்டும் பணம் செலுத்துகிறீர்கள்.
+  activerecord:
+    attributes:
+      user:
+        bike_model: உங்கள் பைக்
+    errors:
+      models:
+        user:
+          attributes:
+            bike_model:
+              unknown_bike: எங்களுக்குத் தெரிந்த பைக் அல்ல. நிறுவனம் மற்றும் மாடலுடன் எழுதுங்கள், உ.தா. Royal Enfield Classic 350 அல்லது KTM 390 Duke.
+  captcha:
+    failed: பாதுகாப்புச் சரிபார்ப்பை முடித்து மீண்டும் முயலவும்.

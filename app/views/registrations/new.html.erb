@@ -4,7 +4,7 @@
   <h1 class="text-2xl font-bold">Become a ThumpNation member</h1>
   <p class="mt-1 text-sm text-gray-600">
     We only ask for what's needed to organize rides. Licence or other verification is not collected here.
-    Membership fee: <strong>to be decided</strong> — rides are charged per ride.
+    <strong class="text-green-800"><%= t("membership.free") %></strong>
   </p>
 
   <%= form_with model: @user, url: registration_path, class: "mt-6 space-y-4" do |form| %>
@@ -33,10 +33,7 @@
         <%= form.label :experience_level, "Riding experience", class: "label" %>
         <%= form.select :experience_level, User::EXPERIENCE_LEVELS.map { |level| [ level.humanize, level ] }, {}, class: "input" %>
       </div>
-      <div>
-        <%= form.label :preferred_bike_type, "Preferred bike type (optional)", class: "label" %>
-        <%= form.select :preferred_bike_type, User::BIKE_TYPES, { include_blank: "—" }, class: "input" %>
-      </div>
+      <%= render "shared/bike_field", form: form %>
     </div>
 
     <label class="flex items-start gap-3 rounded-lg bg-gray-50 p-3 text-sm text-gray-700">
@@ -47,6 +44,7 @@
       </span>
     </label>
 
+    <%= render "shared/captcha" %>
     <%= form.button "Create membership", class: "btn-primary w-full" %>
   <% end %>
 </div>

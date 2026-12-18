@@ -15,7 +15,7 @@ class ProfilesController < ApplicationController
 
   private
     def profile_params
-      params.expect(user: %i[name preferred_bike_type phone phone_channel email_notifications locale
+      params.expect(user: %i[name bike_model phone phone_channel email_notifications locale
                              emergency_contact_name emergency_contact_phone])
     end
 end

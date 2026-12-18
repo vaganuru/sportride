@@ -11,7 +11,8 @@ class GroupEnquiriesController < ApplicationController
 
   def create
     @enquiry = GroupEnquiry.new(enquiry_params.merge(user: Current.user))
-    if @enquiry.save
+    @enquiry.errors.add(:base, t("captcha.failed")) unless captcha_passed?
+    if @enquiry.errors.empty? && @enquiry.save
       redirect_to root_path, notice: t("group_enquiries.thanks")
     else
       render :new, status: :unprocessable_entity

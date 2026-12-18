@@ -7,7 +7,8 @@ class RegistrationsController < ApplicationController
 
   def create
     @user = User.new(registration_params)
-    if @user.save
+    @user.errors.add(:base, t("captcha.failed")) unless captcha_passed?
+    if @user.errors.empty? && @user.save
       start_new_session_for @user
       redirect_to after_authentication_url,
                   notice: "Welcome to ThumpNation, #{@user.first_name}! Your membership is active."
@@ -20,6 +21,6 @@ class RegistrationsController < ApplicationController
     # Minimal data only (see charter: avoid over-collecting personal data).
     def registration_params
       params.expect(user: %i[name email_address password password_confirmation
-                             experience_level preferred_bike_type consent])
+                             experience_level bike_model consent])
     end
 end

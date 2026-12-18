@@ -13,6 +13,7 @@
       <%= form.label :password, class: "label" %>
       <%= form.password_field :password, required: true, autocomplete: "current-password", maxlength: 72, class: "input" %>
     </div>
+    <%= render "shared/captcha" %>
     <%= form.button "Sign in to admin", class: "btn-primary w-full" %>
   <% end %>
 

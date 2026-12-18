@@ -1,0 +1,5 @@
+<%# Cloudflare Turnstile check. Renders nothing until TURNSTILE_* keys are set in Render. %>
+<% if captcha_site_key %>
+  <div data-controller="captcha" data-captcha-site-key-value="<%= captcha_site_key %>"
+       data-captcha-language-value="<%= I18n.locale %>" class="min-h-[65px]"></div>
+<% end %>

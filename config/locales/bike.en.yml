@@ -1,0 +1,20 @@
+# What do you ride? + free membership + CAPTCHA message
+en:
+  bike:
+    label: What do you ride?
+    placeholder: e.g. RE Classic 350
+    hint: Type your bike, e.g. RE Classic 350 or KTM 390 Duke, then pick a suggestion.
+  membership:
+    free: Membership is free, for life. You only pay for the rides you join.
+  activerecord:
+    attributes:
+      user:
+        bike_model: Your bike
+    errors:
+      models:
+        user:
+          attributes:
+            bike_model:
+              unknown_bike: isn't a bike we recognise. Start with the make and model, e.g. Royal Enfield Classic 350 or KTM 390 Duke.
+  captcha:
+    failed: Please complete the security check and try again.

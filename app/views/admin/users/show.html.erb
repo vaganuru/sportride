@@ -10,7 +10,7 @@
     <dl class="mt-4 space-y-2 text-sm">
       <div class="flex justify-between"><dt class="text-gray-500">Role</dt><dd class="font-semibold"><%= @user.role.humanize %></dd></div>
       <div class="flex justify-between"><dt class="text-gray-500">Experience</dt><dd><%= @user.experience_level.humanize %></dd></div>
-      <div class="flex justify-between"><dt class="text-gray-500">Preferred bike</dt><dd><%= @user.preferred_bike_type.presence || "—" %></dd></div>
+      <div class="flex justify-between"><dt class="text-gray-500">Rides</dt><dd><%= @user.bike_model.presence || @user.preferred_bike_type.presence || "—" %></dd></div>
       <div class="flex justify-between"><dt class="text-gray-500">Joined</dt><dd><%= l(@user.created_at.to_date, format: :long) %></dd></div>
       <div class="flex justify-between"><dt class="text-gray-500">Consent given</dt><dd><%= l(@user.consented_at, format: :short) %></dd></div>
       <div class="flex justify-between"><dt class="text-gray-500">Status</dt>

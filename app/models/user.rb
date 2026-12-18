@@ -37,6 +37,8 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 }, allow_nil: true
   validates :experience_level, inclusion: { in: EXPERIENCE_LEVELS }
   validates :preferred_bike_type, inclusion: { in: BIKE_TYPES }, allow_blank: true
+  validate :bike_model_is_recognised
+  before_validation :tidy_bike_model
   validates :phone_channel, inclusion: { in: PHONE_CHANNELS }
   validates :locale, inclusion: { in: LOCALES }
   validates :phone, :emergency_contact_phone,
@@ -75,6 +77,19 @@ class User < ApplicationRecord
   end
 
   private
+
+    # "What do you ride?": "RE 350" is saved as "Royal Enfield 350".
+    def tidy_bike_model
+      return unless has_attribute?(:bike_model)
+
+      self.bike_model = bike_model.to_s.squish.presence
+      @bike_model_unknown = bike_model.present? && (normalized = BikeCatalog.normalize(bike_model)).nil?
+      self.bike_model = normalized if normalized
+    end
+
+    def bike_model_is_recognised
+      errors.add(:bike_model, :unknown_bike) if @bike_model_unknown
+    end
     def record_consent
       self.consented_at ||= Time.current if consent
     end

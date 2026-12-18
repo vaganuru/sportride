@@ -1,0 +1,10 @@
+<%# "What do you ride?" — free text with suggestions; the model checks it's a real bike. locals: form %>
+<div>
+  <%= form.label :bike_model, t("bike.label"), class: "label" %>
+  <%= form.text_field :bike_model, list: "bike-models", maxlength: 60, autocomplete: "off",
+        placeholder: t("bike.placeholder"), class: "input", aria: { describedby: "bike-model-hint" } %>
+  <datalist id="bike-models">
+    <% BikeCatalog::MODELS.each do |model| %><option value="<%= model %>"></option><% end %>
+  </datalist>
+  <p id="bike-model-hint" class="mt-1 text-xs text-gray-500"><%= t("bike.hint") %></p>
+</div>

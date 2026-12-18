@@ -1,0 +1,20 @@
+# What do you ride? + free membership + CAPTCHA message
+it:
+  bike:
+    label: Che moto guidi?
+    placeholder: es. RE Classic 350
+    hint: Scrivi la tua moto, es. RE Classic 350 o KTM 390 Duke, poi scegli un suggerimento.
+  membership:
+    free: L'iscrizione è gratuita, per sempre. Paghi solo i giri a cui partecipi.
+  activerecord:
+    attributes:
+      user:
+        bike_model: La tua moto
+    errors:
+      models:
+        user:
+          attributes:
+            bike_model:
+              unknown_bike: non è una moto che conosciamo. Indica marca e modello, es. Royal Enfield Classic 350 o KTM 390 Duke.
+  captcha:
+    failed: Completa il controllo di sicurezza e riprova.

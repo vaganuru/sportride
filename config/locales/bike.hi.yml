@@ -1,0 +1,20 @@
+# What do you ride? + free membership + CAPTCHA message
+hi:
+  bike:
+    label: आप कौन-सी बाइक चलाते हैं?
+    placeholder: जैसे RE Classic 350
+    hint: अपनी बाइक लिखें, जैसे RE Classic 350 या KTM 390 Duke, फिर सुझाव चुनें।
+  membership:
+    free: सदस्यता मुफ़्त है, जीवनभर के लिए। आप सिर्फ़ उन्हीं राइड्स का भुगतान करते हैं जिनमें शामिल होते हैं।
+  activerecord:
+    attributes:
+      user:
+        bike_model: आपकी बाइक
+    errors:
+      models:
+        user:
+          attributes:
+            bike_model:
+              unknown_bike: हमारी पहचान वाली बाइक नहीं है। कंपनी और मॉडल लिखें, जैसे Royal Enfield Classic 350 या KTM 390 Duke।
+  captcha:
+    failed: कृपया सुरक्षा जाँच पूरी करें और फिर से कोशिश करें।

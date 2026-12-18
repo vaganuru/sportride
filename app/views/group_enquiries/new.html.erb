@@ -37,6 +37,7 @@
       <%= form.text_area :route_idea, rows: 4, maxlength: 1000, placeholder: t("group_enquiries.route_placeholder"), class: "input" %>
     </div>
     <p class="text-sm text-gray-600"><%= t("group_enquiries.privacy") %></p>
+    <%= render "shared/captcha" %>
     <%= form.button t("group_enquiries.send"), class: "btn-primary" %>
   <% end %>
 </div>

@@ -7,6 +7,8 @@ class SessionsController < ApplicationController
   end
 
   def create
+    return redirect_to(new_session_path, alert: t("captcha.failed")) unless captcha_passed?
+
     user = User.authenticate_by(params.permit(:email_address, :password))
     if user&.suspended?
       redirect_to new_session_path, alert: "This account is suspended. Please contact the ThumpNation team."
