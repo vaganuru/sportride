@@ -61,7 +61,7 @@ module ApplicationHelper
 
   # Same page in another language (GET pages only; forms fall back to the home page).
   def locale_switch_path(code)
-    return root_path(locale: code) unless request.get?
+    return root_path(locale: code) unless request.method_symbol.in?(%i[get head])
 
     query = request.query_parameters.except("locale").merge("locale" => code)
     "#{request.path}?#{query.to_query}"
