@@ -1,0 +1,37 @@
+<% content_for :title, "#{t('notifications.title')} · ThumpNation" %>
+
+<div class="mx-auto max-w-2xl">
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-3xl font-extrabold"><%= t("notifications.title") %></h1>
+      <p class="mt-1 text-sm text-gray-600"><%= t("notifications.intro_html", profile: link_to(t("notifications.settings"), edit_profile_path, class: "underline")) %></p>
+    </div>
+    <% if @notifications.any? { |n| !n.read? } %>
+      <%= button_to t("notifications.mark_all_read"), read_all_notifications_path, method: :patch, class: "btn-secondary text-sm" %>
+    <% end %>
+  </div>
+
+  <% if @notifications.any? %>
+    <ul class="divide-y divide-gray-100 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-gray-200">
+      <% @notifications.each do |notification| %>
+        <li>
+          <%= link_to notification_path(notification),
+                class: ["flex gap-3 px-4 py-4 hover:bg-gray-50", ("bg-brand-50/60" unless notification.read?)] do %>
+            <span class="mt-1.5 h-2 w-2 flex-none rounded-full <%= notification.read? ? 'bg-transparent' : 'bg-brand-500' %>" aria-hidden="true"></span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-semibold text-gray-900"><%= notification.title %></span>
+              <span class="block text-sm text-gray-700"><%= notification.body %></span>
+              <span class="mt-1 block text-xs text-gray-500">
+                <%= t("notifications.ago", time: time_ago_in_words(notification.created_at)) %>
+                <% if notification.delivered_via.present? %> · <%= t("notifications.sent_via", channels: notification.delivered_via) %><% end %>
+                <% unless notification.read? %><span class="sr-only"> · <%= t("notifications.unread") %></span><% end %>
+              </span>
+            </span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="card text-center text-gray-600"><%= t("notifications.empty") %></div>
+  <% end %>
+</div>

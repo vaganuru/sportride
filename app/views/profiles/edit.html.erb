@@ -1,0 +1,67 @@
+<% content_for :title, "#{t('profiles.title')} · ThumpNation" %>
+
+<div class="mx-auto max-w-2xl">
+  <h1 class="text-3xl font-extrabold"><%= t("profiles.title") %></h1>
+  <p class="mt-1 text-gray-600"><%= t("profiles.intro") %></p>
+
+  <%= form_with model: @user, url: profile_path, method: :patch, class: "mt-6 space-y-6" do |form| %>
+    <%= render "shared/errors", record: @user %>
+
+    <section class="card space-y-4">
+      <h2 class="font-bold"><%= t("profiles.about_you") %></h2>
+      <div>
+        <%= form.label :name, t("profiles.name"), class: "label" %>
+        <%= form.text_field :name, required: true, autocomplete: "name", class: "input" %>
+      </div>
+      <div>
+        <%= form.label :preferred_bike_type, t("profiles.bike_type"), class: "label" %>
+        <%= form.select :preferred_bike_type, User::BIKE_TYPES, { include_blank: "—" }, class: "input" %>
+      </div>
+      <div>
+        <%= form.label :locale, t("profiles.language"), class: "label" %>
+        <%= form.select :locale, [ [ "English", "en" ], [ "हिन्दी (Hindi)", "hi" ], [ "Deutsch (German)", "de" ] ], {}, class: "input" %>
+      </div>
+    </section>
+
+    <section class="card space-y-4">
+      <h2 class="font-bold"><%= t("profiles.updates") %></h2>
+      <label class="flex items-start gap-3 text-sm">
+        <%= form.check_box :email_notifications, class: "mt-0.5 rounded text-brand-600" %>
+        <span><%= t("profiles.email_updates", email: @user.email_address) %></span>
+      </label>
+      <div>
+        <%= form.label :phone, t("profiles.phone"), class: "label" %>
+        <%= form.telephone_field :phone, autocomplete: "tel", placeholder: "+919876543210", class: "input" %>
+        <p class="mt-1 text-xs text-gray-500"><%= t("profiles.phone_hint") %></p>
+      </div>
+      <fieldset>
+        <legend class="label"><%= t("profiles.phone_channel") %></legend>
+        <div class="mt-1 flex flex-wrap gap-4 text-sm">
+          <% User::PHONE_CHANNELS.each do |channel| %>
+            <label class="flex items-center gap-2">
+              <%= form.radio_button :phone_channel, channel, class: "text-brand-600" %>
+              <%= t("profiles.channels.#{channel}") %>
+            </label>
+          <% end %>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="card space-y-4">
+      <h2 class="font-bold"><%= t("profiles.emergency") %></h2>
+      <p class="text-sm text-gray-600"><%= t("profiles.emergency_hint") %></p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <%= form.label :emergency_contact_name, t("profiles.emergency_name"), class: "label" %>
+          <%= form.text_field :emergency_contact_name, class: "input" %>
+        </div>
+        <div>
+          <%= form.label :emergency_contact_phone, t("profiles.emergency_phone"), class: "label" %>
+          <%= form.telephone_field :emergency_contact_phone, placeholder: "+4915112345678", class: "input" %>
+        </div>
+      </div>
+    </section>
+
+    <%= form.button t("profiles.save"), class: "btn-primary" %>
+  <% end %>
+</div>

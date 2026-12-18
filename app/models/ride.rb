@@ -2,6 +2,7 @@ class Ride < ApplicationRecord
   CURRENCIES = %w[EUR INR].freeze
 
   has_many :ride_requests, dependent: :destroy
+  has_many :reviews, dependent: :destroy
 
   enum :status, { draft: "draft", announced: "announced", cancelled: "cancelled" },
        default: "draft", validate: true
@@ -17,6 +18,9 @@ class Ride < ApplicationRecord
   validate :route_points_are_coordinates
 
   scope :upcoming, -> { where(starts_at: Time.current..).order(:starts_at) }
+  scope :past, -> { where(starts_at: ...Time.current).order(starts_at: :desc) }
+
+  after_update_commit :tell_riders_about_changes
   scope :published, -> { where(status: %w[announced cancelled]) }
 
   # Form field in whole currency units; stored as integer cents/paise.
@@ -69,6 +73,15 @@ class Ride < ApplicationRecord
     Geo.km([ lat, lng ], start_point).round if mapped?
   end
 
+  def average_rating
+    reviews.average(:rating)&.to_f&.round(1)
+  end
+
+  # Riders who hold or wait for a place (used for change notices and reminders).
+  def riders_to_notify
+    User.where(id: ride_requests.where(status: %w[pending confirmed waitlisted]).select(:user_id))
+  end
+
   # --- seats -------------------------------------------------------------
   def confirmed_count
     ride_requests.confirmed.count
@@ -103,6 +116,14 @@ class Ride < ApplicationRecord
   end
 
   private
+    def tell_riders_about_changes
+      if saved_change_to_status? && cancelled?
+        riders_to_notify.find_each { |rider| Notifier.ride_cancelled(rider, self) }
+      elsif saved_change_to_starts_at? && announced? && starts_at&.future?
+        riders_to_notify.find_each { |rider| Notifier.ride_changed(rider, self) }
+      end
+    end
+
     def route_points_are_coordinates
       points = route_points
       valid = points.nil? || (points.is_a?(Array) && points.size <= 50 &&

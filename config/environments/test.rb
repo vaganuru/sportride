@@ -9,4 +9,5 @@ Rails.application.configure do
   config.active_support.deprecation = :stderr
   config.active_job.queue_adapter = :test
   config.action_controller.raise_on_missing_callback_actions = true
+  config.active_storage.service = :test
 end

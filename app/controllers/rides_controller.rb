@@ -10,6 +10,7 @@ class RidesController < ApplicationController
     rides = rides.where(season: @season) if @season
     rides = rides.where(region: @region) if @region
     @rides = rides.to_a
+    @past_rides = Ride.published.past.where(status: "announced").includes(:reviews).limit(6)
 
     if @near
       # Rides near me: nearest start points first; rides without a map location last.
@@ -20,6 +21,8 @@ class RidesController < ApplicationController
   def show
     @ride = Ride.published.find(params[:id])
     @my_request = Current.user&.ride_requests&.find_by(ride: @ride)
+    @reviews = @ride.reviews.recent.includes(:user, photos_attachments: :blob)
+    @can_review = Review.allowed?(Current.user, @ride)
   end
 
   # JSON consumed by the React booking widget.

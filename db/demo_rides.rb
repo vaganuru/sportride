@@ -53,4 +53,35 @@ module DemoRides
       ride.except(:starts_at_month_day).merge(starts_at: Time.zone.local(year, month, day, hour, minute))
     end
   end
+
+  PAST_RIDE_TITLE = "Bavarian Alps Weekend".freeze
+
+  # A finished demo ride with confirmed riders and their reviews.
+  def self.create_past_ride!
+    alex = User.find_by!(email_address: "alex@sportride.test")
+    sam = User.find_by!(email_address: "sam@sportride.test")
+
+    ride = Ride.create!(
+      title: PAST_RIDE_TITLE, origin: "Munich", destination: "Garmisch-Partenkirchen",
+      starts_at: 1.week.from_now, season: "summer", capacity: 8, price_cents: 6_000,
+      region: "europe", currency: "EUR", status: "announced",
+      route_description: "Past demo ride: lakes, the Kesselberg climb and Garmisch. (Sample route)",
+      origin_lat: 48.1374, origin_lng: 11.5755, destination_lat: 47.4917, destination_lng: 11.0955,
+      route_points: [ [ 47.6100, 11.3500 ] ]
+    )
+
+    RideRequest.suppressing_turbo_broadcasts do
+      [ alex, sam ].each do |rider|
+        request = RideRequest.create!(user: rider, ride: ride, bike_choice: "own_bike")
+        request.update_columns(status: "confirmed", decided_at: Time.current, checked_in_at: Time.current)
+      end
+    end
+    ride.update_columns(starts_at: 3.weeks.ago.change(hour: 8, min: 30))
+
+    Review.create!(user: alex, ride: ride, rating: 5,
+                   body: "Sample review: great pace, perfect regroup stops and a stunning Kesselberg climb.")
+    Review.create!(user: sam, ride: ride, rating: 4,
+                   body: "Sample review: well organized. The lunch stop ran long but the views made up for it.")
+    ride
+  end
 end

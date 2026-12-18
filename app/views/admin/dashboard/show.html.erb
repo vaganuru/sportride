@@ -22,6 +22,20 @@
   <% end %>
 </div>
 
+<section class="card mt-6 flex flex-wrap items-center justify-between gap-4" aria-labelledby="notify-heading">
+  <div>
+    <h2 id="notify-heading" class="font-bold">Rider notifications</h2>
+    <p class="mt-1 text-sm text-gray-600">
+      In-app: on ·
+      Email: <%= NotificationChannels.email_configured? ? "on (Resend)" : "off — add RESEND_API_KEY in Render" %> ·
+      WhatsApp: <%= NotificationChannels.text_configured?("whatsapp") ? "on (Twilio)" : "off — add TWILIO_* keys" %> ·
+      SMS: <%= NotificationChannels.text_configured?("sms") ? "on (Twilio)" : "off" %>
+    </p>
+    <p class="mt-1 text-xs text-gray-500">Until a channel is on, its messages are written to the server log instead. Reminders go out 48 hours before a ride.</p>
+  </div>
+  <%= button_to "Send due reminders now", admin_reminders_path, class: "btn-secondary text-sm" %>
+</section>
+
 <div class="mt-6 grid gap-6 lg:grid-cols-5">
   <section class="card lg:col-span-3">
     <div class="flex items-center justify-between">

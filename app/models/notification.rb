@@ -1,0 +1,35 @@
+class Notification < ApplicationRecord
+  KINDS = %w[request_received new_request confirmed waitlisted declined ride_changed ride_cancelled reminder review_invite].freeze
+
+  belongs_to :user
+
+  validates :kind, inclusion: { in: KINDS }
+  validates :title, presence: true
+
+  scope :unread, -> { where(read_at: nil) }
+  scope :recent, -> { order(created_at: :desc) }
+
+  after_create_commit :deliver_outside_the_app
+  after_create_commit :refresh_bell
+  after_update_commit :refresh_bell, if: :saved_change_to_read_at?
+
+  def read?
+    read_at.present?
+  end
+
+  def mark_read!
+    update!(read_at: Time.current) unless read?
+  end
+
+  private
+    def deliver_outside_the_app
+      NotificationDeliveryJob.perform_later(self)
+    end
+
+    def refresh_bell
+      broadcast_replace_to [ user, :notifications ],
+                           target: "notification_bell",
+                           partial: "notifications/bell",
+                           locals: { user: user }
+    end
+end

@@ -9,9 +9,10 @@
     <h1 class="text-3xl font-extrabold"><%= @ride.title %></h1>
     <p class="text-gray-600"><%= ride_time(@ride.starts_at) %> · <%= @ride.origin %> → <%= @ride.destination %></p>
   </div>
-  <div class="flex gap-3 text-sm">
+  <div class="flex flex-wrap items-center gap-3 text-sm">
     <span class="badge bg-green-100 text-green-800"><%= @ride.confirmed_count %> / <%= @ride.capacity %> confirmed</span>
     <span class="badge bg-amber-100 text-amber-800"><%= @ride.pending_count %> pending</span>
+    <%= link_to "Ride-day check-in", admin_ride_check_ins_path(@ride), class: "btn-secondary text-sm" %>
   </div>
 </div>
 

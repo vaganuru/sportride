@@ -5,8 +5,11 @@ require_relative "demo_rides"
 
 puts "Seeding ThumpNation DEMO DATA..."
 
+Notification.suppressing_turbo_broadcasts do
 RideRequest.suppressing_turbo_broadcasts do
   ActiveRecord::Base.transaction do
+    Notification.delete_all
+    Review.destroy_all
     GearRequest.delete_all
     RideRequest.delete_all
     Session.delete_all
@@ -74,9 +77,13 @@ RideRequest.suppressing_turbo_broadcasts do
     RideRequest.create!(user: sam, ride: rides[3], bike_choice: "own_bike").confirm!
     RideRequest.create!(user: robin, ride: rides[3], bike_choice: "own_bike") # ride full -> waitlisted
 
+    DemoRides.create_past_ride!
+    Notification.delete_all # demo starts with a clean inbox
+
     puts "  organizer: #{organizer.email_address} / #{password}"
     puts "  riders:    #{riders.map(&:email_address).join(', ')} / #{password}"
   end
+end
 end
 
 puts "Done."

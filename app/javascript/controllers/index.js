@@ -4,6 +4,10 @@ import MapController from "./map_controller"
 import MapPickerController from "./map_picker_controller"
 import NearbyController from "./nearby_controller"
 import ToastController from "./toast_controller"
+import OfflineController from "./offline_controller"
+import InstallController from "./install_controller"
+import SaveOfflineController from "./save_offline_controller"
+import PhotoPreviewController from "./photo_preview_controller"
 
 const application = Application.start()
 application.debug = false
@@ -14,3 +18,7 @@ application.register("map", MapController)
 application.register("map-picker", MapPickerController)
 application.register("nearby", NearbyController)
 application.register("toast", ToastController)
+application.register("offline", OfflineController)
+application.register("install", InstallController)
+application.register("save-offline", SaveOfflineController)
+application.register("photo-preview", PhotoPreviewController)

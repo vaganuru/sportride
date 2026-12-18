@@ -1,0 +1,187 @@
+de:
+  date:
+    abbr_day_names: [So, Mo, Di, Mi, Do, Fr, Sa]
+    day_names: [Sonntag, Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag]
+    abbr_month_names: [~, Jan., Feb., März, Apr., Mai, Juni, Juli, Aug., Sep., Okt., Nov., Dez.]
+    month_names: [~, Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember]
+    formats:
+      long: "%-d. %B %Y"
+  time:
+    formats:
+      ride: "%a, %-d. %b %Y · %H:%M"
+  layout:
+    default_title: "ThumpNation — Organisierte Touren"
+    demo_banner: "Demodaten · nur Beispiele — keine echten Fahrer, Buchungen, Mieten, Preise oder Versicherungen"
+    footer: "ThumpNation-Prototyp. Eine Anfrage ist erst gebucht, wenn der Organisator sie bestätigt. Es wird keine Zahlung abgewickelt."
+    language: "Sprache"
+  nav:
+    rides: "Touren"
+    responsibilities: "Verantwortung"
+    my_rides: "Meine Touren"
+    admin: "Admin"
+    hi: "Hallo, %{name}"
+    profile: "Dein Profil und deine Benachrichtigungen"
+    sign_out: "Abmelden"
+    sign_in: "Anmelden"
+    join: "Mitglied werden"
+    notifications_count:
+      zero: "Benachrichtigungen, keine ungelesen"
+      one: "Benachrichtigungen, 1 ungelesen"
+      other: "Benachrichtigungen, %{count} ungelesen"
+  sessions:
+    email: "E-Mail"
+    password: "Passwort"
+    not_member: "Noch kein Mitglied?"
+  install:
+    button: "App installieren"
+    ios_hint: "Auf dem iPhone: Teilen tippen, dann „Zum Home-Bildschirm“."
+  offline:
+    title: "Du bist offline"
+    body: "Diese Seite ist nicht auf deinem Handy gespeichert. Schon geöffnete Seiten und offline gespeicherte Touren funktionieren weiter."
+    try_again: "Zu den Touren"
+    banner: "Keine Verbindung — gespeicherte Seiten werden angezeigt."
+    back_online: "Wieder online"
+  statuses:
+    pending: "Offen"
+    confirmed: "Bestätigt"
+    waitlisted: "Warteliste"
+    declined: "Abgelehnt"
+    cancelled: "Storniert"
+    draft: "Entwurf"
+    announced: "Angekündigt"
+  regions:
+    india: "Indien"
+    europe: "Europa"
+  seasons:
+    spring: "Frühling"
+    summer: "Sommer"
+  rides:
+    per_ride: "pro Tour"
+    full_waitlist: "Voll · Warteliste"
+    only_seats_left:
+      one: "Nur noch 1 Platz frei"
+      other: "Nur noch %{count} Plätze frei"
+    seats_of: "%{left} von %{capacity} Plätzen frei"
+    index:
+      title: "Kommende Touren"
+      heading: "Touren in Indien & Europa"
+      intro: "Organisierte Gruppentouren. Mit eigenem Motorrad oder Mietmaschine."
+      clear_location: "Standort entfernen"
+      near_me: "Touren in meiner Nähe"
+      location_note: "Dein Standort wird einmal zum Sortieren genutzt und nicht gespeichert."
+      all_regions: "Alle Regionen"
+      all_seasons: "Alle Jahreszeiten"
+      map_label: "Karte der kommenden Touren"
+      km_from_you: "%{km} km von dir bis zum Start"
+      none: "Keine Touren für diese Filter. Schau bald wieder vorbei."
+      past_heading: "Vergangene Touren und Bewertungen"
+      past_intro: "Was Fahrer über bereits gefahrene Touren sagen."
+    show:
+      all_rides: "Alle Touren"
+      save_offline: "Offline speichern"
+      saved_offline: "Gespeichert — öffnet auch ohne Netz"
+      save_failed: "Speichern fehlgeschlagen. Versuche es mit Netz erneut."
+      date_time: "Datum & Uhrzeit"
+      price: "Preis"
+      group_size: "Gruppengröße"
+      riders:
+        one: "1 Fahrer"
+        other: "%{count} Fahrer"
+      seats_left: "Freie Plätze"
+      route: "Route"
+      route_soon: "Routendetails folgen bald."
+      map_label: "Routenkarte für %{title}"
+      route_km: "Etwa %{km} km Luftlinie zwischen den Punkten; die Straße ist länger."
+      map_legend: "Grün = Start, Rot = Ziel. Kartendaten © OpenStreetMap-Mitwirkende."
+      before_heading: "Vor deiner Anfrage"
+      before_1_html: "Eine Anfrage ist <strong>kein</strong> fester Platz, bis der Organisator sie bestätigt."
+      before_2: "Mietmotorräder und Ausrüstung sind begrenzt und werden nach Eingang vergeben."
+      before_3: "Unterkunft und Stopps organisiert ThumpNation nicht."
+      before_4_html: "Lies die %{link} — Versicherung und Führerschein werden noch geprüft."
+      your_request: "Deine Anfrage"
+      track_html: "Verfolge sie unter %{link}."
+      not_open: "Für diese Tour sind keine Anfragen möglich."
+      join_heading: "Bei dieser Tour mitfahren?"
+      join_body: "Mitglieder können einen Platz, ein Mietmotorrad und Ausrüstung anfragen."
+      loading_booking: "Buchungsoptionen werden geladen"
+  reviews:
+    heading: "Bewertungen"
+    count:
+      one: "1 Bewertung"
+      other: "%{count} Bewertungen"
+    none_yet: "Noch keine Bewertungen."
+    stars:
+      one: "1 von 5 Sternen"
+      other: "%{count} von 5 Sternen"
+    form_heading: "Wie war die Tour?"
+    rating: "Deine Bewertung"
+    body: "Dein Text"
+    photos: "Fotos (optional)"
+    photo_hint: "Bis zu 4 Fotos, JPEG, PNG oder WebP, je unter 5 MB."
+    submit: "Bewertung veröffentlichen"
+    after_ride: "Du kannst die Tour bewerten, nachdem sie stattgefunden hat."
+    thanks: "Danke! Deine Bewertung ist veröffentlicht."
+    deleted: "Deine Bewertung wurde gelöscht."
+    delete: "Löschen"
+    delete_confirm: "Bewertung löschen?"
+    photo_alt: "Tourfoto von %{name}"
+  notifications:
+    title: "Benachrichtigungen"
+    intro_html: "Neuigkeiten zu deinen Touren. E-Mail, WhatsApp oder SMS wählst du in deinem %{profile}."
+    settings: "Profil"
+    mark_all_read: "Alle als gelesen markieren"
+    all_read: "Alle Benachrichtigungen als gelesen markiert."
+    empty: "Noch nichts. Hier erfährst du, wenn ein Organisator auf deine Anfrage antwortet."
+    ago: "vor %{time}"
+    sent_via: "gesendet über %{channels}"
+    unread: "ungelesen"
+    kinds:
+      request_received:
+        title: "Anfrage erhalten: %{ride}"
+        body: "Deine Anfrage ist %{status}. Du hörst von uns, sobald der Organisator entscheidet."
+      new_request:
+        title: "Neue Anfrage: %{ride}"
+        body: "%{name} möchte mitfahren. Öffne die Anfragen der Tour, um zu entscheiden."
+      confirmed:
+        title: "Bestätigt: %{ride}"
+        body: "Dein Platz ist bestätigt. Route und Startpunkt findest du auf der Tourseite."
+      waitlisted:
+        title: "Auf der Warteliste: %{ride}"
+        body: "Die Tour ist im Moment voll. Du rückst nach, wenn ein Platz frei wird."
+      declined:
+        title: "Anfrage abgelehnt: %{ride}"
+        body: "Diesmal gab es keinen Platz für dich. Schau dir andere Touren an."
+      ride_changed:
+        title: "Neue Startzeit: %{ride}"
+        body: "Neuer Start: %{when}. Bitte prüfe die Tourseite."
+      ride_cancelled:
+        title: "Tour abgesagt: %{ride}"
+        body: "Der Organisator hat diese Tour abgesagt. Entschuldige die Planänderung."
+      reminder:
+        title: "Erinnerung: %{ride}"
+        body: "Start %{when} in %{start}. Denk an Führerschein, Helm und vollen Tank."
+      review_invite:
+        title: "Wie war %{ride}?"
+        body: "Teile eine Bewertung und Fotos mit anderen Fahrern."
+  profiles:
+    title: "Dein Profil"
+    intro: "Deine Angaben, Sprache und wie wir dich informieren."
+    about_you: "Über dich"
+    name: "Name"
+    bike_type: "Bevorzugter Motorradtyp"
+    language: "Sprache"
+    updates: "Tour-Updates"
+    email_updates: "Updates per E-Mail an %{email}"
+    phone: "Handynummer"
+    phone_hint: "Internationales Format mit Ländervorwahl, z. B. +49 151 1234567."
+    phone_channel: "Updates zusätzlich per"
+    channels:
+      none: "Keine Nachrichten aufs Handy"
+      whatsapp: "WhatsApp"
+      sms: "SMS"
+    emergency: "Notfallkontakt"
+    emergency_hint: "Nur der Tourleiter sieht ihn, am Tag einer Tour, für die du bestätigt bist."
+    emergency_name: "Name"
+    emergency_phone: "Telefon"
+    save: "Profil speichern"
+    saved: "Profil gespeichert."

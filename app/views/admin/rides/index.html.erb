@@ -41,6 +41,8 @@
           <td class="px-4 py-3 text-right whitespace-nowrap">
             <%= link_to "Requests", admin_ride_ride_requests_path(ride), class: "font-semibold text-brand-600" %>
             <span class="text-gray-300">|</span>
+            <%= link_to "Ride day", admin_ride_check_ins_path(ride), class: "text-gray-700" %>
+            <span class="text-gray-300">|</span>
             <%= link_to "Edit", edit_admin_ride_path(ride), class: "text-gray-700" %>
           </td>
         </tr>

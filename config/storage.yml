@@ -1,0 +1,23 @@
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
+
+# Free-plan demo: photos stored in PostgreSQL (lib/active_storage/service/database_service.rb).
+database:
+  service: Database
+
+# After upgrading: Cloudflare R2 (S3-compatible, 10 GB free). Set ACTIVE_STORAGE_SERVICE=r2
+# and the four R2_* variables in Render.
+r2:
+  service: S3
+  access_key_id: <%= ENV["R2_ACCESS_KEY_ID"] %>
+  secret_access_key: <%= ENV["R2_SECRET_ACCESS_KEY"] %>
+  bucket: <%= ENV["R2_BUCKET"] %>
+  endpoint: <%= ENV["R2_ENDPOINT"] %>
+  region: auto
+  request_checksum_calculation: "when_required"
+  response_checksum_validation: "when_required"

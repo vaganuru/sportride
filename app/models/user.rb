@@ -1,10 +1,15 @@
 class User < ApplicationRecord
   EXPERIENCE_LEVELS = %w[beginner intermediate advanced].freeze
   BIKE_TYPES = [ "Sport", "Sport-touring", "Naked", "Other" ].freeze
+  PHONE_CHANNELS = %w[none whatsapp sms].freeze
+  LOCALES = %w[en hi de].freeze
+  PHONE_FORMAT = /\A\+[1-9]\d{6,14}\z/ # international format, e.g. +919876543210
 
   has_secure_password
   has_many :sessions, dependent: :destroy
   has_many :ride_requests, dependent: :destroy
+  has_many :notifications, dependent: :destroy
+  has_many :reviews, dependent: :destroy
 
   enum :role, { rider: "rider", organizer: "organizer" }, default: "rider", validate: true
 
@@ -12,6 +17,7 @@ class User < ApplicationRecord
   attribute :consent, :boolean
 
   normalizes :email_address, with: ->(email) { email.strip.downcase }
+  normalizes :phone, :emergency_contact_phone, with: ->(phone) { phone.gsub(/[\s\-()]/, "").presence }
 
   validates :name, presence: true, length: { maximum: 80 }
   validates :email_address, presence: true, uniqueness: true,
@@ -19,6 +25,13 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 }, allow_nil: true
   validates :experience_level, inclusion: { in: EXPERIENCE_LEVELS }
   validates :preferred_bike_type, inclusion: { in: BIKE_TYPES }, allow_blank: true
+  validates :phone_channel, inclusion: { in: PHONE_CHANNELS }
+  validates :locale, inclusion: { in: LOCALES }
+  validates :phone, :emergency_contact_phone,
+            format: { with: PHONE_FORMAT, message: "must be in international format, e.g. +919876543210" },
+            allow_blank: true
+  validates :phone, presence: { message: "is needed for WhatsApp or SMS updates" }, unless: -> { phone_channel == "none" }
+  validates :emergency_contact_name, length: { maximum: 80 }
 
   before_validation :record_consent, on: :create
   validate :consent_given, on: :create

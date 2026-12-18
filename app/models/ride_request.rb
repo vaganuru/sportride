@@ -29,7 +29,27 @@ class RideRequest < ApplicationRecord
   scope :active, -> { where(status: %w[pending confirmed waitlisted]) }
 
   after_create_commit :broadcast_new_request_to_organizer
+  after_create_commit :send_request_notices
   after_update_commit :broadcast_status_change
+  after_update_commit :send_decision_notice, if: :saved_change_to_status?
+
+  scope :due_for_reminder, -> {
+    confirmed.where(reminder_sent_at: nil).joins(:ride)
+             .where(rides: { status: "announced", starts_at: Time.current..48.hours.from_now })
+  }
+
+  def checked_in?
+    checked_in_at.present?
+  end
+
+  def toggle_check_in!
+    update!(checked_in_at: checked_in? ? nil : Time.current)
+  end
+
+  def send_reminder!
+    Notifier.reminder(user, ride)
+    update_column(:reminder_sent_at, Time.current)
+  end
 
   # Organizer decision: confirmed / waitlisted / declined. Returns true/false.
   def decide!(decision)
@@ -73,6 +93,15 @@ class RideRequest < ApplicationRecord
   end
 
   private
+    def send_request_notices
+      Notifier.request_received(self)
+      User.organizer.active.find_each { |organizer| Notifier.new_request(organizer, self) }
+    end
+
+    def send_decision_notice
+      Notifier.decision(self) if status.in?(DECISIONS)
+    end
+
     def clear_rental_bike_for_own_bike
       self.rental_bike = nil if own_bike?
     end

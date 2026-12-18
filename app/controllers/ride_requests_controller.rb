@@ -20,6 +20,8 @@ class RideRequestsController < ApplicationController
       redirect_to ride_requests_path, notice: notice
     else
       @my_request = nil
+      @reviews = @ride.reviews.recent.includes(:user, photos_attachments: :blob)
+      @can_review = false
       flash.now[:alert] = @ride_request.errors.full_messages.to_sentence
       render "rides/show", status: :unprocessable_entity
     end

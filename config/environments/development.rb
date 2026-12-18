@@ -20,4 +20,5 @@ Rails.application.configure do
   config.active_job.queue_adapter = :async
   config.action_view.annotate_rendered_view_with_filenames = true
   config.action_controller.raise_on_missing_callback_actions = true
+  config.active_storage.service = :local
 end

@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html class="h-full bg-gray-50">
+<html class="h-full bg-gray-50" lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title).presence || "ThumpNation — Organized rides" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title><%= content_for(:title).presence || t("layout.default_title") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="view-transition" content="same-origin">
+    <meta name="theme-color" content="#111827">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="ThumpNation">
+    <link rel="manifest" href="<%= pwa_manifest_path(format: :json) %>">
+    <link rel="icon" href="/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
@@ -11,45 +18,76 @@
   </head>
 
   <body class="h-full">
+    <% if authenticated? %>
+      <%= turbo_stream_from Current.user, :notifications %>
+    <% end %>
+
     <div class="bg-amber-300 px-4 py-1.5 text-center text-xs font-bold uppercase tracking-wide text-amber-950">
-      Demo data · sample only — no real riders, bookings, rentals, prices or insurance
+      <%= t("layout.demo_banner") %>
     </div>
 
     <nav class="bg-gray-900">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-        <div class="flex items-center gap-1">
+        <div class="flex flex-wrap items-center gap-1">
           <%= link_to root_path, class: "mr-4 flex items-center gap-2 text-lg font-extrabold text-white" do %>
             <span aria-hidden="true">🏍️</span> ThumpNation
           <% end %>
-          <%= nav_link "Rides", rides_path %>
-          <%= nav_link "Responsibilities", responsibilities_path %>
+          <%= nav_link t("nav.rides"), rides_path %>
+          <%= nav_link t("nav.responsibilities"), responsibilities_path %>
           <% if authenticated? %>
-            <%= nav_link "My rides", ride_requests_path %>
+            <%= nav_link t("nav.my_rides"), ride_requests_path %>
             <% if Current.user.organizer? %>
-              <%= nav_link "Admin", admin_root_path %>
+              <%= nav_link t("nav.admin"), admin_root_path %>
             <% end %>
           <% end %>
         </div>
-        <div class="flex items-center gap-3 text-sm">
+        <div class="flex items-center gap-2 text-sm">
           <% if authenticated? %>
-            <span class="text-gray-300">Hi, <%= Current.user.first_name %></span>
-            <%= button_to "Sign out", session_path, method: :delete, class: "rounded-md px-3 py-2 text-gray-300 hover:bg-gray-700 hover:text-white" %>
+            <%= render "notifications/bell", user: Current.user %>
+            <%= link_to t("nav.hi", name: Current.user.first_name), edit_profile_path,
+                        class: "rounded-md px-2 py-2 text-gray-300 hover:text-white", title: t("nav.profile") %>
+            <%= button_to t("nav.sign_out"), session_path, method: :delete,
+                          form: { data: { forget_offline: true } },
+                          class: "rounded-md px-3 py-2 text-gray-300 hover:bg-gray-700 hover:text-white" %>
           <% else %>
-            <%= link_to "Sign in", new_session_path, class: "rounded-md px-3 py-2 text-gray-300 hover:text-white" %>
-            <%= link_to "Become a member", new_registration_path, class: "btn-primary" %>
+            <%= link_to t("nav.sign_in"), new_session_path, class: "rounded-md px-3 py-2 text-gray-300 hover:text-white" %>
+            <%= link_to t("nav.join"), new_registration_path, class: "btn-primary" %>
           <% end %>
         </div>
       </div>
     </nav>
+
+    <div data-controller="offline" data-offline-online-text-value="<%= t('offline.back_online') %>">
+      <div data-offline-target="banner" hidden
+           class="bg-gray-800 px-4 py-2 text-center text-sm text-white" role="status">
+        <%= t("offline.banner") %>
+      </div>
+    </div>
 
     <main class="mx-auto max-w-6xl px-4 py-8">
       <%= render "shared/flash" %>
       <%= yield %>
     </main>
 
-    <footer class="mx-auto max-w-6xl px-4 pb-10 text-xs text-gray-500">
-      ThumpNation capstone prototype. A ride request is not a confirmed booking until the organizer confirms it.
-      No payment is taken in this prototype.
+    <footer class="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-4 px-4 pb-10 text-xs text-gray-500">
+      <p class="max-w-xl"><%= t("layout.footer") %></p>
+      <div class="flex flex-wrap items-center gap-3">
+        <div data-controller="install" class="contents">
+          <button type="button" hidden data-install-target="button" data-action="install#prompt"
+                  class="btn-secondary text-xs"><%= t("install.button") %></button>
+          <p hidden data-install-target="iosHint" class="text-gray-600"><%= t("install.ios_hint") %></p>
+        </div>
+        <nav aria-label="<%= t('layout.language') %>" class="flex items-center gap-1">
+          <% { "en" => "English", "hi" => "हिन्दी", "de" => "Deutsch" }.each do |code, name| %>
+            <% if I18n.locale.to_s == code %>
+              <span class="rounded bg-gray-200 px-2 py-1 font-semibold text-gray-800" aria-current="true"><%= name %></span>
+            <% else %>
+              <%= link_to name, locale_switch_path(code), lang: code, hreflang: code,
+                          class: "rounded px-2 py-1 hover:bg-gray-200 hover:text-gray-800" %>
+            <% end %>
+          <% end %>
+        </nav>
+      </div>
     </footer>
   </body>
 </html>

@@ -40,3 +40,15 @@ draft:
   capacity: 5
   price_cents: 3000
   status: draft
+
+past:
+  title: Bavarian Alps Weekend
+  origin: Munich
+  destination: Garmisch-Partenkirchen
+  starts_at: <%= 3.weeks.ago.to_fs(:db) %>
+  season: summer
+  capacity: 8
+  price_cents: 6000
+  status: announced
+  region: europe
+  currency: EUR

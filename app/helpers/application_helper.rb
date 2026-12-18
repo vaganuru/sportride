@@ -10,7 +10,7 @@ module ApplicationHelper
   }.freeze
 
   def status_badge(status)
-    tag.span(status.to_s.humanize, class: "badge #{STATUS_CLASSES.fetch(status.to_s, 'bg-gray-100 text-gray-700')}")
+    tag.span(t("statuses.#{status}", default: status.to_s.humanize), class: "badge #{STATUS_CLASSES.fetch(status.to_s, 'bg-gray-100 text-gray-700')}")
   end
 
   CURRENCY_UNITS = { "EUR" => "€", "INR" => "₹" }.freeze
@@ -31,7 +31,11 @@ module ApplicationHelper
   end
 
   def region_label(region)
-    { "india" => "India", "europe" => "Europe" }.fetch(region.to_s, region.to_s.humanize)
+    t("regions.#{region}", default: region.to_s.humanize)
+  end
+
+  def season_label(season)
+    t("seasons.#{season}", default: season.to_s.humanize)
   end
 
   # Data for the Leaflet map controller (public ride facts only, never rider locations).
@@ -52,7 +56,21 @@ module ApplicationHelper
   end
 
   def ride_time(time)
-    l(time, format: "%a %-d %b %Y · %H:%M")
+    l(time, format: :ride)
+  end
+
+  # Same page in another language (GET pages only; forms fall back to the home page).
+  def locale_switch_path(code)
+    return root_path(locale: code) unless request.get?
+
+    query = request.query_parameters.except("locale").merge("locale" => code)
+    "#{request.path}?#{query.to_query}"
+  end
+
+  def stars(rating)
+    full = rating.to_f.round
+    tag.span("★" * full + "☆" * (5 - full), class: "tracking-tight text-amber-500",
+             aria: { label: t("reviews.stars", count: rating.to_f.round(1)) })
   end
 
   def nav_link(label, path)

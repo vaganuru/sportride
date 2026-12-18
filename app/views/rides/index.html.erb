@@ -1,37 +1,37 @@
-<% content_for :title, "Upcoming rides · ThumpNation" %>
+<% content_for :title, "#{t('rides.index.title')} · ThumpNation" %>
 <% filters = { season: @season, region: @region, lat: @near&.first, lng: @near&.last }.compact %>
 
 <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
   <div>
-    <h1 class="text-3xl font-extrabold tracking-tight">Rides in India & Europe</h1>
-    <p class="mt-1 text-gray-600">Organized group rides. Bring your own bike or request a rental.</p>
+    <h1 class="text-3xl font-extrabold tracking-tight"><%= t("rides.index.heading") %></h1>
+    <p class="mt-1 text-gray-600"><%= t("rides.index.intro") %></p>
   </div>
   <div data-controller="nearby" class="flex flex-col items-end gap-1">
     <% if @near %>
-      <%= link_to "Clear location", rides_path(filters.except(:lat, :lng)), class: "btn-secondary text-sm" %>
+      <%= link_to t("rides.index.clear_location"), rides_path(filters.except(:lat, :lng)), class: "btn-secondary text-sm" %>
     <% else %>
       <button type="button" class="btn-primary text-sm" data-action="nearby#locate" data-nearby-target="button">
-        📍 Rides near me
+        📍 <%= t("rides.index.near_me") %>
       </button>
     <% end %>
-    <span class="text-xs text-gray-500" data-nearby-target="status">Your location is used once to sort rides and is not saved.</span>
+    <span class="text-xs text-gray-500" data-nearby-target="status"><%= t("rides.index.location_note") %></span>
   </div>
 </div>
 
 <div class="mb-6 flex flex-wrap gap-2 text-sm">
-  <%= link_to "All regions", rides_path(filters.except(:region)), class: @region.nil? ? "btn-primary" : "btn-secondary" %>
+  <%= link_to t("rides.index.all_regions"), rides_path(filters.except(:region)), class: @region.nil? ? "btn-primary" : "btn-secondary" %>
   <% Ride.regions.each_key do |region| %>
     <%= link_to region_label(region), rides_path(filters.merge(region: region)), class: @region == region ? "btn-primary" : "btn-secondary" %>
   <% end %>
   <span class="mx-2 self-center text-gray-300">|</span>
-  <%= link_to "All seasons", rides_path(filters.except(:season)), class: @season.nil? ? "btn-primary" : "btn-secondary" %>
+  <%= link_to t("rides.index.all_seasons"), rides_path(filters.except(:season)), class: @season.nil? ? "btn-primary" : "btn-secondary" %>
   <% Ride.seasons.each_key do |season| %>
-    <%= link_to season.humanize, rides_path(filters.merge(season: season)), class: @season == season ? "btn-primary" : "btn-secondary" %>
+    <%= link_to season_label(season), rides_path(filters.merge(season: season)), class: @season == season ? "btn-primary" : "btn-secondary" %>
   <% end %>
 </div>
 
 <div class="mb-8">
-  <%= render "shared/map", rides: @rides, css: "h-72 sm:h-96", label: "Map of upcoming rides" %>
+  <%= render "shared/map", rides: @rides, css: "h-72 sm:h-96", label: t("rides.index.map_label") %>
 </div>
 
 <% if @rides.any? %>
@@ -41,28 +41,50 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="flex gap-1">
             <span class="badge bg-gray-100 text-gray-700"><%= region_label(ride.region) %></span>
-            <span class="badge bg-brand-100 text-brand-700"><%= ride.season.humanize %></span>
+            <span class="badge bg-brand-100 text-brand-700"><%= season_label(ride.season) %></span>
           </span>
           <% if ride.cancelled? %>
             <%= status_badge "cancelled" %>
           <% elsif ride.full? %>
-            <span class="badge bg-blue-100 text-blue-800">Full · waitlist</span>
+            <span class="badge bg-blue-100 text-blue-800"><%= t("rides.full_waitlist") %></span>
           <% elsif ride.seats_left <= 2 %>
-            <span class="badge bg-amber-100 text-amber-800"><span class="pulse-dot" aria-hidden="true"></span>Only <%= pluralize(ride.seats_left, "seat") %> left</span>
+            <span class="badge bg-amber-100 text-amber-800"><span class="pulse-dot" aria-hidden="true"></span><%= t("rides.only_seats_left", count: ride.seats_left) %></span>
           <% else %>
-            <span class="badge bg-green-100 text-green-800"><%= ride.seats_left %> of <%= ride.capacity %> seats left</span>
+            <span class="badge bg-green-100 text-green-800"><%= t("rides.seats_of", left: ride.seats_left, capacity: ride.capacity) %></span>
           <% end %>
         </div>
         <h2 class="mt-3 text-lg font-bold text-gray-900"><%= ride.title %></h2>
         <p class="text-sm text-gray-600"><%= ride.origin %> → <%= ride.destination %></p>
         <p class="mt-2 text-sm text-gray-700"><%= ride_time(ride.starts_at) %></p>
         <% if @near && (km = ride.distance_km_from(*@near)) %>
-          <p class="mt-1 text-sm font-medium text-brand-700"><%= number_with_delimiter(km) %> km from you to the start</p>
+          <p class="mt-1 text-sm font-medium text-brand-700"><%= t("rides.index.km_from_you", km: number_with_delimiter(km)) %></p>
         <% end %>
-        <p class="mt-3 text-xl font-bold"><%= ride_price(ride) %> <span class="text-sm font-normal text-gray-500">per ride</span></p>
+        <p class="mt-3 text-xl font-bold"><%= ride_price(ride) %> <span class="text-sm font-normal text-gray-500"><%= t("rides.per_ride") %></span></p>
       <% end %>
     <% end %>
   </div>
 <% else %>
-  <div class="card text-center text-gray-600">No rides match these filters yet. Check back soon.</div>
+  <div class="card text-center text-gray-600"><%= t("rides.index.none") %></div>
+<% end %>
+
+<% if @past_rides.any? %>
+  <section class="mt-12" aria-labelledby="past-rides">
+    <h2 id="past-rides" class="text-xl font-bold"><%= t("rides.index.past_heading") %></h2>
+    <p class="mt-1 text-sm text-gray-600"><%= t("rides.index.past_intro") %></p>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <% @past_rides.each do |ride| %>
+        <%= link_to ride_path(ride, anchor: "reviews"), class: "card-link" do %>
+          <p class="text-xs text-gray-500"><%= ride_time(ride.starts_at) %></p>
+          <h3 class="mt-1 font-bold text-gray-900"><%= ride.title %></h3>
+          <p class="text-sm text-gray-600"><%= ride.origin %> → <%= ride.destination %></p>
+          <% if (count = ride.reviews.size).positive? %>
+            <p class="mt-2 text-sm"><%= stars(ride.reviews.sum(&:rating).fdiv(count)) %>
+              <span class="text-gray-600"><%= t("reviews.count", count: count) %></span></p>
+          <% else %>
+            <p class="mt-2 text-sm text-gray-500"><%= t("reviews.none_yet") %></p>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
 <% end %>

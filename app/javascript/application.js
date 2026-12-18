@@ -32,3 +32,10 @@ document.addEventListener("turbo:before-stream-render", (event) => {
     changed.classList.add("highlight-change")
   }
 })
+
+// Signing out clears pages saved for offline use (shared phones).
+document.addEventListener("submit", (event) => {
+  if (event.target.matches("form[data-forget-offline]")) {
+    navigator.serviceWorker?.controller?.postMessage("forget-pages")
+  }
+})

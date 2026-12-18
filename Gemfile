@@ -20,6 +20,7 @@ gem "stimulus-rails"
 
 group :production do
   gem "pg", "~> 1.5"            # PostgreSQL in production (DATABASE_URL)
+  gem "aws-sdk-s3", require: false # Cloudflare R2 photo storage (ACTIVE_STORAGE_SERVICE=r2)
 end
 
 group :development, :test do

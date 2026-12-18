@@ -1,43 +1,51 @@
 <% content_for :title, "#{@ride.title} · ThumpNation" %>
 
-<%= link_to "← All rides", rides_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
+<%= link_to "← #{t("rides.show.all_rides")}", rides_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
 
 <div class="mt-4 grid gap-6 lg:grid-cols-5">
   <section class="card lg:col-span-3">
     <div class="flex flex-wrap items-center gap-2">
       <span class="badge bg-gray-100 text-gray-700"><%= region_label(@ride.region) %></span>
-      <span class="badge bg-brand-100 text-brand-700"><%= @ride.season.humanize %></span>
+      <span class="badge bg-brand-100 text-brand-700"><%= season_label(@ride.season) %></span>
       <%= status_badge(@ride.status) if @ride.cancelled? %>
     </div>
     <h1 class="mt-3 text-3xl font-extrabold"><%= @ride.title %></h1>
-    <p class="mt-1 text-lg text-gray-700"><%= @ride.origin %> → <%= @ride.destination %></p>
+    <div class="mt-1 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-lg text-gray-700"><%= @ride.origin %> → <%= @ride.destination %></p>
+      <button type="button" class="btn-secondary text-sm" data-controller="save-offline"
+              data-action="save-offline#save"
+              data-save-offline-saved-text-value="<%= t('rides.show.saved_offline') %>"
+              data-save-offline-failed-text-value="<%= t('rides.show.save_failed') %>">
+        ⤓ <%= t("rides.show.save_offline") %>
+      </button>
+    </div>
 
     <dl class="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-      <div><dt class="text-gray-500">Date & time</dt><dd class="font-semibold"><%= ride_time(@ride.starts_at) %></dd></div>
-      <div><dt class="text-gray-500">Price</dt><dd class="font-semibold"><%= ride_price(@ride) %> per ride</dd></div>
-      <div><dt class="text-gray-500">Group size</dt><dd class="font-semibold"><%= @ride.capacity %> riders</dd></div>
-      <div><dt class="text-gray-500">Seats left</dt><dd class="font-semibold"><%= @ride.seats_left %></dd></div>
+      <div><dt class="text-gray-500"><%= t("rides.show.date_time") %></dt><dd class="font-semibold"><%= ride_time(@ride.starts_at) %></dd></div>
+      <div><dt class="text-gray-500"><%= t("rides.show.price") %></dt><dd class="font-semibold"><%= ride_price(@ride) %> <%= t("rides.per_ride") %></dd></div>
+      <div><dt class="text-gray-500"><%= t("rides.show.group_size") %></dt><dd class="font-semibold"><%= t("rides.show.riders", count: @ride.capacity) %></dd></div>
+      <div><dt class="text-gray-500"><%= t("rides.show.seats_left") %></dt><dd class="font-semibold"><%= @ride.seats_left %></dd></div>
     </dl>
 
-    <h2 class="mt-8 font-bold">Route</h2>
-    <p class="mt-2 whitespace-pre-line text-gray-700"><%= @ride.route_description.presence || "Route details coming soon." %></p>
+    <h2 class="mt-8 font-bold"><%= t("rides.show.route") %></h2>
+    <p class="mt-2 whitespace-pre-line text-gray-700"><%= @ride.route_description.presence || t("rides.show.route_soon") %></p>
     <% if @ride.mapped? %>
       <div class="mt-4">
-        <%= render "shared/map", rides: [ @ride ], detail: true, css: "h-80", label: "Route map for #{@ride.title}" %>
+        <%= render "shared/map", rides: [ @ride ], detail: true, css: "h-80", label: t("rides.show.map_label", title: @ride.title) %>
       </div>
       <p class="mt-2 text-xs text-gray-500">
-        <% if @ride.route_km %>About <%= number_with_delimiter(@ride.route_km) %> km in straight lines between the marked points; road distance is longer.<% end %>
-        Green = start, red = finish. Map data © OpenStreetMap contributors.
+        <% if @ride.route_km %><%= t("rides.show.route_km", km: number_with_delimiter(@ride.route_km)) %><% end %>
+        <%= t("rides.show.map_legend") %>
       </p>
     <% end %>
 
     <div class="mt-8 rounded-lg bg-gray-50 p-4 text-sm text-gray-700">
-      <p class="font-semibold">Before you request</p>
+      <p class="font-semibold"><%= t("rides.show.before_heading") %></p>
       <ul class="mt-2 list-disc space-y-1 pl-5">
-        <li>A request is <strong>not</strong> a confirmed place until the organizer confirms it.</li>
-        <li>Rental bikes and gear are limited and allocated first come, first served.</li>
-        <li>Accommodation and stops are not arranged by ThumpNation.</li>
-        <li>Read the <%= link_to "responsibilities", responsibilities_path, class: "underline" %> — insurance and licence details are still under review.</li>
+        <li><%= t("rides.show.before_1_html") %></li>
+        <li><%= t("rides.show.before_2") %></li>
+        <li><%= t("rides.show.before_3") %></li>
+        <li><%= t("rides.show.before_4_html", link: link_to(t("nav.responsibilities"), responsibilities_path, class: "underline")) %></li>
       </ul>
     </div>
   </section>
@@ -45,12 +53,12 @@
   <aside class="lg:col-span-2">
     <% if @my_request&.persisted? %>
       <div class="card">
-        <h2 class="font-bold">Your request</h2>
+        <h2 class="font-bold"><%= t("rides.show.your_request") %></h2>
         <p class="mt-2"><%= status_badge(@my_request.status) %></p>
-        <p class="mt-3 text-sm text-gray-600">Track it under <%= link_to "My rides", ride_requests_path, class: "underline" %>.</p>
+        <p class="mt-3 text-sm text-gray-600"><%= t("rides.show.track_html", link: link_to(t("nav.my_rides"), ride_requests_path, class: "underline")) %></p>
       </div>
     <% elsif !@ride.bookable? %>
-      <div class="card text-gray-700">This ride isn't open for requests.</div>
+      <div class="card text-gray-700"><%= t("rides.show.not_open") %></div>
     <% elsif authenticated? %>
       <%= tag.div class: "card", data: {
             controller: "react",
@@ -68,17 +76,93 @@
           <div class="grid grid-cols-2 gap-2"><div class="skeleton h-14"></div><div class="skeleton h-14"></div></div>
           <div class="skeleton h-10"></div>
         </div>
-        <span class="sr-only">Loading booking options</span>
+        <span class="sr-only"><%= t("rides.show.loading_booking") %></span>
       <% end %>
     <% else %>
       <div class="card">
-        <h2 class="font-bold">Want to join this ride?</h2>
-        <p class="mt-2 text-sm text-gray-600">Members can request a place, a rental bike and riding gear.</p>
+        <h2 class="font-bold"><%= t("rides.show.join_heading") %></h2>
+        <p class="mt-2 text-sm text-gray-600"><%= t("rides.show.join_body") %></p>
         <div class="mt-4 flex gap-2">
-          <%= link_to "Become a member", new_registration_path, class: "btn-primary" %>
-          <%= link_to "Sign in", new_session_path, class: "btn-secondary" %>
+          <%= link_to t("nav.join"), new_registration_path, class: "btn-primary" %>
+          <%= link_to t("nav.sign_in"), new_session_path, class: "btn-secondary" %>
         </div>
       </div>
     <% end %>
   </aside>
 </div>
+
+<section id="reviews" class="mt-10 scroll-mt-6" aria-labelledby="reviews-heading">
+  <div class="flex flex-wrap items-baseline gap-3">
+    <h2 id="reviews-heading" class="text-xl font-bold"><%= t("reviews.heading") %></h2>
+    <% if @reviews.any? %>
+      <p class="text-sm"><%= stars(@ride.average_rating) %>
+        <span class="text-gray-600"><%= @ride.average_rating %> · <%= t("reviews.count", count: @reviews.size) %></span></p>
+    <% end %>
+  </div>
+
+  <% if @can_review %>
+    <%= form_with model: [ @ride, Review.new ], class: "card mt-4 space-y-4", data: { controller: "photo-preview" } do |form| %>
+      <h3 class="font-bold"><%= t("reviews.form_heading") %></h3>
+      <fieldset>
+        <legend class="label"><%= t("reviews.rating") %></legend>
+        <div class="star-input mt-1 flex flex-row-reverse justify-end gap-1 text-2xl">
+          <% 5.downto(1) do |n| %>
+            <%= form.radio_button :rating, n, id: "review_rating_#{n}", class: "peer sr-only", required: true %>
+            <label for="review_rating_<%= n %>" class="cursor-pointer text-gray-300" title="<%= t('reviews.stars', count: n) %>">★<span class="sr-only"><%= t("reviews.stars", count: n) %></span></label>
+          <% end %>
+        </div>
+      </fieldset>
+      <div>
+        <%= form.label :body, t("reviews.body"), class: "label" %>
+        <%= form.text_area :body, rows: 4, maxlength: 1000, required: true, class: "input" %>
+      </div>
+      <div>
+        <%= form.label :photos, t("reviews.photos"), class: "label" %>
+        <%= form.file_field :photos, multiple: true, accept: "image/jpeg,image/png,image/webp",
+              class: "block w-full text-sm text-gray-700 file:mr-3 file:rounded-md file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:font-semibold",
+              data: { action: "photo-preview#show", photo_preview_target: "input" } %>
+        <p class="mt-1 text-xs text-gray-500"><%= t("reviews.photo_hint") %></p>
+        <div class="mt-2 flex flex-wrap gap-2" data-photo-preview-target="list"></div>
+      </div>
+      <%= form.button t("reviews.submit"), class: "btn-primary" %>
+    <% end %>
+  <% elsif authenticated? && @ride.starts_at.future? && @my_request&.confirmed? %>
+    <p class="mt-2 text-sm text-gray-600"><%= t("reviews.after_ride") %></p>
+  <% end %>
+
+  <% if @reviews.any? %>
+    <div class="mt-4 grid gap-4 md:grid-cols-2">
+      <% @reviews.each do |review| %>
+        <article class="card">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="font-semibold"><%= review.user.first_name %></p>
+              <p class="text-sm"><%= stars(review.rating) %></p>
+            </div>
+            <div class="flex flex-col items-end gap-1">
+              <time class="text-xs text-gray-500" datetime="<%= review.created_at.iso8601 %>"><%= l(review.created_at.to_date, format: :long) %></time>
+              <% if review.user == Current.user %>
+                <%= button_to t("reviews.delete"), ride_review_path(@ride, review), method: :delete,
+                      class: "text-xs font-semibold text-red-600 hover:underline",
+                      form: { data: { turbo_confirm: t("reviews.delete_confirm") } } %>
+              <% end %>
+            </div>
+          </div>
+          <p class="mt-3 whitespace-pre-line text-gray-700"><%= review.body %></p>
+          <% if review.photos.attached? %>
+            <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <% review.photos.each do |photo| %>
+                <%= link_to rails_blob_path(photo, disposition: "inline"), target: "_blank", rel: "noopener" do %>
+                  <%= image_tag rails_blob_path(photo, disposition: "inline"), alt: t("reviews.photo_alt", name: review.user.first_name),
+                        loading: "lazy", class: "aspect-square w-full rounded-lg object-cover ring-1 ring-gray-200" %>
+                <% end %>
+              <% end %>
+            </div>
+          <% end %>
+        </article>
+      <% end %>
+    </div>
+  <% elsif !@can_review %>
+    <p class="mt-2 text-sm text-gray-500"><%= t("reviews.none_yet") %></p>
+  <% end %>
+</section>

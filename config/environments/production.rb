@@ -26,7 +26,6 @@ Rails.application.configure do
 
   config.active_support.report_deprecations = false
   config.active_job.queue_adapter = :async
-  config.i18n.fallbacks = true
   config.active_record.dump_schema_after_migration = false
   config.active_record.attributes_for_inspect = [ :id ]
 
@@ -37,4 +36,5 @@ Rails.application.configure do
     config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
     config.action_cable.allowed_request_origins = [ "https://#{ENV['APP_HOST']}" ]
   end
+  config.active_storage.service = ENV.fetch("ACTIVE_STORAGE_SERVICE", "database").to_sym
 end
