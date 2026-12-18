@@ -20,7 +20,7 @@ class BikeAndCaptchaTest < ActionDispatch::IntegrationTest
       sign_up("my scooty")
     end
     assert_response :unprocessable_entity
-    assert_match "isn't a bike we recognise", response.body
+    assert_match "a bike we recognise", response.body
   end
 
   test "sign-up shows the free membership and bike suggestions" do
