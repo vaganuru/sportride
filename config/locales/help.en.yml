@@ -1,0 +1,38 @@
+# Help and FAQ (generated)
+en:
+  help:
+    title: Help and FAQ
+    intro: Quick answers to what riders ask most. Still stuck? Message us.
+    question: Questions?
+    whatsapp: Talk to us on WhatsApp
+    faq_link: Read the FAQ
+    whatsapp_hello: Hi ThumpNation, I have a question.
+    about_ride: 'It''s about the ride: %{ride}.'
+    about_crew: It's about %{name}'s crew.
+    about_bookings: It's about my bookings.
+    q:
+      book: How do I book a ride?
+      pay: When and how do I pay?
+      cancel: Can I cancel and get a refund?
+      membership: Does membership cost anything?
+      insurance: Is insurance included?
+      blood: Why do you ask for my blood group?
+      rental: Can I rent a bike or riding gear?
+      pillion: Can I bring a pillion?
+      carry: What should I carry?
+      altitude: What about high-altitude rides like Leh?
+      private: Can I plan a private ride for my group?
+      stories: How do I share photos after the ride?
+    a:
+      book: Open a ride and press Request a place. The organizer confirms your seat, then you pay. Your booking slip arrives once payment is received.
+      pay: Only after the organizer confirms your seat. You get a payment link or UPI ID and have 24 hours to pay. After that, the seat goes to the next rider on the waitlist.
+      cancel: 'Yes. Each ride shows its cancellation table: the earlier you cancel, the more you get back. If the organizer cancels, you get a full refund. If they postpone, you can keep your seat or cancel with a full refund.'
+      membership: No. Membership is free, for lifetime. You only pay for the rides you join.
+      insurance: 'It depends on the ride, and the ride page says which. Some rides include group accident cover: you name a nominee after booking. On others you bring your own policy, which must cover motorcycle riding, and add it on My rides before ride day.'
+      blood: So the ride leader can get you the right help fast in an emergency. Your blood group, medical notes and emergency contact are seen only by you and the organizers.
+      rental: Yes. When you request a place, choose a rental bike, helmet or jacket. Rentals are limited and go first come, first served.
+      pillion: 'On private group rides, yes: add pillions when you plan the ride. For public rides, ask the organizer before you request a place.'
+      carry: Driving licence, your bike's RC, PUC and insurance, a photo ID, an ISI-marked helmet, riding jacket, gloves and boots, rain gear, your regular medicines, and some cash for places without card payment.
+      altitude: 'Plan rest days to acclimatise, drink plenty of water, and avoid alcohol. Tell the ride leader at once if you get a headache, dizziness or breathlessness: these are signs of altitude sickness.'
+      private: Yes. Use Plan a private group ride. You get a crew page with an invite link, a date poll and a chat, and the organizer sends you a route and price.
+      stories: After the ride, open My rides and press Share your ride story. Your photos and words appear on Ride stories.

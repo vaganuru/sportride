@@ -241,6 +241,8 @@
     </section>
   <% end %>
 
+  <%= render "shared/whatsapp_help", about: t("help.about_crew", name: lead_name) %>
+
   <div class="flex flex-wrap gap-3">
     <% if @me %>
       <% if @me.details_given? %>

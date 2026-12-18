@@ -1,0 +1,38 @@
+# Help and FAQ (generated)
+it:
+  help:
+    title: Aiuto e domande frequenti
+    intro: Risposte rapide alle domande più comuni dei motociclisti. Hai ancora dubbi? Scrivici.
+    question: Domande?
+    whatsapp: Scrivici su WhatsApp
+    faq_link: Leggi le domande frequenti
+    whatsapp_hello: Ciao ThumpNation, ho una domanda.
+    about_ride: 'Riguarda il giro: %{ride}.'
+    about_crew: Riguarda la crew di %{name}.
+    about_bookings: Riguarda le mie prenotazioni.
+    q:
+      book: Come prenoto un giro?
+      pay: Quando e come pago?
+      cancel: Posso annullare ed essere rimborsato?
+      membership: L'iscrizione costa qualcosa?
+      insurance: L'assicurazione è inclusa?
+      blood: Perché chiedete il mio gruppo sanguigno?
+      rental: Posso noleggiare una moto o l'attrezzatura?
+      pillion: Posso portare un passeggero?
+      carry: Cosa devo portare?
+      altitude: E i giri in alta quota come Leh?
+      private: Posso organizzare un giro privato per il mio gruppo?
+      stories: Come condivido le foto dopo il giro?
+    a:
+      book: Apri un giro e premi Richiedi un posto. L'organizzatore conferma il tuo posto, poi paghi. Ricevuto il pagamento, arriva la tua ricevuta di prenotazione.
+      pay: Solo dopo che l'organizzatore ha confermato il posto. Ricevi un link di pagamento o un ID UPI e hai 24 ore per pagare. Dopo, il posto passa al prossimo in lista d'attesa.
+      cancel: 'Sì. Ogni giro mostra la sua tabella di annullamento: prima annulli, più ti viene restituito. Se annulla l''organizzatore, rimborso completo. Se il giro viene rinviato, puoi tenere il posto o annullare con rimborso completo.'
+      membership: No. L'iscrizione è gratuita, per sempre. Paghi solo i giri a cui partecipi.
+      insurance: 'Dipende dal giro, lo dice la sua pagina. Alcuni giri includono un''assicurazione infortuni di gruppo: dopo la prenotazione indichi un beneficiario. Negli altri porti la tua polizza, che deve coprire la guida della moto, e la aggiungi in I miei giri prima del giorno del giro.'
+      blood: Perché in un'emergenza il capogita possa farti avere subito l'aiuto giusto. Gruppo sanguigno, note mediche e contatto di emergenza li vedete solo tu e gli organizzatori.
+      rental: 'Sì. Quando richiedi un posto, scegli una moto a noleggio, un casco o una giacca. I noleggi sono limitati: chi prima arriva, meglio alloggia.'
+      pillion: 'Nei giri privati di gruppo sì: aggiungi i passeggeri quando pianifichi il giro. Per i giri pubblici, chiedi all''organizzatore prima di richiedere un posto.'
+      carry: Patente, libretto, revisione e assicurazione della moto, un documento d'identità, casco omologato, giacca da moto, guanti e stivali, antipioggia, i tuoi farmaci abituali e un po' di contanti per i posti senza carta.
+      altitude: 'Prevedi giorni di riposo per acclimatarti, bevi molta acqua ed evita l''alcol. Avvisa subito il capogita se hai mal di testa, capogiri o fiato corto: sono sintomi del mal di montagna.'
+      private: Sì. Usa Organizza un giro privato di gruppo. Avrai una pagina della crew con link di invito, sondaggio sulle date e chat, e l'organizzatore ti invierà percorso e prezzo.
+      stories: Dopo il giro apri I miei giri e premi Condividi la tua storia. Le tue foto e parole compaiono in Storie di viaggio.

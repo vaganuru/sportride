@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   # One-page booking slip; the token link is what goes to WhatsApp (works without signing in).
   get "slip/:token", to: "booking_slips#show", as: :booking_slip
   get "responsibilities", to: "pages#responsibilities"
+  get "help", to: "pages#help", as: :help
   get "offline", to: "pages#offline"
   resource :profile, only: %i[edit update]
   resources :notifications, only: %i[index show] do

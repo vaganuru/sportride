@@ -54,6 +54,9 @@
     <% elsif ride_request.payment_status == "released" %>
       <p class="mt-3 text-sm text-gray-600"><%= t("bookings.released") %></p>
     <% end %>
+    <% if (wa = support_whatsapp_url("#{t('help.about_ride', ride: ride_request.ride.title)} (##{ride_request.id.to_s.rjust(6, '0')})")) %>
+      <p class="mt-2 text-sm"><%= link_to t("help.whatsapp"), wa, target: "_blank", rel: "noopener", class: "font-semibold text-green-700 underline" %></p>
+    <% end %>
     <% if ride_request.insurance_needed? %>
       <% ready = ride_request.insurance_ready? %>
       <div class="mt-3 rounded-lg p-3 text-sm <%= ready ? 'bg-green-50 text-green-900' : 'bg-amber-50 text-amber-900' %>">

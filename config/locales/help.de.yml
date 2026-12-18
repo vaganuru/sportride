@@ -1,0 +1,38 @@
+# Help and FAQ (generated)
+de:
+  help:
+    title: Hilfe und häufige Fragen
+    intro: Kurze Antworten auf das, was Fahrer am häufigsten fragen. Noch Fragen? Schreib uns.
+    question: Fragen?
+    whatsapp: Auf WhatsApp schreiben
+    faq_link: Häufige Fragen lesen
+    whatsapp_hello: Hallo ThumpNation, ich habe eine Frage.
+    about_ride: 'Es geht um die Tour: %{ride}.'
+    about_crew: Es geht um die Crew von %{name}.
+    about_bookings: Es geht um meine Buchungen.
+    q:
+      book: Wie buche ich eine Tour?
+      pay: Wann und wie bezahle ich?
+      cancel: Kann ich stornieren und Geld zurückbekommen?
+      membership: Kostet die Mitgliedschaft etwas?
+      insurance: Ist eine Versicherung dabei?
+      blood: Warum fragt ihr nach meiner Blutgruppe?
+      rental: Kann ich ein Motorrad oder Ausrüstung mieten?
+      pillion: Kann ich einen Sozius mitnehmen?
+      carry: Was sollte ich dabeihaben?
+      altitude: Was ist bei Höhentouren wie nach Leh zu beachten?
+      private: Kann ich eine private Tour für meine Gruppe planen?
+      stories: Wie teile ich nach der Tour Fotos?
+    a:
+      book: Öffne eine Tour und tippe auf Platz anfragen. Der Organisator bestätigt deinen Platz, dann bezahlst du. Sobald die Zahlung da ist, bekommst du deinen Buchungsbeleg.
+      pay: Erst nachdem der Organisator deinen Platz bestätigt hat. Du bekommst einen Zahlungslink oder eine UPI-ID und hast 24 Stunden Zeit. Danach geht der Platz an den Nächsten auf der Warteliste.
+      cancel: 'Ja. Jede Tour zeigt ihre Stornotabelle: je früher du stornierst, desto mehr bekommst du zurück. Sagt der Organisator ab, bekommst du alles zurück. Wird verschoben, behältst du den Platz oder stornierst mit voller Erstattung.'
+      membership: Nein. Die Mitgliedschaft ist lebenslang kostenlos. Du zahlst nur für die Touren, an denen du teilnimmst.
+      insurance: 'Das hängt von der Tour ab, die Tourseite sagt es dir. Manche Touren haben eine Gruppen-Unfallversicherung: Nach der Buchung trägst du eine begünstigte Person ein. Bei anderen bringst du deine eigene Police mit, die Motorradfahren abdeckt, und trägst sie vor dem Tourtag unter Meine Touren ein.'
+      blood: Damit die Tourleitung dir im Notfall schnell die richtige Hilfe holen kann. Blutgruppe, Gesundheitsangaben und Notfallkontakt sehen nur du und die Organisatoren.
+      rental: Ja. Wähl beim Anfragen eines Platzes ein Mietmotorrad, einen Helm oder eine Jacke. Mietsachen sind begrenzt, wer zuerst kommt, mahlt zuerst.
+      pillion: 'Bei privaten Gruppentouren ja: Trag Sozius bei der Planung ein. Bei öffentlichen Touren frag vorher den Organisator.'
+      carry: Führerschein, Fahrzeugschein, Abgasnachweis und Versicherung des Motorrads, Ausweis, zugelassenen Helm, Motorradjacke, Handschuhe und Stiefel, Regenkleidung, deine Medikamente und etwas Bargeld für Orte ohne Kartenzahlung.
+      altitude: 'Plan Ruhetage zur Akklimatisierung ein, trink viel Wasser und verzichte auf Alkohol. Sag der Tourleitung sofort Bescheid bei Kopfschmerzen, Schwindel oder Atemnot: Das sind Zeichen der Höhenkrankheit.'
+      private: Ja. Nutze Private Gruppentour planen. Du bekommst eine Crew-Seite mit Einladungslink, Terminabstimmung und Chat, und der Organisator schickt dir Route und Preis.
+      stories: Öffne nach der Tour Meine Touren und tippe auf Teile deine Tourgeschichte. Deine Fotos und Worte erscheinen bei den Tourgeschichten.

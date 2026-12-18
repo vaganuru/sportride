@@ -86,6 +86,7 @@
   </section>
 
   <aside class="lg:col-span-2">
+    <div class="mb-4"><%= render "shared/whatsapp_help", about: [ t("help.about_ride", ride: @ride.title), ("(##{@my_request.id.to_s.rjust(6, '0')})" if @my_request&.persisted?) ].compact.join(" ") %></div>
     <% if @my_request&.persisted? %>
       <div class="card">
         <h2 class="font-bold"><%= t("rides.show.your_request") %></h2>

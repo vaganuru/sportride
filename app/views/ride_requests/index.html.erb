@@ -4,6 +4,8 @@
 <h1 class="text-3xl font-extrabold">My rides</h1>
 <p class="mt-1 text-gray-600">Statuses update live when the organizer makes a decision.</p>
 
+<div class="mt-4"><%= render "shared/whatsapp_help", about: t("help.about_bookings") %></div>
+
 <% if @crews.any? %>
   <section class="mt-6" aria-labelledby="my-crews">
     <h2 id="my-crews" class="text-xl font-bold"><%= t("crew.my_crews") %></h2>

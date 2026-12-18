@@ -1,0 +1,38 @@
+# Help and FAQ (generated)
+fr:
+  help:
+    title: Aide et questions fréquentes
+    intro: Des réponses rapides aux questions les plus courantes. Toujours bloqué ? Écris-nous.
+    question: Des questions ?
+    whatsapp: Nous écrire sur WhatsApp
+    faq_link: Lire les questions fréquentes
+    whatsapp_hello: Bonjour ThumpNation, j'ai une question.
+    about_ride: 'C''est à propos de la balade : %{ride}.'
+    about_crew: C'est à propos de la crew de %{name}.
+    about_bookings: C'est à propos de mes réservations.
+    q:
+      book: Comment réserver une balade ?
+      pay: Quand et comment payer ?
+      cancel: Puis-je annuler et être remboursé ?
+      membership: L'adhésion est-elle payante ?
+      insurance: L'assurance est-elle incluse ?
+      blood: Pourquoi demandez-vous mon groupe sanguin ?
+      rental: Puis-je louer une moto ou de l'équipement ?
+      pillion: Puis-je emmener un passager ?
+      carry: Que faut-il emporter ?
+      altitude: Et les balades en haute altitude comme Leh ?
+      private: Puis-je organiser une balade privée pour mon groupe ?
+      stories: Comment partager mes photos après la balade ?
+    a:
+      book: Ouvre une balade et appuie sur Demander une place. L'organisateur confirme ta place, puis tu paies. Dès réception du paiement, tu reçois ton bon de réservation.
+      pay: Seulement après la confirmation de ta place. Tu reçois un lien de paiement ou un identifiant UPI et tu as 24 heures pour payer. Ensuite, la place passe au motard suivant sur la liste d'attente.
+      cancel: 'Oui. Chaque balade affiche son barème d''annulation : plus tu annules tôt, plus tu récupères. Si l''organisateur annule, remboursement intégral. S''il reporte, tu gardes ta place ou tu annules avec remboursement intégral.'
+      membership: Non. L'adhésion est gratuite, à vie. Tu ne paies que les balades auxquelles tu participes.
+      insurance: 'Ça dépend de la balade, sa page l''indique. Certaines incluent une assurance accident de groupe : après la réservation, tu indiques un bénéficiaire. Pour les autres, tu apportes ton propre contrat, qui doit couvrir la conduite d''une moto, et tu l''ajoutes dans Mes balades avant le jour J.'
+      blood: Pour que le chef de groupe puisse t'obtenir vite la bonne aide en cas d'urgence. Ton groupe sanguin, tes notes médicales et ton contact d'urgence ne sont vus que par toi et les organisateurs.
+      rental: 'Oui. En demandant une place, choisis une moto de location, un casque ou une veste. Le stock est limité : premiers arrivés, premiers servis.'
+      pillion: 'Pour les balades privées de groupe, oui : ajoute les passagers en préparant la balade. Pour les balades publiques, demande à l''organisateur avant de réserver.'
+      carry: Permis de conduire, carte grise, contrôle antipollution et assurance de la moto, pièce d'identité, casque homologué, blouson, gants et bottes, équipement de pluie, tes médicaments habituels et un peu d'espèces pour les endroits sans carte.
+      altitude: 'Prévois des jours de repos pour t''acclimater, bois beaucoup d''eau et évite l''alcool. Préviens tout de suite le chef de groupe en cas de mal de tête, de vertiges ou d''essoufflement : ce sont des signes du mal des montagnes.'
+      private: Oui. Utilise Organiser une balade privée en groupe. Tu obtiens une page de crew avec un lien d'invitation, un sondage de dates et une discussion, et l'organisateur t'envoie un itinéraire et un prix.
+      stories: Après la balade, ouvre Mes balades et appuie sur Partage ton récit. Tes photos et tes mots apparaissent dans Récits de balade.

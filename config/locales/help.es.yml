@@ -1,0 +1,38 @@
+# Help and FAQ (generated)
+es:
+  help:
+    title: Ayuda y preguntas frecuentes
+    intro: Respuestas rápidas a lo que más preguntan los moteros. ¿Sigues con dudas? Escríbenos.
+    question: "¿Preguntas?"
+    whatsapp: Escríbenos por WhatsApp
+    faq_link: Leer las preguntas frecuentes
+    whatsapp_hello: Hola ThumpNation, tengo una pregunta.
+    about_ride: 'Es sobre la ruta: %{ride}.'
+    about_crew: Es sobre la crew de %{name}.
+    about_bookings: Es sobre mis reservas.
+    q:
+      book: "¿Cómo reservo una ruta?"
+      pay: "¿Cuándo y cómo pago?"
+      cancel: "¿Puedo cancelar y recuperar el dinero?"
+      membership: "¿La membresía cuesta algo?"
+      insurance: "¿El seguro está incluido?"
+      blood: "¿Por qué pedís mi grupo sanguíneo?"
+      rental: "¿Puedo alquilar una moto o equipo?"
+      pillion: "¿Puedo llevar un pasajero?"
+      carry: "¿Qué debo llevar?"
+      altitude: "¿Y las rutas de alta montaña como Leh?"
+      private: "¿Puedo planificar una ruta privada para mi grupo?"
+      stories: "¿Cómo comparto fotos después de la ruta?"
+    a:
+      book: Abre una ruta y pulsa Pedir plaza. El organizador confirma tu plaza y luego pagas. En cuanto llega el pago, recibes tu justificante de reserva.
+      pay: Solo después de que el organizador confirme tu plaza. Recibes un enlace de pago o un ID de UPI y tienes 24 horas para pagar. Después, la plaza pasa al siguiente de la lista de espera.
+      cancel: 'Sí. Cada ruta muestra su tabla de cancelación: cuanto antes canceles, más recuperas. Si el organizador cancela, te devolvemos todo. Si la aplaza, puedes mantener tu plaza o cancelar con reembolso completo.'
+      membership: No. La membresía es gratis, de por vida. Solo pagas las rutas a las que te unes.
+      insurance: 'Depende de la ruta, su página lo indica. Algunas incluyen seguro de accidentes de grupo: después de reservar indicas un beneficiario. En otras traes tu propia póliza, que debe cubrir conducir una moto, y la añades en Mis rutas antes del día de la ruta.'
+      blood: Para que el líder de la ruta pueda conseguirte rápido la ayuda adecuada en una emergencia. Tu grupo sanguíneo, notas médicas y contacto de emergencia solo los veis tú y los organizadores.
+      rental: Sí. Al pedir plaza, elige una moto de alquiler, un casco o una chaqueta. Hay pocos y se asignan por orden de llegada.
+      pillion: 'En las rutas privadas de grupo, sí: añade pasajeros al planificar la ruta. Para las rutas públicas, pregunta al organizador antes de pedir plaza.'
+      carry: Carné de conducir, permiso de circulación, ITV y seguro de la moto, documento de identidad, casco homologado, chaqueta, guantes y botas de moto, ropa de lluvia, tu medicación habitual y algo de efectivo para sitios sin tarjeta.
+      altitude: 'Planifica días de descanso para aclimatarte, bebe mucha agua y evita el alcohol. Avisa enseguida al líder si tienes dolor de cabeza, mareo o falta de aire: son síntomas del mal de altura.'
+      private: Sí. Usa Planificar una ruta privada en grupo. Tendrás una página de crew con enlace de invitación, votación de fechas y chat, y el organizador te enviará ruta y precio.
+      stories: Después de la ruta, abre Mis rutas y pulsa Comparte tu historia. Tus fotos y palabras aparecen en Historias de ruta.

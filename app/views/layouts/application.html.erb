@@ -87,6 +87,7 @@
     <footer class="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-4 px-4 pb-10 text-xs text-gray-500">
       <p class="max-w-xl"><%= t("layout.footer") %></p>
       <div class="flex flex-wrap items-center gap-3">
+        <%= link_to t("help.title"), help_path, class: "font-semibold text-gray-700 underline" %>
         <div data-controller="install" class="contents">
           <button type="button" hidden data-install-target="button" data-action="install#prompt"
                   class="btn-secondary text-xs"><%= t("install.button") %></button>

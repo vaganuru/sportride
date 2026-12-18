@@ -87,6 +87,18 @@ module ApplicationHelper
     end
   end
 
+  QUESTION_KEYS = %w[book pay cancel membership insurance blood rental pillion carry altitude private stories].freeze
+
+  # "Talk to us on WhatsApp": the support number comes from the SUPPORT_WHATSAPP setting on Render
+  # (international format, e.g. +919876543210). Without it the button is hidden.
+  def support_whatsapp_url(about = nil)
+    digits = ENV["SUPPORT_WHATSAPP"].to_s.gsub(/\D/, "")
+    return if digits.length < 8
+
+    text = [ t("help.whatsapp_hello"), about.presence ].compact.join(" ")
+    "https://wa.me/#{digits}?text=#{ERB::Util.url_encode(text)}"
+  end
+
   def crew_days(count)
     count.to_i == 1 ? t("crew.day_one") : t("crew.days", n: count)
   end
