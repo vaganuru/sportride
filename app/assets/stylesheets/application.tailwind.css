@@ -139,3 +139,6 @@
 .star-input label:hover,
 .star-input label:hover ~ label { color: #f59e0b; }
 .star-input input:focus-visible + label { outline: 2px solid #ea580c; outline-offset: 2px; border-radius: 4px; }
+
+/* Language menu: hide the default disclosure triangle */
+.language-menu > summary::-webkit-details-marker { display: none; }

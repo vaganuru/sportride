@@ -8,6 +8,7 @@ import OfflineController from "./offline_controller"
 import InstallController from "./install_controller"
 import SaveOfflineController from "./save_offline_controller"
 import PhotoPreviewController from "./photo_preview_controller"
+import DropdownController from "./dropdown_controller"
 
 const application = Application.start()
 application.debug = false
@@ -22,3 +23,4 @@ application.register("offline", OfflineController)
 application.register("install", InstallController)
 application.register("save-offline", SaveOfflineController)
 application.register("photo-preview", PhotoPreviewController)
+application.register("dropdown", DropdownController)

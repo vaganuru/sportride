@@ -1,0 +1,188 @@
+es:
+  date:
+    abbr_day_names: [dom, lun, mar, mié, jue, vie, sáb]
+    day_names: [domingo, lunes, martes, miércoles, jueves, viernes, sábado]
+    abbr_month_names: [~, ene, feb, mar, abr, may, jun, jul, ago, sept, oct, nov, dic]
+    month_names: [~, enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+    formats:
+      long: "%-d de %B de %Y"
+  time:
+    formats:
+      ride: "%a %-d %b %Y · %H:%M"
+  layout:
+    default_title: "ThumpNation — Rutas organizadas"
+    demo_banner: "Datos de demostración · solo ejemplos — sin moteros, reservas, alquileres, precios ni seguros reales"
+    footer: "Prototipo de ThumpNation. Una solicitud no es una reserva hasta que el organizador la confirma. No se cobra ningún pago."
+    language: "Idioma"
+    region: "Región"
+  nav:
+    rides: "Rutas"
+    responsibilities: "Responsabilidades"
+    my_rides: "Mis rutas"
+    admin: "Admin"
+    hi: "Hola, %{name}"
+    profile: "Tu perfil y notificaciones"
+    sign_out: "Cerrar sesión"
+    sign_in: "Iniciar sesión"
+    join: "Hazte miembro"
+    notifications_count:
+      zero: "Notificaciones, ninguna sin leer"
+      one: "Notificaciones, 1 sin leer"
+      other: "Notificaciones, %{count} sin leer"
+  sessions:
+    email: "Correo electrónico"
+    password: "Contraseña"
+    not_member: "¿Aún no eres miembro?"
+  install:
+    button: "Instalar la app"
+    ios_hint: "En iPhone: toca Compartir y luego «Añadir a pantalla de inicio»."
+  offline:
+    title: "Estás sin conexión"
+    body: "Esta página no está guardada en tu móvil. Las páginas ya abiertas y las rutas guardadas sin conexión siguen funcionando."
+    try_again: "Ir a las rutas"
+    banner: "Sin conexión — se muestran páginas guardadas."
+    back_online: "Conectado de nuevo"
+  statuses:
+    pending: "Pendiente"
+    confirmed: "Confirmada"
+    waitlisted: "Lista de espera"
+    declined: "Rechazada"
+    cancelled: "Cancelada"
+    draft: "Borrador"
+    announced: "Anunciada"
+  regions:
+    india: "India"
+    europe: "Europa"
+  seasons:
+    spring: "Primavera"
+    summer: "Verano"
+  rides:
+    per_ride: "por ruta"
+    full_waitlist: "Completa · lista de espera"
+    only_seats_left:
+      one: "Solo queda 1 plaza"
+      other: "Solo quedan %{count} plazas"
+    seats_of: "%{left} de %{capacity} plazas libres"
+    index:
+      title: "Próximas rutas"
+      heading: "Rutas en India y Europa"
+      intro: "Rutas en grupo organizadas. Con tu moto o una de alquiler."
+      clear_location: "Quitar ubicación"
+      near_me: "Rutas cerca de mí"
+      location_note: "Tu ubicación se usa una vez para ordenar las rutas y no se guarda."
+      all_regions: "Todas las regiones"
+      all_seasons: "Todas las temporadas"
+      map_label: "Mapa de las próximas rutas"
+      km_from_you: "%{km} km desde ti hasta la salida"
+      none: "No hay rutas con estos filtros. Vuelve pronto."
+      past_heading: "Rutas pasadas y opiniones"
+      past_intro: "Lo que dicen los moteros de las rutas ya realizadas."
+    show:
+      all_rides: "Todas las rutas"
+      save_offline: "Guardar sin conexión"
+      saved_offline: "Guardado — se abre sin cobertura"
+      save_failed: "No se pudo guardar. Inténtalo con cobertura."
+      date_time: "Fecha y hora"
+      price: "Precio"
+      group_size: "Tamaño del grupo"
+      riders:
+        one: "1 motero"
+        other: "%{count} moteros"
+      seats_left: "Plazas libres"
+      route: "Recorrido"
+      route_soon: "Detalles del recorrido próximamente."
+      map_label: "Mapa del recorrido de %{title}"
+      route_km: "Unos %{km} km en línea recta entre los puntos; por carretera es más."
+      map_legend: "Verde = salida, rojo = llegada. Datos del mapa © colaboradores de OpenStreetMap."
+      before_heading: "Antes de solicitar"
+      before_1_html: "Una solicitud <strong>no</strong> es una plaza confirmada hasta que el organizador la confirma."
+      before_2: "Las motos de alquiler y el equipo son limitados y se asignan por orden de llegada."
+      before_3: "ThumpNation no organiza el alojamiento ni las paradas."
+      before_4_html: "Lee las %{link} — el seguro y el carné aún están en revisión."
+      your_request: "Tu solicitud"
+      track_html: "Síguela en %{link}."
+      not_open: "Esta ruta no admite solicitudes."
+      join_heading: "¿Quieres unirte a esta ruta?"
+      join_body: "Los miembros pueden pedir plaza, moto de alquiler y equipo."
+      loading_booking: "Cargando opciones de reserva"
+  reviews:
+    heading: "Opiniones de los moteros"
+    count:
+      one: "1 opinión"
+      other: "%{count} opiniones"
+    none_yet: "Aún no hay opiniones."
+    stars:
+      one: "1 de 5 estrellas"
+      other: "%{count} de 5 estrellas"
+    form_heading: "¿Qué tal la ruta?"
+    rating: "Tu valoración"
+    body: "Tu opinión"
+    photos: "Fotos (opcional)"
+    photo_hint: "Hasta 4 fotos, JPEG, PNG o WebP, de menos de 5 MB cada una."
+    submit: "Publicar opinión"
+    after_ride: "Podrás valorar esta ruta cuando se haya realizado."
+    thanks: "¡Gracias! Tu opinión está publicada."
+    deleted: "Tu opinión se ha eliminado."
+    delete: "Eliminar"
+    delete_confirm: "¿Eliminar tu opinión?"
+    photo_alt: "Foto de la ruta de %{name}"
+  notifications:
+    title: "Notificaciones"
+    intro_html: "Novedades de tus rutas. Elige correo, WhatsApp o SMS en tu %{profile}."
+    settings: "perfil"
+    mark_all_read: "Marcar todo como leído"
+    all_read: "Todas las notificaciones marcadas como leídas."
+    empty: "Nada todavía. Aquí sabrás cuando un organizador responda a tu solicitud."
+    ago: "hace %{time}"
+    sent_via: "enviada por %{channels}"
+    unread: "sin leer"
+    kinds:
+      request_received:
+        title: "Solicitud recibida: %{ride}"
+        body: "Tu solicitud está %{status}. Te avisaremos cuando el organizador decida."
+      new_request:
+        title: "Nueva solicitud: %{ride}"
+        body: "%{name} ha pedido plaza. Abre las solicitudes de la ruta para decidir."
+      confirmed:
+        title: "Estás confirmado: %{ride}"
+        body: "Tu plaza está confirmada. El recorrido y el punto de salida están en la página de la ruta."
+      waitlisted:
+        title: "En lista de espera: %{ride}"
+        body: "La ruta está completa por ahora. Subirás si se libera una plaza."
+      declined:
+        title: "Solicitud rechazada: %{ride}"
+        body: "Esta vez el organizador no pudo ofrecerte plaza. Echa un vistazo a otras rutas."
+      ride_changed:
+        title: "Cambio de horario: %{ride}"
+        body: "Nueva salida: %{when}. Revisa la página de la ruta."
+      ride_cancelled:
+        title: "Ruta cancelada: %{ride}"
+        body: "El organizador ha cancelado esta ruta. Sentimos el cambio de planes."
+      reminder:
+        title: "Recordatorio: %{ride}"
+        body: "Salida %{when} en %{start}. Lleva el carné, el casco y el depósito lleno."
+      review_invite:
+        title: "¿Qué tal %{ride}?"
+        body: "Comparte una opinión y fotos con otros moteros."
+  profiles:
+    title: "Tu perfil"
+    intro: "Tus datos, tu idioma y cómo te mantenemos al día."
+    about_you: "Sobre ti"
+    name: "Nombre"
+    bike_type: "Tipo de moto preferido"
+    language: "Idioma"
+    updates: "Novedades de rutas"
+    email_updates: "Enviarme novedades a %{email}"
+    phone: "Móvil"
+    phone_hint: "Formato internacional con prefijo, p. ej. +34 612 345 678."
+    phone_channel: "Enviar también por"
+    channels:
+      none: "Sin mensajes al móvil"
+      whatsapp: "WhatsApp"
+      sms: "SMS"
+    emergency: "Contacto de emergencia"
+    emergency_hint: "Solo lo ve el responsable de la ruta, el día de una ruta en la que estés confirmado."
+    emergency_name: "Nombre"
+    emergency_phone: "Teléfono"
+    save: "Guardar perfil"
+    saved: "Perfil guardado."

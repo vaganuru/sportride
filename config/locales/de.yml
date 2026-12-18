@@ -14,6 +14,7 @@ de:
     demo_banner: "Demodaten · nur Beispiele — keine echten Fahrer, Buchungen, Mieten, Preise oder Versicherungen"
     footer: "ThumpNation-Prototyp. Eine Anfrage ist erst gebucht, wenn der Organisator sie bestätigt. Es wird keine Zahlung abgewickelt."
     language: "Sprache"
+    region: "Region"
   nav:
     rides: "Touren"
     responsibilities: "Verantwortung"

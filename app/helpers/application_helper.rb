@@ -67,6 +67,14 @@ module ApplicationHelper
     "#{request.path}?#{query.to_query}"
   end
 
+  # Same page with the language menu switched to India or Europe.
+  def region_switch_path(region)
+    return root_path(region: region) unless request.method_symbol.in?(%i[get head])
+
+    query = request.query_parameters.except("locale", "region").merge("region" => region)
+    "#{request.path}?#{query.to_query}"
+  end
+
   def stars(rating)
     full = rating.to_f.round
     tag.span("★" * full + "☆" * (5 - full), class: "tracking-tight text-amber-500",

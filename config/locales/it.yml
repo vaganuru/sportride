@@ -1,0 +1,188 @@
+it:
+  date:
+    abbr_day_names: [dom, lun, mar, mer, gio, ven, sab]
+    day_names: [domenica, lunedì, martedì, mercoledì, giovedì, venerdì, sabato]
+    abbr_month_names: [~, gen, feb, mar, apr, mag, giu, lug, ago, set, ott, nov, dic]
+    month_names: [~, gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]
+    formats:
+      long: "%-d %B %Y"
+  time:
+    formats:
+      ride: "%a %-d %b %Y · %H:%M"
+  layout:
+    default_title: "ThumpNation — Giri organizzati"
+    demo_banner: "Dati demo · solo esempi — nessun motociclista, prenotazione, noleggio, prezzo o assicurazione reale"
+    footer: "Prototipo ThumpNation. Una richiesta non è una prenotazione finché l'organizzatore non la conferma. Nessun pagamento viene addebitato."
+    language: "Lingua"
+    region: "Regione"
+  nav:
+    rides: "Giri"
+    responsibilities: "Responsabilità"
+    my_rides: "I miei giri"
+    admin: "Admin"
+    hi: "Ciao, %{name}"
+    profile: "Il tuo profilo e le notifiche"
+    sign_out: "Esci"
+    sign_in: "Accedi"
+    join: "Diventa socio"
+    notifications_count:
+      zero: "Notifiche, nessuna da leggere"
+      one: "Notifiche, 1 da leggere"
+      other: "Notifiche, %{count} da leggere"
+  sessions:
+    email: "Email"
+    password: "Password"
+    not_member: "Non sei ancora socio?"
+  install:
+    button: "Installa l'app"
+    ios_hint: "Su iPhone: tocca Condividi, poi “Aggiungi alla schermata Home”."
+  offline:
+    title: "Sei offline"
+    body: "Questa pagina non è salvata sul telefono. Le pagine già aperte e i giri salvati offline funzionano ancora."
+    try_again: "Vai ai giri"
+    banner: "Nessuna connessione — mostro le pagine salvate."
+    back_online: "Di nuovo online"
+  statuses:
+    pending: "In attesa"
+    confirmed: "Confermata"
+    waitlisted: "Lista d'attesa"
+    declined: "Rifiutata"
+    cancelled: "Annullata"
+    draft: "Bozza"
+    announced: "Annunciato"
+  regions:
+    india: "India"
+    europe: "Europa"
+  seasons:
+    spring: "Primavera"
+    summer: "Estate"
+  rides:
+    per_ride: "a giro"
+    full_waitlist: "Completo · lista d'attesa"
+    only_seats_left:
+      one: "Solo 1 posto libero"
+      other: "Solo %{count} posti liberi"
+    seats_of: "%{left} posti liberi su %{capacity}"
+    index:
+      title: "Prossimi giri"
+      heading: "Giri in India ed Europa"
+      intro: "Giri di gruppo organizzati. Con la tua moto o una a noleggio."
+      clear_location: "Rimuovi posizione"
+      near_me: "Giri vicino a me"
+      location_note: "La tua posizione serve una volta per ordinare i giri e non viene salvata."
+      all_regions: "Tutte le regioni"
+      all_seasons: "Tutte le stagioni"
+      map_label: "Mappa dei prossimi giri"
+      km_from_you: "%{km} km da te alla partenza"
+      none: "Nessun giro con questi filtri. Riprova presto."
+      past_heading: "Giri passati e recensioni"
+      past_intro: "Cosa dicono i motociclisti dei giri già fatti."
+    show:
+      all_rides: "Tutti i giri"
+      save_offline: "Salva offline"
+      saved_offline: "Salvato — si apre anche senza rete"
+      save_failed: "Salvataggio non riuscito. Riprova con la rete."
+      date_time: "Data e ora"
+      price: "Prezzo"
+      group_size: "Dimensione del gruppo"
+      riders:
+        one: "1 motociclista"
+        other: "%{count} motociclisti"
+      seats_left: "Posti liberi"
+      route: "Percorso"
+      route_soon: "Dettagli del percorso in arrivo."
+      map_label: "Mappa del percorso di %{title}"
+      route_km: "Circa %{km} km in linea d'aria tra i punti; la strada è più lunga."
+      map_legend: "Verde = partenza, rosso = arrivo. Dati mappa © contributori OpenStreetMap."
+      before_heading: "Prima di fare richiesta"
+      before_1_html: "Una richiesta <strong>non</strong> è un posto confermato finché l'organizzatore non la conferma."
+      before_2: "Moto a noleggio e attrezzatura sono limitate e assegnate in ordine di arrivo."
+      before_3: "Alloggio e soste non sono organizzati da ThumpNation."
+      before_4_html: "Leggi le %{link} — assicurazione e patente sono ancora in verifica."
+      your_request: "La tua richiesta"
+      track_html: "Seguila in %{link}."
+      not_open: "Questo giro non accetta richieste."
+      join_heading: "Vuoi partecipare a questo giro?"
+      join_body: "I soci possono richiedere un posto, una moto a noleggio e l'attrezzatura."
+      loading_booking: "Caricamento opzioni di prenotazione"
+  reviews:
+    heading: "Recensioni dei motociclisti"
+    count:
+      one: "1 recensione"
+      other: "%{count} recensioni"
+    none_yet: "Ancora nessuna recensione."
+    stars:
+      one: "1 stella su 5"
+      other: "%{count} stelle su 5"
+    form_heading: "Com'è andato il giro?"
+    rating: "Il tuo voto"
+    body: "La tua recensione"
+    photos: "Foto (facoltative)"
+    photo_hint: "Fino a 4 foto, JPEG, PNG o WebP, ognuna sotto 5 MB."
+    submit: "Pubblica recensione"
+    after_ride: "Potrai recensire questo giro dopo che si è svolto."
+    thanks: "Grazie! La tua recensione è pubblicata."
+    deleted: "La tua recensione è stata eliminata."
+    delete: "Elimina"
+    delete_confirm: "Eliminare la tua recensione?"
+    photo_alt: "Foto del giro di %{name}"
+  notifications:
+    title: "Notifiche"
+    intro_html: "Aggiornamenti sui tuoi giri. Scegli email, WhatsApp o SMS nel tuo %{profile}."
+    settings: "profilo"
+    mark_all_read: "Segna tutte come lette"
+    all_read: "Tutte le notifiche segnate come lette."
+    empty: "Ancora niente. Qui saprai quando un organizzatore risponde alla tua richiesta."
+    ago: "%{time} fa"
+    sent_via: "inviata via %{channels}"
+    unread: "da leggere"
+    kinds:
+      request_received:
+        title: "Richiesta ricevuta: %{ride}"
+        body: "La tua richiesta è %{status}. Ti avviseremo quando l'organizzatore decide."
+      new_request:
+        title: "Nuova richiesta: %{ride}"
+        body: "%{name} ha chiesto un posto. Apri le richieste del giro per decidere."
+      confirmed:
+        title: "Sei confermato: %{ride}"
+        body: "Il tuo posto è confermato. Percorso e punto di partenza sono nella pagina del giro."
+      waitlisted:
+        title: "In lista d'attesa: %{ride}"
+        body: "Il giro è al completo. Salirai se si libera un posto."
+      declined:
+        title: "Richiesta rifiutata: %{ride}"
+        body: "Questa volta l'organizzatore non ha potuto offrirti un posto. Guarda gli altri giri."
+      ride_changed:
+        title: "Orario cambiato: %{ride}"
+        body: "Nuova partenza: %{when}. Controlla la pagina del giro."
+      ride_cancelled:
+        title: "Giro annullato: %{ride}"
+        body: "L'organizzatore ha annullato questo giro. Ci dispiace per il cambio di programma."
+      reminder:
+        title: "Promemoria: %{ride}"
+        body: "Partenza %{when} da %{start}. Porta patente, casco e il pieno."
+      review_invite:
+        title: "Com'è andato %{ride}?"
+        body: "Condividi una recensione e foto con gli altri motociclisti."
+  profiles:
+    title: "Il tuo profilo"
+    intro: "I tuoi dati, la lingua e come ti teniamo aggiornato."
+    about_you: "Su di te"
+    name: "Nome"
+    bike_type: "Tipo di moto preferito"
+    language: "Lingua"
+    updates: "Aggiornamenti sui giri"
+    email_updates: "Inviami aggiornamenti a %{email}"
+    phone: "Cellulare"
+    phone_hint: "Formato internazionale con prefisso, es. +39 312 345 6789."
+    phone_channel: "Invia aggiornamenti anche via"
+    channels:
+      none: "Nessun messaggio sul telefono"
+      whatsapp: "WhatsApp"
+      sms: "SMS"
+    emergency: "Contatto di emergenza"
+    emergency_hint: "Lo vede solo il capogita, il giorno di un giro per cui sei confermato."
+    emergency_name: "Nome"
+    emergency_phone: "Telefono"
+    save: "Salva profilo"
+    saved: "Profilo salvato."

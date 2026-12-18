@@ -1,0 +1,188 @@
+fr:
+  date:
+    abbr_day_names: [dim., lun., mar., mer., jeu., ven., sam.]
+    day_names: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
+    abbr_month_names: [~, janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
+    month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+    formats:
+      long: "%-d %B %Y"
+  time:
+    formats:
+      ride: "%a %-d %b %Y · %H:%M"
+  layout:
+    default_title: "ThumpNation — Balades organisées"
+    demo_banner: "Données de démo · exemples seulement — aucun motard, réservation, location, prix ou assurance réels"
+    footer: "Prototype ThumpNation. Une demande n'est pas une réservation tant que l'organisateur ne l'a pas confirmée. Aucun paiement n'est encaissé."
+    language: "Langue"
+    region: "Région"
+  nav:
+    rides: "Balades"
+    responsibilities: "Responsabilités"
+    my_rides: "Mes balades"
+    admin: "Admin"
+    hi: "Bonjour, %{name}"
+    profile: "Ton profil et tes notifications"
+    sign_out: "Se déconnecter"
+    sign_in: "Se connecter"
+    join: "Devenir membre"
+    notifications_count:
+      zero: "Notifications, aucune non lue"
+      one: "Notifications, 1 non lue"
+      other: "Notifications, %{count} non lues"
+  sessions:
+    email: "E-mail"
+    password: "Mot de passe"
+    not_member: "Pas encore membre ?"
+  install:
+    button: "Installer l'appli"
+    ios_hint: "Sur iPhone : touche Partager, puis « Sur l'écran d'accueil »."
+  offline:
+    title: "Tu es hors ligne"
+    body: "Cette page n'est pas enregistrée sur ton téléphone. Les pages déjà ouvertes et les balades enregistrées hors ligne fonctionnent toujours."
+    try_again: "Voir les balades"
+    banner: "Pas de connexion — pages enregistrées affichées."
+    back_online: "De nouveau en ligne"
+  statuses:
+    pending: "En attente"
+    confirmed: "Confirmée"
+    waitlisted: "Liste d'attente"
+    declined: "Refusée"
+    cancelled: "Annulée"
+    draft: "Brouillon"
+    announced: "Annoncée"
+  regions:
+    india: "Inde"
+    europe: "Europe"
+  seasons:
+    spring: "Printemps"
+    summer: "Été"
+  rides:
+    per_ride: "par balade"
+    full_waitlist: "Complet · liste d'attente"
+    only_seats_left:
+      one: "Plus qu'1 place"
+      other: "Plus que %{count} places"
+    seats_of: "%{left} places libres sur %{capacity}"
+    index:
+      title: "Prochaines balades"
+      heading: "Balades en Inde et en Europe"
+      intro: "Balades en groupe organisées. Avec ta moto ou une moto de location."
+      clear_location: "Effacer la position"
+      near_me: "Balades près de moi"
+      location_note: "Ta position sert une fois à trier les balades et n'est pas enregistrée."
+      all_regions: "Toutes les régions"
+      all_seasons: "Toutes les saisons"
+      map_label: "Carte des prochaines balades"
+      km_from_you: "%{km} km de toi jusqu'au départ"
+      none: "Aucune balade avec ces filtres. Reviens bientôt."
+      past_heading: "Balades passées et avis"
+      past_intro: "Ce que les motards disent des balades déjà faites."
+    show:
+      all_rides: "Toutes les balades"
+      save_offline: "Enregistrer hors ligne"
+      saved_offline: "Enregistré — s'ouvre sans réseau"
+      save_failed: "Échec de l'enregistrement. Réessaie avec du réseau."
+      date_time: "Date et heure"
+      price: "Prix"
+      group_size: "Taille du groupe"
+      riders:
+        one: "1 motard"
+        other: "%{count} motards"
+      seats_left: "Places libres"
+      route: "Itinéraire"
+      route_soon: "Détails de l'itinéraire bientôt disponibles."
+      map_label: "Carte de l'itinéraire de %{title}"
+      route_km: "Environ %{km} km à vol d'oiseau entre les points ; la route est plus longue."
+      map_legend: "Vert = départ, rouge = arrivée. Données cartographiques © contributeurs OpenStreetMap."
+      before_heading: "Avant ta demande"
+      before_1_html: "Une demande n'est <strong>pas</strong> une place confirmée tant que l'organisateur ne l'a pas validée."
+      before_2: "Les motos de location et l'équipement sont limités et attribués par ordre d'arrivée."
+      before_3: "L'hébergement et les arrêts ne sont pas organisés par ThumpNation."
+      before_4_html: "Lis les %{link} — assurance et permis sont encore en cours de vérification."
+      your_request: "Ta demande"
+      track_html: "Suis-la dans %{link}."
+      not_open: "Cette balade n'accepte pas de demandes."
+      join_heading: "Envie de rejoindre cette balade ?"
+      join_body: "Les membres peuvent demander une place, une moto de location et de l'équipement."
+      loading_booking: "Chargement des options de réservation"
+  reviews:
+    heading: "Avis des motards"
+    count:
+      one: "1 avis"
+      other: "%{count} avis"
+    none_yet: "Pas encore d'avis."
+    stars:
+      one: "1 étoile sur 5"
+      other: "%{count} étoiles sur 5"
+    form_heading: "Comment s'est passée la balade ?"
+    rating: "Ta note"
+    body: "Ton avis"
+    photos: "Photos (facultatif)"
+    photo_hint: "Jusqu'à 4 photos, JPEG, PNG ou WebP, moins de 5 Mo chacune."
+    submit: "Publier l'avis"
+    after_ride: "Tu pourras donner ton avis après la balade."
+    thanks: "Merci ! Ton avis est publié."
+    deleted: "Ton avis a été supprimé."
+    delete: "Supprimer"
+    delete_confirm: "Supprimer ton avis ?"
+    photo_alt: "Photo de balade de %{name}"
+  notifications:
+    title: "Notifications"
+    intro_html: "Les nouvelles de tes balades. Choisis e-mail, WhatsApp ou SMS dans ton %{profile}."
+    settings: "profil"
+    mark_all_read: "Tout marquer comme lu"
+    all_read: "Toutes les notifications sont marquées comme lues."
+    empty: "Rien pour l'instant. Tu seras prévenu ici quand un organisateur répondra à ta demande."
+    ago: "il y a %{time}"
+    sent_via: "envoyée par %{channels}"
+    unread: "non lue"
+    kinds:
+      request_received:
+        title: "Demande reçue : %{ride}"
+        body: "Ta demande est %{status}. Nous te préviendrons dès que l'organisateur aura décidé."
+      new_request:
+        title: "Nouvelle demande : %{ride}"
+        body: "%{name} demande une place. Ouvre les demandes de la balade pour décider."
+      confirmed:
+        title: "Tu es confirmé : %{ride}"
+        body: "Ta place est confirmée. L'itinéraire et le point de départ sont sur la page de la balade."
+      waitlisted:
+        title: "En liste d'attente : %{ride}"
+        body: "La balade est complète pour l'instant. Tu monteras si une place se libère."
+      declined:
+        title: "Demande refusée : %{ride}"
+        body: "L'organisateur n'a pas pu te proposer de place cette fois. Regarde les autres balades."
+      ride_changed:
+        title: "Horaire modifié : %{ride}"
+        body: "Nouveau départ : %{when}. Vérifie la page de la balade."
+      ride_cancelled:
+        title: "Balade annulée : %{ride}"
+        body: "L'organisateur a annulé cette balade. Désolé pour ce changement."
+      reminder:
+        title: "Rappel : %{ride}"
+        body: "Départ %{when} à %{start}. Prends ton permis, ton casque et fais le plein."
+      review_invite:
+        title: "Comment était %{ride} ?"
+        body: "Partage un avis et des photos avec les autres motards."
+  profiles:
+    title: "Ton profil"
+    intro: "Tes informations, ta langue et comment nous te tenons informé."
+    about_you: "À propos de toi"
+    name: "Nom"
+    bike_type: "Type de moto préféré"
+    language: "Langue"
+    updates: "Nouvelles des balades"
+    email_updates: "M'envoyer les nouvelles à %{email}"
+    phone: "Portable"
+    phone_hint: "Format international avec indicatif, ex. +33 6 12 34 56 78."
+    phone_channel: "Envoyer aussi par"
+    channels:
+      none: "Aucun message sur le téléphone"
+      whatsapp: "WhatsApp"
+      sms: "SMS"
+    emergency: "Contact d'urgence"
+    emergency_hint: "Seul le responsable de la balade le voit, le jour d'une balade où tu es confirmé."
+    emergency_name: "Nom"
+    emergency_phone: "Téléphone"
+    save: "Enregistrer le profil"
+    saved: "Profil enregistré."

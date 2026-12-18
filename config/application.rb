@@ -24,8 +24,8 @@ module Thumpnation
     config.time_zone = "Europe/Berlin"
     config.generators.system_tests = nil
 
-    # Languages: English, Hindi, German. Missing keys fall back to English.
-    config.i18n.available_locales = %i[en hi de]
+    # Languages: English; India: Hindi, Telugu, Tamil, Kannada, Marathi; Europe: German, Italian, French, Spanish. Missing keys fall back to English.
+    config.i18n.available_locales = %i[en hi te ta kn mr de it fr es]
     config.i18n.default_locale = :en
     config.i18n.fallbacks = [ :en ]
 

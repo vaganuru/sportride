@@ -44,12 +44,14 @@
         <div class="flex items-center gap-2 text-sm">
           <% if authenticated? %>
             <%= render "notifications/bell", user: Current.user %>
+            <%= render "shared/language_menu" %>
             <%= link_to t("nav.hi", name: Current.user.first_name), edit_profile_path,
                         class: "rounded-md px-2 py-2 text-gray-300 hover:text-white", title: t("nav.profile") %>
             <%= button_to t("nav.sign_out"), session_path, method: :delete,
                           form: { data: { forget_offline: true } },
                           class: "rounded-md px-3 py-2 text-gray-300 hover:bg-gray-700 hover:text-white" %>
           <% else %>
+            <%= render "shared/language_menu" %>
             <%= link_to t("nav.sign_in"), new_session_path, class: "rounded-md px-3 py-2 text-gray-300 hover:text-white" %>
             <%= link_to t("nav.join"), new_registration_path, class: "btn-primary" %>
           <% end %>
@@ -77,16 +79,6 @@
                   class="btn-secondary text-xs"><%= t("install.button") %></button>
           <p hidden data-install-target="iosHint" class="text-gray-600"><%= t("install.ios_hint") %></p>
         </div>
-        <nav aria-label="<%= t('layout.language') %>" class="flex items-center gap-1">
-          <% { "en" => "English", "hi" => "हिन्दी", "de" => "Deutsch" }.each do |code, name| %>
-            <% if I18n.locale.to_s == code %>
-              <span class="rounded bg-gray-200 px-2 py-1 font-semibold text-gray-800" aria-current="true"><%= name %></span>
-            <% else %>
-              <%= link_to name, locale_switch_path(code), lang: code, hreflang: code,
-                          class: "rounded px-2 py-1 hover:bg-gray-200 hover:text-gray-800" %>
-            <% end %>
-          <% end %>
-        </nav>
       </div>
     </footer>
   </body>

@@ -117,6 +117,33 @@ class RiderFeaturesTest < ActionDispatch::IntegrationTest
     assert_match "Touren in Indien &amp; Europa", response.body
   end
 
+  test "the language menu offers Indian languages for India and European ones for Europe" do
+    get rides_path(locale: "te")
+    assert_select "html[lang=te]"
+    assert_select ".language-menu summary", text: /TE/
+    assert_select ".language-menu a[hreflang=hi]"
+    assert_select ".language-menu a[hreflang=de]", count: 0
+
+    get rides_path(region: "europe") # Telugu isn't offered in Europe → English
+    assert_select "html[lang=en]"
+    assert_select ".language-menu a[hreflang=fr]"
+    assert_select ".language-menu a[hreflang=ta]", count: 0
+
+    get rides_path(locale: "es")
+    assert_select "html[lang=es]"
+    assert_match "Rutas en India y Europa", response.body
+
+    get rides_path(locale: "kn")
+    assert_select "html[lang=kn]"
+    assert_select ".language-menu a[hreflang=mr]"
+  end
+
+  test "Indian browsers start with the India language list" do
+    get rides_path, headers: { "Accept-Language" => "en-IN,en;q=0.9" }
+    assert_select "html[lang=en]"
+    assert_select ".language-menu a[hreflang=hi]"
+  end
+
   test "browser language is used when nothing was chosen" do
     get rides_path, headers: { "Accept-Language" => "de-DE,de;q=0.9" }
     assert_select "html[lang=de]"

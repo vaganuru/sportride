@@ -2,7 +2,18 @@ class User < ApplicationRecord
   EXPERIENCE_LEVELS = %w[beginner intermediate advanced].freeze
   BIKE_TYPES = [ "Sport", "Sport-touring", "Naked", "Other" ].freeze
   PHONE_CHANNELS = %w[none whatsapp sms].freeze
-  LOCALES = %w[en hi de].freeze
+  # code => name shown in the language menu (in its own language)
+  LANGUAGES = { "en" => "English", "hi" => "हिन्दी", "te" => "తెలుగు", "ta" => "தமிழ்", "kn" => "ಕನ್ನಡ",
+                "mr" => "मराठी", "de" => "Deutsch", "it" => "Italiano", "fr" => "Français",
+                "es" => "Español" }.freeze
+  LOCALES = LANGUAGES.keys.freeze
+  # The language menu offers Indian languages for India and European ones for Europe.
+  REGION_LOCALES = { "india" => %w[en hi te ta kn mr], "europe" => %w[en de it fr es] }.freeze
+
+  # "india" / "europe" for a region-specific language, nil for English (used in both).
+  def self.region_for_locale(code)
+    REGION_LOCALES.find { |region, codes| code.to_s != "en" && codes.include?(code.to_s) }&.first
+  end
   PHONE_FORMAT = /\A\+[1-9]\d{6,14}\z/ # international format, e.g. +919876543210
 
   has_secure_password

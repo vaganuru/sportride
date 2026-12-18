@@ -19,7 +19,9 @@
       </div>
       <div>
         <%= form.label :locale, t("profiles.language"), class: "label" %>
-        <%= form.select :locale, [ [ "English", "en" ], [ "हिन्दी (Hindi)", "hi" ], [ "Deutsch (German)", "de" ] ], {}, class: "input" %>
+        <%= form.select :locale, grouped_options_for_select(
+      User::REGION_LOCALES.map { |region, codes| [ t("regions.#{region}"), codes.map { |c| [ User::LANGUAGES[c], c ] } ] },
+      @user.locale), {}, class: "input" %>
       </div>
     </section>
 

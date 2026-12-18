@@ -7,6 +7,7 @@ en:
     demo_banner: "Demo data · sample only — no real riders, bookings, rentals, prices or insurance"
     footer: "ThumpNation prototype. A ride request is not a confirmed booking until the organizer confirms it. No payment is taken."
     language: "Language"
+    region: "Region"
   nav:
     rides: "Rides"
     responsibilities: "Responsibilities"
