@@ -35,7 +35,8 @@
 </section>
 
 <%# 2. Next rides: the fastest path to a booking. Map stays behind a button. %>
-<section id="rides" class="mx-auto max-w-6xl scroll-mt-4 px-4 pb-10 pt-20" data-controller="reveal">
+<section id="rides" class="mx-auto max-w-6xl scroll-mt-4 px-4 pb-10 pt-20" data-controller="reveal"
+         data-reveal-show-text-value="<%= t('home.rides.show_map') %>" data-reveal-hide-text-value="<%= t('home.rides.show_list') %>">
   <div class="flex flex-wrap items-end justify-between gap-4">
     <div>
       <h2 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("home.rides.heading") %></h2>
@@ -43,8 +44,7 @@
     </div>
     <div class="flex flex-wrap gap-2">
       <button type="button" class="inline-flex items-center gap-2 rounded-[10px] border-[1.5px] border-ink bg-white px-5 py-3 font-bold text-ink hover:bg-gray-50"
-              data-action="reveal#toggle" aria-expanded="false" data-reveal-target="button"
-              data-reveal-show-text-value="<%= t('home.rides.show_map') %>" data-reveal-hide-text-value="<%= t('home.rides.show_list') %>">
+              data-action="reveal#toggle" aria-expanded="false" data-reveal-target="button">
         <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
         <span data-reveal-target="label"><%= t("home.rides.show_map") %></span>
       </button>

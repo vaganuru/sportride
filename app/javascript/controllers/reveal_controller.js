@@ -13,7 +13,8 @@ export default class extends Controller {
       this.panelTarget.append(this.templateTarget.content.cloneNode(true))
     }
     this.panelTarget.hidden = !showing
-    this.listTarget.hidden = showing
+    // A class, not the hidden attribute: the list's own display:grid would win over it.
+    this.listTarget.classList.toggle("hidden", showing)
     this.buttonTarget.setAttribute("aria-expanded", String(showing))
     this.labelTarget.textContent = showing ? this.hideTextValue : this.showTextValue
   }
