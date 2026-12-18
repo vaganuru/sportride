@@ -101,6 +101,22 @@ fr:
       private:
         q: Mon groupe peut-il réserver une balade privée ?
         a: Oui. Envoie-nous vos dates, la taille du groupe et une idée d'itinéraire, on prépare le reste.
+    bikes:
+      heading: Roule avec la moto que tu aimes
+      intro: Chaque balade indique les motos adaptées. Viens avec la tienne ou loue-en une chez un partenaire.
+      classic:
+        title: Classiques et customs
+        examples: Royal Enfield Classic 350, Bullet 350, Meteor 350
+        body: Le battement d'un monocylindre. Rythme tranquille, escapades du week-end et longues journées sur la route.
+      adventure:
+        title: Trail
+        examples: Royal Enfield Himalayan 450, KTM 390 Adventure, Hero Xpulse 200
+        body: Grand débattement, selle haute, routes cassantes. Faites pour l'Himalaya, le Spiti et le Ladakh.
+      sport:
+        title: Sportives
+        examples: KTM RC 390, Yamaha R15, TVS Apache RR 310
+        body: Tenue de route précise et routes de montagne sinueuses. Balades d'une journée, plus courtes et rapides, sur bon bitume.
+      note: Les marques et noms de modèles appartiennent à leurs propriétaires. Les illustrations sont les nôtres.
   group_enquiries:
     title: Organiser une balade privée
     intro: Parle-nous de ta bande. Nous reviendrons vers toi avec un itinéraire et un prix tout compris.

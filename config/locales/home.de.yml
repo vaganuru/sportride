@@ -101,6 +101,22 @@ de:
       private:
         q: Kann meine Gruppe eine private Tour buchen?
         a: Ja. Schick uns Termin, Gruppengröße und Routenidee, wir planen den Rest.
+    bikes:
+      heading: Fahr das Motorrad, das du liebst
+      intro: Jede Tour sagt, welche Motorräder passen. Bring dein eigenes mit oder miete eins bei einem Partnerladen.
+      classic:
+        title: Klassiker und Cruiser
+        examples: Royal Enfield Classic 350, Bullet 350, Meteor 350
+        body: Der Puls eines Einzylinders. Entspanntes Tempo, Wochenendtrips und lange Tage auf dem Highway.
+      adventure:
+        title: Adventure
+        examples: Royal Enfield Himalayan 450, KTM 390 Adventure, Hero Xpulse 200
+        body: Viel Federweg, hohe Sitzbank, raue Straßen. Gebaut für Himalaya, Spiti und Ladakh.
+      sport:
+        title: Sport
+        examples: KTM RC 390, Yamaha R15, TVS Apache RR 310
+        body: Präzises Handling und kurvige Ghat-Straßen. Kürzere, schnellere Tagestouren auf gutem Asphalt.
+      note: Marken- und Modellnamen gehören ihren Inhabern. Die Illustrationen sind unsere eigenen.
   group_enquiries:
     title: Private Gruppentour planen
     intro: Erzähl uns von deiner Truppe. Wir melden uns mit einer Route und einem Komplettpreis.

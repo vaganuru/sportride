@@ -101,6 +101,22 @@ en:
       private:
         q: Can my group book a private ride?
         a: Yes. Send us your dates, group size and route idea, and we plan the rest.
+    bikes:
+      heading: Ride the bike you love
+      intro: Every ride says which bikes suit it. Bring your own, or rent one from a partner shop.
+      classic:
+        title: Classic and cruisers
+        examples: Royal Enfield Classic 350, Bullet 350, Meteor 350
+        body: The thump of a single cylinder. Relaxed pace, weekend getaways and long highway days.
+      adventure:
+        title: Adventure
+        examples: Royal Enfield Himalayan 450, KTM 390 Adventure, Hero Xpulse 200
+        body: Long travel, tall seat, rough roads. Built for the Himalayas, Spiti and Ladakh.
+      sport:
+        title: Sport
+        examples: KTM RC 390, Yamaha R15, TVS Apache RR 310
+        body: Sharp handling and twisty ghat roads. Shorter, faster day rides on good tarmac.
+      note: Brand and model names belong to their owners. Illustrations are our own.
   group_enquiries:
     title: Plan a private group ride
     intro: Tell us about your crew. We will get back to you with a route and an all-in price.

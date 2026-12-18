@@ -101,6 +101,22 @@ es:
       private:
         q: "¿Puede mi grupo reservar una ruta privada?"
         a: Sí. Envíanos fechas, tamaño del grupo e idea de ruta, y planificamos el resto.
+    bikes:
+      heading: Conduce la moto que te gusta
+      intro: Cada ruta indica qué motos le van bien. Trae la tuya o alquila una en una tienda asociada.
+      classic:
+        title: Clásicas y cruiser
+        examples: Royal Enfield Classic 350, Bullet 350, Meteor 350
+        body: El latido de un monocilíndrico. Ritmo tranquilo, escapadas de fin de semana y largos días de carretera.
+      adventure:
+        title: Trail
+        examples: Royal Enfield Himalayan 450, KTM 390 Adventure, Hero Xpulse 200
+        body: Mucho recorrido, asiento alto, caminos duros. Hechas para el Himalaya, Spiti y Ladakh.
+      sport:
+        title: Deportivas
+        examples: KTM RC 390, Yamaha R15, TVS Apache RR 310
+        body: Manejo preciso y carreteras de montaña con curvas. Rutas de un día más cortas y rápidas sobre buen asfalto.
+      note: Las marcas y nombres de modelos pertenecen a sus propietarios. Las ilustraciones son nuestras.
   group_enquiries:
     title: Planificar una ruta privada
     intro: Cuéntanos sobre tu grupo. Te responderemos con una ruta y un precio con todo incluido.

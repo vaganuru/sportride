@@ -101,6 +101,22 @@ it:
       private:
         q: Il mio gruppo può prenotare un giro privato?
         a: Sì. Mandaci date, numero di persone e idea di percorso, al resto pensiamo noi.
+    bikes:
+      heading: Guida la moto che ami
+      intro: Ogni giro indica le moto adatte. Porta la tua o noleggiane una da un negozio partner.
+      classic:
+        title: Classiche e cruiser
+        examples: Royal Enfield Classic 350, Bullet 350, Meteor 350
+        body: Il battito del monocilindrico. Ritmo rilassato, weekend fuori porta e lunghe giornate in autostrada.
+      adventure:
+        title: Adventure
+        examples: Royal Enfield Himalayan 450, KTM 390 Adventure, Hero Xpulse 200
+        body: Escursione lunga, sella alta, strade dure. Fatte per Himalaya, Spiti e Ladakh.
+      sport:
+        title: Sportive
+        examples: KTM RC 390, Yamaha R15, TVS Apache RR 310
+        body: Guida precisa e strade di montagna tutte curve. Giri giornalieri più brevi e veloci su buon asfalto.
+      note: Marchi e nomi dei modelli appartengono ai rispettivi proprietari. Le illustrazioni sono nostre.
   group_enquiries:
     title: Organizza un giro privato
     intro: Raccontaci del tuo gruppo. Ti risponderemo con un percorso e un prezzo tutto compreso.

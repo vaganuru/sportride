@@ -32,8 +32,8 @@
     <nav class="bg-gray-900">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <div class="flex flex-wrap items-center gap-1">
-          <%= link_to root_path, class: "mr-4 flex items-center gap-2 text-lg font-extrabold text-white" do %>
-            <span aria-hidden="true">🏍️</span> ThumpNation
+          <%= link_to root_path, class: "mr-4 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white", aria: { label: "ThumpNation home" } do %>
+            <%= render "shared/logo" %>
           <% end %>
           <%= nav_link t("nav.rides"), rides_path %>
           <%= nav_link t("nav.responsibilities"), responsibilities_path %>

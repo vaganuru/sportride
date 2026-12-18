@@ -15,7 +15,16 @@
       <%= tag.source src: @hero_video %>
     <% end %>
   <% end %>
-  <div class="absolute inset-0 bg-ink/60"></div>
+  <% unless @hero_image %>
+    <%# No photo yet: draw the scene so the first screen says "motorbikes" at a glance. %>
+    <svg class="absolute inset-x-0 bottom-0 h-48 w-full text-[#1F2833]" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 200V120l120-50 90 40 150-90 140 80 110-40 160 70 130-60 170 50 140-70 130 60 100-30v140z" fill="currentColor"/>
+    </svg>
+    <div class="pointer-events-none absolute bottom-8 right-[-3%] hidden w-[34%] max-w-[460px] text-saffron opacity-80 xl:block">
+      <%= render "shared/bikes/classic", css: "w-full h-auto" %>
+    </div>
+  <% end %>
+  <div class="absolute inset-0 <%= @hero_image ? 'bg-ink/60' : 'bg-transparent' %>"></div>
   <div class="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-28">
     <p class="mb-4 text-base font-semibold text-[#F6C27A]"><%= t("home.hero.eyebrow") %></p>
     <h1 class="max-w-4xl text-5xl font-extrabold leading-[0.95] tracking-tight [font-stretch:72%] sm:text-7xl lg:text-[88px]">
@@ -66,8 +75,9 @@
             <%= image_tag rails_blob_path(ride.cover_photo, disposition: "inline"), alt: "", loading: "lazy",
                   class: "aspect-[16/10] w-full object-cover" %>
           <% else %>
-            <div class="flex aspect-[16/10] w-full items-end bg-[#2E3A47] p-5">
-              <span class="text-2xl font-extrabold text-white/90 [font-stretch:75%]"><%= ride.origin %> → <%= ride.destination %></span>
+            <div class="relative flex aspect-[16/10] w-full items-end overflow-hidden bg-[#2E3A47] p-5">
+              <%= render "shared/bikes/#{ride.region == 'india' ? 'adventure' : 'classic'}", css: "absolute -right-4 top-4 h-auto w-3/4 text-saffron/80" %>
+              <span class="relative text-2xl font-extrabold text-white [font-stretch:75%]"><%= ride.origin %> → <%= ride.destination %></span>
             </div>
           <% end %>
         <% end %>
@@ -113,6 +123,25 @@
   <% if @rides.empty? %>
     <p class="mt-6 text-gray-600"><%= t("rides.index.none") %></p>
   <% end %>
+</section>
+
+<%# Bike types: makes "motorbikes" unmistakable and lets riders see themselves. %>
+<section id="bikes" class="bg-ink text-white">
+  <div class="mx-auto max-w-6xl px-4 py-16">
+    <h2 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("home.bikes.heading") %></h2>
+    <p class="mt-3 max-w-2xl text-lg text-gray-300"><%= t("home.bikes.intro") %></p>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <% %w[classic adventure sport].each do |kind| %>
+        <div class="rounded-2xl bg-[#222D3A] p-6 ring-1 ring-white/10">
+          <%= render "shared/bikes/#{kind}", css: "h-28 w-auto text-saffron" %>
+          <h3 class="mt-4 text-2xl font-extrabold [font-stretch:80%]"><%= t("home.bikes.#{kind}.title") %></h3>
+          <p class="mt-1 text-sm font-semibold text-[#F6C27A]"><%= t("home.bikes.#{kind}.examples") %></p>
+          <p class="mt-2 leading-relaxed text-gray-300"><%= t("home.bikes.#{kind}.body") %></p>
+        </div>
+      <% end %>
+    </div>
+    <p class="mt-6 text-sm text-gray-400"><%= t("home.bikes.note") %></p>
+  </div>
 </section>
 
 <%# 3. Why pay instead of planning it with friends? Honest comparison. %>

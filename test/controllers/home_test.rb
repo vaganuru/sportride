@@ -20,6 +20,10 @@ class HomeTest < ActionDispatch::IntegrationTest
     assert_select "table th[scope=row]", count: 6
     assert_select "a[href='#{new_group_enquiry_path}']"
     assert_select "#faq details", count: 4
+    # motorbikes are visible: logo mark, hero bike, bike types
+    assert_select "header a[aria-label='ThumpNation home'] svg, nav a[aria-label='ThumpNation home'] svg"
+    assert_select "#bikes h3", count: 3
+    assert_match "Royal Enfield Himalayan 450", response.body
   end
 
   test "the homepage is translated" do

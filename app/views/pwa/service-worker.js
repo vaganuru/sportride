@@ -1,6 +1,6 @@
 // ThumpNation service worker: makes the site installable and keeps ride pages,
 // route maps and the ride-day list readable without signal (e.g. high passes on the Leh road).
-const VERSION = "v1"
+const VERSION = "v2"
 const STATIC = `tn-static-${VERSION}`
 const PAGES = "tn-pages-v1"
 const TILES = "tn-tiles-v1"
