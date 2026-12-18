@@ -6,6 +6,7 @@ class RideRequestsController < ApplicationController
                             .includes(:ride, :rental_bike, :gear_items)
                             .joins(:ride)
                             .order("rides.starts_at")
+    @crews = Current.user.crews.includes(:user, :crew_members).order(:preferred_date)
   end
 
   def create

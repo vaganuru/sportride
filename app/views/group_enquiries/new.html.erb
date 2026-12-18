@@ -4,40 +4,116 @@
   <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%]"><%= t("group_enquiries.title") %></h1>
   <p class="mt-3 text-lg text-gray-600"><%= t("group_enquiries.intro") %></p>
 
-  <%= form_with model: @enquiry, url: group_enquiries_path, class: "card mt-6 space-y-4" do |form| %>
+  <%= form_with model: @enquiry, url: group_enquiries_path, class: "card mt-6 space-y-6",
+                data: { controller: "private-ride", private_ride_limits_value: GroupEnquiry::BUDGET_LIMITS.to_json,
+                        private_ride_under_value: t("crew.budget.under", amount: "%{amount}"), private_ride_between_value: t("crew.budget.between", from: "%{from}", to: "%{to}"),
+                        private_ride_over_value: t("crew.budget.over", amount: "%{amount}") } do |form| %>
     <%= render "shared/errors", record: @enquiry %>
-    <div class="grid gap-4 sm:grid-cols-2">
-      <div>
-        <%= form.label :name, t("group_enquiries.name"), class: "label" %>
-        <%= form.text_field :name, required: true, autocomplete: "name", class: "input" %>
+
+    <p class="rounded-lg bg-stone px-3 py-2 text-sm text-gray-700">
+      <%= t("crew.form.sending_as", name: Current.user.name, email: Current.user.email_address) %>
+    </p>
+
+    <fieldset class="space-y-4">
+      <legend class="text-lg font-bold"><%= t("crew.form.crew_heading") %></legend>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div>
+          <%= form.label :group_size, t("group_enquiries.group_size"), class: "label" %>
+          <%= form.number_field :group_size, min: 2, max: GroupEnquiry::MAX_CREW, required: true, class: "input" %>
+        </div>
+        <div>
+          <%= form.label :pillions, t("crew.form.pillions"), class: "label" %>
+          <%= form.number_field :pillions, min: 0, max: GroupEnquiry::MAX_CREW, class: "input" %>
+        </div>
+        <div>
+          <%= form.label :rental_bikes, t("crew.form.rental_bikes"), class: "label" %>
+          <%= form.number_field :rental_bikes, min: 0, max: GroupEnquiry::MAX_CREW, class: "input" %>
+        </div>
       </div>
-      <div>
-        <%= form.label :email, t("sessions.email"), class: "label" %>
-        <%= form.email_field :email, required: true, autocomplete: "email", class: "input" %>
+      <p class="text-xs text-gray-500"><%= t("crew.form.crew_hint") %></p>
+    </fieldset>
+
+    <fieldset class="space-y-4">
+      <legend class="text-lg font-bold"><%= t("crew.form.when_heading") %></legend>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <%= form.label :preferred_date, t("crew.form.start_date"), class: "label" %>
+          <%= form.date_field :preferred_date, min: Date.current, max: 2.years.from_now.to_date, required: true,
+                class: "input", data: datepicker_data %>
+        </div>
+        <div>
+          <%= form.label :days, t("crew.form.days"), class: "label" %>
+          <%= form.select :days, (1..GroupEnquiry::MAX_DAYS).map { |d| [ crew_days(d), d ] }, {}, class: "input" %>
+        </div>
       </div>
-      <div>
-        <%= form.label :phone, t("group_enquiries.phone"), class: "label" %>
-        <%= form.telephone_field :phone, autocomplete: "tel", placeholder: "+919876543210", class: "input" %>
+      <label class="flex items-center gap-2 text-sm">
+        <%= form.check_box :flexible_dates, class: "rounded border-gray-300 text-brand-600" %>
+        <%= t("crew.form.flexible") %>
+      </label>
+    </fieldset>
+
+    <fieldset class="space-y-4">
+      <legend class="text-lg font-bold"><%= t("crew.form.where_heading") %></legend>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div data-controller="place-search" data-place-search-finding-value="<%= t('crew.form.city_finding') %>"
+             data-place-search-not-found-value="<%= t('crew.form.city_not_found') %>"
+             data-place-search-found-value="<%= t('crew.form.city_found', place: '%{place}') %>">
+          <%= form.label :start_city, t("crew.form.start_city"), class: "label" %>
+          <%= form.text_field :start_city, required: true, maxlength: 80, autocomplete: "address-level2",
+                placeholder: t("crew.form.start_city_placeholder"), class: "input",
+                data: { place_search_target: "query", action: "change->place-search#find" } %>
+          <%= form.hidden_field :start_lat, data: { place_search_target: "lat" } %>
+          <%= form.hidden_field :start_lng, data: { place_search_target: "lng" } %>
+          <p class="mt-1 min-h-4 text-xs text-gray-500" data-place-search-target="status" aria-live="polite"></p>
+        </div>
+        <div>
+          <%= form.label :region, t("layout.region"), class: "label" %>
+          <%= form.select :region, Ride.regions.keys.map { |r| [ region_label(r), r ] }, {}, class: "input",
+                data: { action: "private-ride#regionChanged", private_ride_target: "region" } %>
+        </div>
       </div>
+
       <div>
-        <%= form.label :group_size, t("group_enquiries.group_size"), class: "label" %>
-        <%= form.number_field :group_size, min: 2, max: 60, required: true, class: "input" %>
+        <span class="label"><%= t("crew.form.style") %></span>
+        <div class="grid gap-2 sm:grid-cols-3">
+          <% GroupEnquiry::RIDING_STYLES.each do |style| %>
+            <label class="flex cursor-pointer flex-col rounded-lg border border-gray-300 p-3 has-[:checked]:border-saffron has-[:checked]:bg-saffron-light">
+              <span class="flex items-center gap-2 font-semibold">
+                <%= form.radio_button :riding_style, style, class: "border-gray-300 text-brand-600" %>
+                <%= t("crew.style.#{style}") %>
+              </span>
+              <span class="mt-1 text-xs text-gray-600"><%= t("crew.style_hint.#{style}") %></span>
+            </label>
+          <% end %>
+        </div>
       </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <%= form.label :budget_band, t("crew.form.budget"), class: "label" %>
+          <%= form.select :budget_band,
+                GroupEnquiry::BUDGET_BANDS.map { |band| [ GroupEnquiry.budget_label(band, @enquiry.region), band, { data: { band: band } } ] },
+                { include_blank: t("crew.form.not_sure") }, class: "input", data: { private_ride_target: "budget" } %>
+        </div>
+        <div>
+          <%= form.label :stay, t("crew.form.stay"), class: "label" %>
+          <%= form.select :stay, GroupEnquiry::STAYS.map { |s| [ t("crew.stay.#{s}"), s ] },
+                { include_blank: t("crew.form.not_sure") }, class: "input" %>
+        </div>
+      </div>
+
       <div>
-        <%= form.label :preferred_date, t("group_enquiries.when"), class: "label" %>
-        <%= form.date_field :preferred_date, min: Date.current, max: 2.years.from_now.to_date, class: "input", data: datepicker_data %>
+        <%= form.label :route_idea, t("group_enquiries.route_idea"), class: "label" %>
+        <%= form.text_area :route_idea, rows: 3, maxlength: 1000, placeholder: t("group_enquiries.route_placeholder"), class: "input" %>
       </div>
-      <div>
-        <%= form.label :region, t("layout.region"), class: "label" %>
-        <%= form.select :region, Ride.regions.keys.map { |r| [ region_label(r), r ] }, {}, class: "input" %>
-      </div>
-    </div>
+    </fieldset>
+
     <div>
-      <%= form.label :route_idea, t("group_enquiries.route_idea"), class: "label" %>
-      <%= form.text_area :route_idea, rows: 4, maxlength: 1000, placeholder: t("group_enquiries.route_placeholder"), class: "input" %>
+      <%= form.label :phone, t("group_enquiries.phone"), class: "label" %>
+      <%= form.telephone_field :phone, autocomplete: "tel", placeholder: "+919876543210", class: "input sm:max-w-xs" %>
     </div>
-    <p class="text-sm text-gray-600"><%= t("group_enquiries.privacy") %></p>
-    <%= render "shared/captcha" %>
+
+    <p class="text-sm text-gray-600"><%= t("crew.form.next_step") %></p>
     <%= form.button t("group_enquiries.send"), class: "btn-primary" %>
   <% end %>
 </div>

@@ -1,0 +1,155 @@
+<% lead_name = @enquiry.user&.first_name || @enquiry.name.to_s.split.first %>
+<% content_for :title, "#{t('crew.title', name: lead_name)} · ThumpNation" %>
+<% invite_url = crew_url(@enquiry.crew_token) %>
+<% joined = @members.size %>
+
+<div class="mx-auto max-w-3xl space-y-6 font-display">
+  <header>
+    <p class="text-sm font-semibold text-saffron-dark"><%= t("crew.kicker") %></p>
+    <h1 class="mt-1 text-4xl font-extrabold leading-none [font-stretch:75%]"><%= t("crew.title", name: lead_name) %></h1>
+    <p class="mt-3 flex flex-wrap items-center gap-2 text-gray-700">
+      <span class="badge <%= @enquiry.status == 'closed' ? 'bg-gray-200 text-gray-700' : 'bg-saffron-light text-saffron-dark' %>">
+        <%= t("crew.status.#{@enquiry.status}") %>
+      </span>
+      <span><%= t("crew.joined_count", joined: joined, planned: @enquiry.group_size) %></span>
+    </p>
+  </header>
+
+  <% if @me && !@me.details_given? %>
+    <div class="card ring-2 ring-saffron">
+      <p class="font-semibold"><%= t("crew.your_details_missing") %></p>
+      <p class="mt-1 text-sm text-gray-600"><%= t("crew.your_details_why") %></p>
+      <%= link_to t("crew.add_details"), edit_crew_membership_path(@enquiry.crew_token), class: "btn-primary mt-3" %>
+    </div>
+  <% end %>
+
+  <section class="card" aria-labelledby="crew-plan">
+    <h2 id="crew-plan" class="text-xl font-bold"><%= t("crew.plan") %></h2>
+    <dl class="mt-3 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+      <% if @enquiry.preferred_date %>
+        <div>
+          <dt class="text-gray-500"><%= t("crew.form.when_heading") %></dt>
+          <dd class="font-semibold">
+            <%= l(@enquiry.preferred_date) %><% if @enquiry.days && @enquiry.days > 1 %> – <%= l(@enquiry.end_date) %><% end %>
+            <% if @enquiry.days %> · <%= crew_days(@enquiry.days) %><% end %>
+          </dd>
+          <% if @enquiry.flexible_dates %><dd class="text-xs text-gray-500"><%= t("crew.form.flexible") %></dd><% end %>
+        </div>
+      <% end %>
+      <% if @enquiry.start_city %>
+        <div>
+          <dt class="text-gray-500"><%= t("crew.form.start_city") %></dt>
+          <dd class="font-semibold"><%= @enquiry.start_city %> · <%= region_label(@enquiry.region) %></dd>
+        </div>
+      <% end %>
+      <div>
+        <dt class="text-gray-500"><%= t("crew.form.crew_heading") %></dt>
+        <dd class="font-semibold">
+          <%= t("crew.riders", n: @enquiry.group_size) %><% if @enquiry.pillions.to_i > 0 %> · <%= t("crew.pillions", n: @enquiry.pillions) %><% end %><% if @enquiry.rental_bikes.to_i > 0 %> · <%= t("crew.rentals", n: @enquiry.rental_bikes) %><% end %>
+        </dd>
+      </div>
+      <% if @enquiry.riding_style %>
+        <div>
+          <dt class="text-gray-500"><%= t("crew.form.style") %></dt>
+          <dd class="font-semibold"><%= t("crew.style.#{@enquiry.riding_style}") %></dd>
+        </div>
+      <% end %>
+      <% if @enquiry.budget_band.present? %>
+        <div>
+          <dt class="text-gray-500"><%= t("crew.form.budget") %></dt>
+          <dd class="font-semibold"><%= @enquiry.budget_label %></dd>
+        </div>
+      <% end %>
+      <% if @enquiry.stay.present? %>
+        <div>
+          <dt class="text-gray-500"><%= t("crew.form.stay") %></dt>
+          <dd class="font-semibold"><%= t("crew.stay.#{@enquiry.stay}") %></dd>
+        </div>
+      <% end %>
+      <% if @enquiry.route_idea.present? %>
+        <div class="sm:col-span-2">
+          <dt class="text-gray-500"><%= t("group_enquiries.route_idea") %></dt>
+          <dd class="whitespace-pre-line"><%= @enquiry.route_idea %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </section>
+
+  <% if @me && @enquiry.open_for_joining? %>
+    <section class="card" aria-labelledby="crew-invite" data-controller="copy" data-copy-done-value="<%= t('crew.copied') %>">
+      <h2 id="crew-invite" class="text-xl font-bold"><%= t("crew.invite_heading") %></h2>
+      <p class="mt-1 text-sm text-gray-600"><%= t("crew.invite_hint") %></p>
+      <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+        <label for="crew-invite-link" class="sr-only"><%= t("crew.invite_link") %></label>
+        <input id="crew-invite-link" type="text" readonly value="<%= invite_url %>" class="input !mt-0 flex-1 bg-gray-50 text-sm"
+               data-copy-target="source" onfocus="this.select()">
+        <button type="button" class="btn-secondary" data-copy-target="button" data-action="copy#copy"><%= t("crew.copy") %></button>
+        <%= link_to t("crew.whatsapp"),
+              "https://wa.me/?text=#{ERB::Util.url_encode(t('crew.invite_message', lead: lead_name, date: (@enquiry.preferred_date ? l(@enquiry.preferred_date) : ''), city: @enquiry.start_city.to_s, link: invite_url))}",
+              target: "_blank", rel: "noopener", class: "btn-primary" %>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="card" aria-labelledby="crew-members">
+    <div class="flex items-baseline justify-between gap-3">
+      <h2 id="crew-members" class="text-xl font-bold"><%= t("crew.who") %></h2>
+      <span class="text-sm text-gray-500"><%= t("crew.joined_count", joined: joined, planned: @enquiry.group_size) %></span>
+    </div>
+    <% if @private_details %>
+      <p class="mt-1 text-xs text-gray-500"><%= t("crew.private_note") %></p>
+    <% end %>
+    <ul class="mt-3 divide-y divide-gray-100">
+      <% @members.each do |member| %>
+        <% show_private = @private_details || member == @me %>
+        <li class="flex flex-wrap items-start justify-between gap-3 py-3">
+          <div>
+            <p class="font-semibold">
+              <%= @me || @private_details ? member.user.name : member.user.first_name %>
+              <% if member.lead? %><span class="badge ml-1 bg-ink text-white"><%= t("crew.lead") %></span><% end %>
+              <% if member == @me %><span class="ml-1 text-xs text-gray-500"><%= t("crew.you") %></span><% end %>
+            </p>
+            <% if member.details_given? %>
+              <p class="text-sm text-gray-700">
+                <%= member.pillion? ? t("crew.member_form.pillion") : (member.bike_model.presence || t("crew.member_form.needs_rental")) %><% if member.needs_rental? && member.bike_model.present? %> · <%= t("crew.member_form.needs_rental") %><% end %><% unless member.pillion? %> · <%= t("crew.experience.#{member.experience}") %><% end %>
+              </p>
+              <% if show_private %>
+                <p class="text-xs text-gray-500">
+                  <%= t("crew.member_form.emergency") %>: <%= member.emergency_name %>, <%= member.emergency_phone %>
+                  · <%= t("crew.member_form.blood_group") %>: <%= member.blood_group == "unknown" ? t("crew.member_form.blood_unknown") : member.blood_group %>
+                </p>
+              <% end %>
+            <% else %>
+              <p class="text-sm text-amber-700"><%= t("crew.details_pending") %></p>
+            <% end %>
+          </div>
+          <% if (@enquiry.lead?(Current.user) || Current.user&.organizer?) && !member.lead? %>
+            <%= button_to t("crew.remove"), crew_member_path(@enquiry.crew_token, member), method: :delete,
+                  class: "text-sm font-semibold text-red-700 hover:underline",
+                  form: { data: { turbo_confirm: t("crew.remove_confirm", name: member.user.name) } } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+
+  <div class="flex flex-wrap gap-3">
+    <% if @me %>
+      <% if @me.details_given? %>
+        <%= link_to t("crew.edit_details"), edit_crew_membership_path(@enquiry.crew_token), class: "btn-secondary" %>
+      <% end %>
+      <% unless @me.lead? %>
+        <%= button_to t("crew.leave"), crew_membership_path(@enquiry.crew_token), method: :delete, class: "btn-secondary",
+              form: { data: { turbo_confirm: t("crew.leave_confirm") } } %>
+      <% end %>
+    <% elsif @enquiry.open_for_joining? %>
+      <div class="card w-full">
+        <p class="text-lg font-bold"><%= t("crew.invited", name: lead_name) %></p>
+        <p class="mt-1 text-sm text-gray-600"><%= authenticated? ? t("crew.join_hint") : t("crew.join_hint_signed_out") %></p>
+        <%= link_to t("crew.join"), new_crew_membership_path(@enquiry.crew_token), class: "btn-primary mt-3" %>
+      </div>
+    <% else %>
+      <p class="text-gray-600"><%= t("crew.closed") %></p>
+    <% end %>
+  </div>
+</div>

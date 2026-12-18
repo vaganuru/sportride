@@ -14,6 +14,9 @@ import HeroVideoController from "./hero_video_controller"
 import PrintController from "./print_controller"
 import CaptchaController from "./captcha_controller"
 import DatepickerController from "./datepicker_controller"
+import PrivateRideController from "./private_ride_controller"
+import PlaceSearchController from "./place_search_controller"
+import CopyController from "./copy_controller"
 
 const application = Application.start()
 application.debug = false
@@ -34,3 +37,6 @@ application.register("hero-video", HeroVideoController)
 application.register("print", PrintController)
 application.register("captcha", CaptchaController)
 application.register("datepicker", DatepickerController)
+application.register("private-ride", PrivateRideController)
+application.register("place-search", PlaceSearchController)
+application.register("copy", CopyController)

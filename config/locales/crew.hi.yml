@@ -1,0 +1,140 @@
+# Private-ride crews: request form, crew page, joining questions (generated)
+hi:
+  crew:
+    created: अनुरोध भेज दिया गया! यह आपके क्रू का पेज है। नीचे दिए लिंक से अपने राइडर्स को बुलाएँ।
+    joined: आप जुड़ गए! क्रू लीड अब आपकी जानकारी देख सकते हैं।
+    saved: आपकी जानकारी सेव हो गई।
+    left: आपने क्रू छोड़ दिया।
+    removed: "%{name} को क्रू से हटा दिया गया।"
+    closed: यह क्रू अब नए राइडर्स नहीं ले रहा।
+    not_allowed: यह सिर्फ़ क्रू लीड कर सकते हैं।
+    lead_cannot_leave: क्रू लीड क्रू नहीं छोड़ सकते। अनुरोध बंद करने के लिए ThumpNation टीम से कहें।
+    kicker: निजी ग्रुप राइड
+    title: "%{name} का क्रू"
+    status:
+      new: भेजा गया · आयोजक के जवाब का इंतज़ार
+      contacted: आयोजक आपकी राइड की योजना बना रहे हैं
+      closed: बंद
+    joined_count: "%{planned} में से %{joined} राइडर जुड़े"
+    your_details_missing: अपनी राइडर जानकारी जोड़ें
+    your_details_why: आपकी बाइक, राइडिंग अनुभव और आपातकालीन संपर्क से आयोजक सुरक्षित राइड की योजना बनाते हैं।
+    add_details: मेरी जानकारी जोड़ें
+    plan: योजना
+    day_one: 1 दिन
+    days: "%{n} दिन"
+    riders: 'राइडर: %{n}'
+    pillions: 'पीछे बैठने वाले: %{n}'
+    rentals: 'किराये की बाइक: %{n}'
+    invite_heading: अपने क्रू को बुलाएँ
+    invite_hint: यह लिंक अपने ग्रुप चैट में शेयर करें। जो भी इसे खोलेगा, जुड़कर अपनी जानकारी जोड़ सकता है।
+    invite_link: आमंत्रण लिंक
+    copy: लिंक कॉपी करें
+    copied: कॉपी हो गया!
+    whatsapp: WhatsApp पर शेयर करें
+    invite_message: "%{lead} %{date} को %{city} से ThumpNation ग्रुप राइड की योजना बना रहे हैं। क्रू से यहाँ जुड़ें: %{link}"
+    who: कौन आ रहा है
+    private_note: आपातकालीन संपर्क और ब्लड ग्रुप सिर्फ़ आप, क्रू लीड और ThumpNation आयोजक देख सकते हैं।
+    lead: क्रू लीड
+    you: "(आप)"
+    details_pending: राइडर जानकारी अभी नहीं जोड़ी गई
+    remove: हटाएँ
+    remove_confirm: "%{name} को क्रू से हटाएँ?"
+    edit_details: मेरी जानकारी बदलें
+    leave: क्रू छोड़ें
+    leave_confirm: यह क्रू छोड़ें?
+    invited: "%{name} ने आपको राइड पर बुलाया है"
+    join_hint: अपनी बाइक और आपातकालीन संपर्क के बारे में कुछ सवालों के जवाब दें, और आप शामिल हैं।
+    join_hint_signed_out: साइन इन करें या मुफ़्त सदस्य बनें, फिर कुछ छोटे सवालों के जवाब दें।
+    join: इस क्रू से जुड़ें
+    back: क्रू पर वापस
+    save: मेरी जानकारी सेव करें
+    my_crews: मेरे क्रू
+    open_crew: क्रू पेज खोलें
+    style:
+      relaxed: आरामदायक
+      mixed: मिली-जुली
+      offroad: ऑफ़-रोड
+    style_hint:
+      relaxed: अच्छी सड़कें, छोटे दिन, खूब ठहराव
+      mixed: ज़्यादातर पक्की सड़क, कुछ ऊबड़-खाबड़ हिस्से
+      offroad: बजरी, नदी पार करना, ऊँचे दर्रे
+    stay:
+      camp: कैंपिंग
+      homestay: होमस्टे
+      hotel: होटल
+      mixed: मिला-जुला
+    budget:
+      under: प्रति राइडर %{amount} से कम
+      between: प्रति राइडर %{from} – %{to}
+      over: प्रति राइडर %{amount} से ज़्यादा
+    experience:
+      beginner: नए राइडर
+      intermediate: थोड़ा टूरिंग अनुभव
+      advanced: अनुभवी टूरर
+    form:
+      sending_as: "%{name} (%{email}) के रूप में भेज रहे हैं"
+      crew_heading: आपका क्रू
+      pillions: पीछे बैठने वाले (यात्री)
+      rental_bikes: किराये की बाइक चाहिए
+      crew_hint: मोटा अंदाज़ा काफ़ी है। अगले पेज पर आप सबको बुलाएँगे।
+      when_heading: कब
+      start_date: शुरू होने की तारीख
+      days: कितने दिन?
+      flexible: हमारी तारीखें ±3 दिन आगे-पीछे हो सकती हैं
+      where_heading: कहाँ और कैसे
+      start_city: कहाँ से शुरू
+      start_city_placeholder: कस्बा या शहर, जैसे हैदराबाद
+      city_finding: जगह खोज रहे हैं…
+      city_found: 'मिला: %{place}'
+      city_not_found: यह जगह नक्शे पर नहीं मिली। वर्तनी जाँचें। आप फिर भी अनुरोध भेज सकते हैं।
+      style: राइडिंग स्टाइल
+      budget: प्रति राइडर बजट
+      stay: कहाँ ठहरें
+      not_sure: अभी तय नहीं
+      next_step: इसके बाद आपको अपने राइडर्स के लिए आमंत्रण लिंक वाला क्रू पेज मिलेगा।
+    member_form:
+      intro: कुछ छोटे सवाल, ताकि आयोजक सुरक्षित राइड की योजना बना सकें।
+      bike_heading: आपकी बाइक
+      pillion_check: मैं पीछे बैठकर (यात्री के रूप में) आ रहा/रही हूँ
+      needs_rental_check: मुझे किराये की बाइक चाहिए
+      pillion: पीछे बैठने वाले
+      needs_rental: किराये की बाइक चाहिए
+      experience: राइडिंग अनुभव
+      experience_hint: अगर आप पीछे बैठ रहे हैं तो ज़रूरी नहीं।
+      safety_heading: सुरक्षा
+      emergency_name: आपातकालीन संपर्क का नाम
+      emergency_phone: आपातकालीन संपर्क का मोबाइल
+      emergency: आपातकालीन संपर्क
+      blood_group: ब्लड ग्रुप
+      blood_unknown: पता नहीं
+  notifications:
+    kinds:
+      crew_joined:
+        title: "%{name} आपके क्रू से जुड़े"
+        body: अब आपके क्रू में %{total} राइडर हैं। उनकी जानकारी देखने के लिए क्रू पेज खोलें।
+  activerecord:
+    attributes:
+      crew_member:
+        bike_model: आपकी बाइक
+        experience: राइडिंग अनुभव
+        emergency_name: आपातकालीन संपर्क का नाम
+        emergency_phone: आपातकालीन संपर्क का मोबाइल
+        blood_group: ब्लड ग्रुप
+      group_enquiry:
+        days: दिनों की संख्या
+        start_city: कहाँ से शुरू
+        riding_style: राइडिंग स्टाइल
+        pillions: पीछे बैठने वाले
+        rental_bikes: किराये की बाइक
+    errors:
+      models:
+        crew_member:
+          attributes:
+            emergency_phone:
+              own_number: किसी और का नंबर होना चाहिए, आपका नहीं
+            bike_model:
+              unknown_bike: हमारी पहचान वाली बाइक नहीं है। कंपनी और मॉडल लिखें, जैसे Royal Enfield Classic 350 या KTM 390 Duke।
+        group_enquiry:
+          attributes:
+            rental_bikes:
+              more_than_riders: राइडर्स की संख्या से ज़्यादा नहीं हो सकती

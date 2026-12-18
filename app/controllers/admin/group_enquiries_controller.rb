@@ -2,7 +2,7 @@ module Admin
   class GroupEnquiriesController < BaseController
     def index
       @status = params[:status].presence_in(GroupEnquiry::STATUSES)
-      enquiries = GroupEnquiry.recent
+      enquiries = GroupEnquiry.recent.includes(:crew_members)
       @enquiries = @status ? enquiries.where(status: @status) : enquiries.open
     end
 

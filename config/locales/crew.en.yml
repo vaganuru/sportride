@@ -1,0 +1,140 @@
+# Private-ride crews: request form, crew page, joining questions (generated)
+en:
+  crew:
+    created: Request sent! This is your crew page. Invite your riders with the link below.
+    joined: You're in! The crew lead can now see your details.
+    saved: Your details are saved.
+    left: You've left the crew.
+    removed: "%{name} was removed from the crew."
+    closed: This crew isn't taking new riders.
+    not_allowed: Only the crew lead can do that.
+    lead_cannot_leave: The crew lead can't leave. Ask the ThumpNation team to close the request instead.
+    kicker: Private group ride
+    title: "%{name}'s crew"
+    status:
+      new: Sent · waiting for the organizer
+      contacted: The organizer is planning your ride
+      closed: Closed
+    joined_count: "%{joined} of %{planned} riders joined"
+    your_details_missing: Add your rider details
+    your_details_why: Your bike, riding experience and an emergency contact help the organizer plan a safe ride.
+    add_details: Add my details
+    plan: The plan
+    day_one: 1 day
+    days: "%{n} days"
+    riders: 'Riders: %{n}'
+    pillions: 'Pillions: %{n}'
+    rentals: 'Rental bikes: %{n}'
+    invite_heading: Invite your crew
+    invite_hint: Share this link in your group chat. Everyone who opens it can join and add their details.
+    invite_link: Invite link
+    copy: Copy link
+    copied: Copied!
+    whatsapp: Share on WhatsApp
+    invite_message: "%{lead} is planning a ThumpNation group ride from %{city} on %{date}. Join the crew here: %{link}"
+    who: Who's coming
+    private_note: Only you, the crew lead and the ThumpNation organizers see emergency contacts and blood groups.
+    lead: Crew lead
+    you: "(you)"
+    details_pending: Rider details not added yet
+    remove: Remove
+    remove_confirm: Remove %{name} from the crew?
+    edit_details: Edit my details
+    leave: Leave crew
+    leave_confirm: Leave this crew?
+    invited: "%{name} invited you to ride"
+    join_hint: Answer a few questions about your bike and an emergency contact, and you're in.
+    join_hint_signed_out: Sign in or become a free member, then answer a few quick questions.
+    join: Join this crew
+    back: Back to the crew
+    save: Save my details
+    my_crews: My crews
+    open_crew: Open crew page
+    style:
+      relaxed: Relaxed
+      mixed: Mixed
+      offroad: Off-road
+    style_hint:
+      relaxed: Good roads, shorter days, plenty of stops
+      mixed: Mostly tarmac with some rough stretches
+      offroad: Gravel, river crossings, high passes
+    stay:
+      camp: Camping
+      homestay: Homestays
+      hotel: Hotels
+      mixed: A mix
+    budget:
+      under: Under %{amount} per rider
+      between: "%{from} – %{to} per rider"
+      over: Over %{amount} per rider
+    experience:
+      beginner: New rider
+      intermediate: Some touring
+      advanced: Experienced tourer
+    form:
+      sending_as: Sending as %{name} (%{email})
+      crew_heading: Your crew
+      pillions: Pillions (passengers)
+      rental_bikes: Rental bikes needed
+      crew_hint: A rough count is fine. You'll invite everyone on the next page.
+      when_heading: When
+      start_date: Start date
+      days: How many days?
+      flexible: Our dates can move by ±3 days
+      where_heading: Where and how
+      start_city: Starting from
+      start_city_placeholder: Town or city, e.g. Hyderabad
+      city_finding: Looking up the place…
+      city_found: 'Found: %{place}'
+      city_not_found: We couldn't find that place on the map. Check the spelling. You can still send the request.
+      style: Riding style
+      budget: Budget per rider
+      stay: Where to stay
+      not_sure: Not sure yet
+      next_step: Next you'll get a crew page with an invite link for your riders.
+    member_form:
+      intro: A few quick questions so the organizer can plan a safe ride.
+      bike_heading: Your bike
+      pillion_check: I'm coming as a pillion (passenger)
+      needs_rental_check: I'll need a rental bike
+      pillion: Pillion
+      needs_rental: Needs a rental bike
+      experience: Riding experience
+      experience_hint: Not needed if you're a pillion.
+      safety_heading: Safety
+      emergency_name: Emergency contact name
+      emergency_phone: Emergency contact mobile
+      emergency: Emergency contact
+      blood_group: Blood group
+      blood_unknown: Don't know
+  notifications:
+    kinds:
+      crew_joined:
+        title: "%{name} joined your crew"
+        body: "%{total} riders are in your crew now. Open the crew page to see their details."
+  activerecord:
+    attributes:
+      crew_member:
+        bike_model: Your bike
+        experience: Riding experience
+        emergency_name: Emergency contact name
+        emergency_phone: Emergency contact mobile
+        blood_group: Blood group
+      group_enquiry:
+        days: Number of days
+        start_city: Starting from
+        riding_style: Riding style
+        pillions: Pillions
+        rental_bikes: Rental bikes
+    errors:
+      models:
+        crew_member:
+          attributes:
+            emergency_phone:
+              own_number: must be someone else's number, not yours
+            bike_model:
+              unknown_bike: isn't a bike we recognise. Start with the make and model, e.g. Royal Enfield Classic 350 or KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            rental_bikes:
+              more_than_riders: can't be more than the number of riders

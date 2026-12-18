@@ -1,0 +1,140 @@
+# Private-ride crews: request form, crew page, joining questions (generated)
+te:
+  crew:
+    created: అభ్యర్థన పంపబడింది! ఇది మీ క్రూ పేజీ. కింది లింక్‌తో మీ రైడర్లను ఆహ్వానించండి.
+    joined: మీరు చేరారు! క్రూ లీడ్ ఇప్పుడు మీ వివరాలు చూడగలరు.
+    saved: మీ వివరాలు సేవ్ అయ్యాయి.
+    left: మీరు క్రూ నుంచి వెళ్లిపోయారు.
+    removed: "%{name} ను క్రూ నుంచి తీసివేశారు."
+    closed: ఈ క్రూ కొత్త రైడర్లను తీసుకోవడం లేదు.
+    not_allowed: ఇది క్రూ లీడ్ మాత్రమే చేయగలరు.
+    lead_cannot_leave: క్రూ లీడ్ క్రూ వదిలి వెళ్లలేరు. అభ్యర్థనను మూసివేయమని ThumpNation బృందాన్ని అడగండి.
+    kicker: ప్రైవేట్ గ్రూప్ రైడ్
+    title: "%{name} క్రూ"
+    status:
+      new: పంపబడింది · నిర్వాహకుడి కోసం వేచి ఉంది
+      contacted: నిర్వాహకుడు మీ రైడ్‌ను ప్లాన్ చేస్తున్నారు
+      closed: మూసివేయబడింది
+    joined_count: "%{planned} లో %{joined} రైడర్లు చేరారు"
+    your_details_missing: మీ రైడర్ వివరాలు జోడించండి
+    your_details_why: మీ బైక్, రైడింగ్ అనుభవం, అత్యవసర సంప్రదింపు వివరాలు సురక్షితమైన రైడ్ ప్లాన్ చేయడానికి సహాయపడతాయి.
+    add_details: నా వివరాలు జోడించండి
+    plan: ప్లాన్
+    day_one: 1 రోజు
+    days: "%{n} రోజులు"
+    riders: 'రైడర్లు: %{n}'
+    pillions: 'వెనుక కూర్చునేవారు: %{n}'
+    rentals: 'అద్దె బైక్‌లు: %{n}'
+    invite_heading: మీ క్రూను ఆహ్వానించండి
+    invite_hint: ఈ లింక్‌ను మీ గ్రూప్ చాట్‌లో షేర్ చేయండి. తెరిచిన ప్రతి ఒక్కరూ చేరి తమ వివరాలు జోడించవచ్చు.
+    invite_link: ఆహ్వాన లింక్
+    copy: లింక్ కాపీ చేయండి
+    copied: కాపీ అయింది!
+    whatsapp: WhatsAppలో షేర్ చేయండి
+    invite_message: "%{lead} %{date} న %{city} నుంచి ThumpNation గ్రూప్ రైడ్ ప్లాన్ చేస్తున్నారు. ఇక్కడ క్రూలో చేరండి: %{link}"
+    who: ఎవరు వస్తున్నారు
+    private_note: అత్యవసర సంప్రదింపులు, బ్లడ్ గ్రూప్‌లు మీరు, క్రూ లీడ్, ThumpNation నిర్వాహకులు మాత్రమే చూడగలరు.
+    lead: క్రూ లీడ్
+    you: "(మీరు)"
+    details_pending: రైడర్ వివరాలు ఇంకా జోడించలేదు
+    remove: తీసివేయండి
+    remove_confirm: "%{name} ను క్రూ నుంచి తీసివేయాలా?"
+    edit_details: నా వివరాలు మార్చండి
+    leave: క్రూ వదిలివెళ్లండి
+    leave_confirm: ఈ క్రూ వదిలివెళ్లాలా?
+    invited: "%{name} మిమ్మల్ని రైడ్‌కు ఆహ్వానించారు"
+    join_hint: మీ బైక్, అత్యవసర సంప్రదింపు గురించి కొన్ని ప్రశ్నలకు జవాబివ్వండి, మీరు చేరిపోతారు.
+    join_hint_signed_out: సైన్ ఇన్ చేయండి లేదా ఉచిత సభ్యులు అవ్వండి, తర్వాత కొన్ని చిన్న ప్రశ్నలకు జవాబివ్వండి.
+    join: ఈ క్రూలో చేరండి
+    back: క్రూకు తిరిగి వెళ్లండి
+    save: నా వివరాలు సేవ్ చేయండి
+    my_crews: నా క్రూలు
+    open_crew: క్రూ పేజీ తెరవండి
+    style:
+      relaxed: విశ్రాంతిగా
+      mixed: మిశ్రమం
+      offroad: ఆఫ్-రోడ్
+    style_hint:
+      relaxed: మంచి రోడ్లు, తక్కువ దూరం రోజులు, ఎక్కువ విరామాలు
+      mixed: ఎక్కువగా తారు రోడ్లు, కొన్ని గతుకుల దారులు
+      offroad: కంకర, నదులు దాటడం, ఎత్తైన కనుమలు
+    stay:
+      camp: క్యాంపింగ్
+      homestay: హోమ్‌స్టేలు
+      hotel: హోటళ్లు
+      mixed: కలగలుపు
+    budget:
+      under: ఒక్కో రైడర్‌కు %{amount} కంటే తక్కువ
+      between: ఒక్కో రైడర్‌కు %{from} – %{to}
+      over: ఒక్కో రైడర్‌కు %{amount} కంటే ఎక్కువ
+    experience:
+      beginner: కొత్త రైడర్
+      intermediate: కొంత టూరింగ్ అనుభవం
+      advanced: అనుభవజ్ఞుడైన టూరర్
+    form:
+      sending_as: "%{name} (%{email}) గా పంపుతున్నారు"
+      crew_heading: మీ క్రూ
+      pillions: వెనుక కూర్చునేవారు (ప్రయాణికులు)
+      rental_bikes: కావాల్సిన అద్దె బైక్‌లు
+      crew_hint: సుమారు సంఖ్య చాలు. తర్వాతి పేజీలో అందరినీ ఆహ్వానిస్తారు.
+      when_heading: ఎప్పుడు
+      start_date: మొదలయ్యే తేదీ
+      days: ఎన్ని రోజులు?
+      flexible: మా తేదీలు ±3 రోజులు మారవచ్చు
+      where_heading: ఎక్కడ, ఎలా
+      start_city: ఎక్కడి నుంచి మొదలు
+      start_city_placeholder: పట్టణం లేదా నగరం, ఉదా. హైదరాబాద్
+      city_finding: ప్రదేశం వెతుకుతున్నాం…
+      city_found: 'దొరికింది: %{place}'
+      city_not_found: ఈ ప్రదేశం మ్యాప్‌లో దొరకలేదు. స్పెల్లింగ్ చూడండి. అయినా మీరు అభ్యర్థన పంపవచ్చు.
+      style: రైడింగ్ శైలి
+      budget: ఒక్కో రైడర్ బడ్జెట్
+      stay: ఎక్కడ బస చేయాలి
+      not_sure: ఇంకా తెలియదు
+      next_step: తర్వాత మీ రైడర్ల కోసం ఆహ్వాన లింక్‌తో క్రూ పేజీ వస్తుంది.
+    member_form:
+      intro: నిర్వాహకుడు సురక్షితమైన రైడ్ ప్లాన్ చేయడానికి కొన్ని చిన్న ప్రశ్నలు.
+      bike_heading: మీ బైక్
+      pillion_check: నేను వెనుక కూర్చుని (ప్రయాణికుడిగా) వస్తున్నాను
+      needs_rental_check: నాకు అద్దె బైక్ కావాలి
+      pillion: వెనుక కూర్చునేవారు
+      needs_rental: అద్దె బైక్ కావాలి
+      experience: రైడింగ్ అనుభవం
+      experience_hint: మీరు వెనుక కూర్చుంటే అవసరం లేదు.
+      safety_heading: భద్రత
+      emergency_name: అత్యవసర సంప్రదింపు పేరు
+      emergency_phone: అత్యవసర సంప్రదింపు మొబైల్
+      emergency: అత్యవసర సంప్రదింపు
+      blood_group: బ్లడ్ గ్రూప్
+      blood_unknown: తెలియదు
+  notifications:
+    kinds:
+      crew_joined:
+        title: "%{name} మీ క్రూలో చేరారు"
+        body: ఇప్పుడు మీ క్రూలో %{total} రైడర్లు ఉన్నారు. వారి వివరాలు చూడటానికి క్రూ పేజీ తెరవండి.
+  activerecord:
+    attributes:
+      crew_member:
+        bike_model: మీ బైక్
+        experience: రైడింగ్ అనుభవం
+        emergency_name: అత్యవసర సంప్రదింపు పేరు
+        emergency_phone: అత్యవసర సంప్రదింపు మొబైల్
+        blood_group: బ్లడ్ గ్రూప్
+      group_enquiry:
+        days: రోజుల సంఖ్య
+        start_city: ఎక్కడి నుంచి మొదలు
+        riding_style: రైడింగ్ శైలి
+        pillions: వెనుక కూర్చునేవారు
+        rental_bikes: అద్దె బైక్‌లు
+    errors:
+      models:
+        crew_member:
+          attributes:
+            emergency_phone:
+              own_number: వేరొకరి నంబర్ అయి ఉండాలి, మీది కాదు
+            bike_model:
+              unknown_bike: మాకు తెలిసిన బైక్ కాదు. కంపెనీ, మోడల్‌తో రాయండి, ఉదా. Royal Enfield Classic 350 లేదా KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            rental_bikes:
+              more_than_riders: రైడర్ల సంఖ్య కంటే ఎక్కువ ఉండకూడదు

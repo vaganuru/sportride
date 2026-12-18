@@ -4,6 +4,26 @@
 <h1 class="text-3xl font-extrabold">My rides</h1>
 <p class="mt-1 text-gray-600">Statuses update live when the organizer makes a decision.</p>
 
+<% if @crews.any? %>
+  <section class="mt-6" aria-labelledby="my-crews">
+    <h2 id="my-crews" class="text-xl font-bold"><%= t("crew.my_crews") %></h2>
+    <ul class="mt-3 space-y-3">
+      <% @crews.each do |crew| %>
+        <li class="card flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="font-semibold"><%= t("crew.title", name: crew.user&.first_name || crew.name.to_s.split.first) %></p>
+            <p class="text-sm text-gray-600">
+              <% if crew.preferred_date %><%= l(crew.preferred_date) %> · <% end %><% if crew.start_city %><%= crew.start_city %> · <% end %><%= t("crew.joined_count", joined: crew.crew_members.size, planned: crew.group_size) %>
+            </p>
+            <p class="text-xs text-gray-500"><%= t("crew.status.#{crew.status}") %></p>
+          </div>
+          <%= link_to t("crew.open_crew"), crew_path(crew.crew_token), class: "btn-secondary" %>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>
+
 <div class="mt-6 space-y-4">
   <% if @ride_requests.any? %>
     <%= render partial: "ride_requests/ride_request", collection: @ride_requests %>

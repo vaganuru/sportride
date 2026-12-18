@@ -24,6 +24,12 @@ module Notifier
             name: enquiry.name, size: enquiry.group_size
   end
 
+  def crew_joined(lead, member)
+    enquiry = member.group_enquiry
+    deliver lead, :crew_joined, url: routes.crew_path(enquiry.crew_token),
+            name: member.user.name, total: enquiry.crew_members.count
+  end
+
   # Confirmed → pay within 24 h to keep the seat. The message carries the payment link / UPI ID
   # so it works from WhatsApp too.
   def payment_due(ride_request)

@@ -1,0 +1,140 @@
+# Private-ride crews: request form, crew page, joining questions (generated)
+de:
+  crew:
+    created: Anfrage gesendet! Das ist die Seite deiner Crew. Lade deine Fahrer mit dem Link unten ein.
+    joined: Du bist dabei! Die Crew-Leitung sieht jetzt deine Angaben.
+    saved: Deine Angaben sind gespeichert.
+    left: Du hast die Crew verlassen.
+    removed: "%{name} wurde aus der Crew entfernt."
+    closed: Diese Crew nimmt keine neuen Fahrer mehr auf.
+    not_allowed: Das kann nur die Crew-Leitung.
+    lead_cannot_leave: Die Crew-Leitung kann die Crew nicht verlassen. Bitte das ThumpNation-Team, die Anfrage zu schließen.
+    kicker: Private Gruppentour
+    title: Crew von %{name}
+    status:
+      new: Gesendet · wartet auf den Organisator
+      contacted: Der Organisator plant eure Tour
+      closed: Geschlossen
+    joined_count: "%{joined} von %{planned} Fahrern dabei"
+    your_details_missing: Ergänze deine Fahrerangaben
+    your_details_why: Dein Motorrad, deine Fahrerfahrung und ein Notfallkontakt helfen dem Organisator, eine sichere Tour zu planen.
+    add_details: Meine Angaben ergänzen
+    plan: Der Plan
+    day_one: 1 Tag
+    days: "%{n} Tage"
+    riders: 'Fahrer: %{n}'
+    pillions: 'Sozius: %{n}'
+    rentals: 'Mietmotorräder: %{n}'
+    invite_heading: Lade deine Crew ein
+    invite_hint: Teile diesen Link in eurem Gruppenchat. Wer ihn öffnet, kann beitreten und seine Angaben ergänzen.
+    invite_link: Einladungslink
+    copy: Link kopieren
+    copied: Kopiert!
+    whatsapp: Auf WhatsApp teilen
+    invite_message: "%{lead} plant eine ThumpNation-Gruppentour ab %{city} am %{date}. Hier der Crew beitreten: %{link}"
+    who: Wer kommt mit
+    private_note: Notfallkontakte und Blutgruppen sehen nur du, die Crew-Leitung und die ThumpNation-Organisatoren.
+    lead: Crew-Leitung
+    you: "(du)"
+    details_pending: Fahrerangaben fehlen noch
+    remove: Entfernen
+    remove_confirm: "%{name} aus der Crew entfernen?"
+    edit_details: Meine Angaben ändern
+    leave: Crew verlassen
+    leave_confirm: Diese Crew verlassen?
+    invited: "%{name} hat dich zu einer Tour eingeladen"
+    join_hint: Beantworte ein paar Fragen zu deinem Motorrad und einem Notfallkontakt – schon bist du dabei.
+    join_hint_signed_out: Melde dich an oder werde kostenlos Mitglied, dann beantworte ein paar kurze Fragen.
+    join: Der Crew beitreten
+    back: Zurück zur Crew
+    save: Meine Angaben speichern
+    my_crews: Meine Crews
+    open_crew: Crew-Seite öffnen
+    style:
+      relaxed: Entspannt
+      mixed: Gemischt
+      offroad: Offroad
+    style_hint:
+      relaxed: Gute Straßen, kürzere Etappen, viele Pausen
+      mixed: Meist Asphalt mit ein paar holprigen Abschnitten
+      offroad: Schotter, Flussdurchfahrten, hohe Pässe
+    stay:
+      camp: Camping
+      homestay: Privatunterkünfte
+      hotel: Hotels
+      mixed: Gemischt
+    budget:
+      under: Unter %{amount} pro Fahrer
+      between: "%{from} – %{to} pro Fahrer"
+      over: Über %{amount} pro Fahrer
+    experience:
+      beginner: Neu dabei
+      intermediate: Etwas Tourenerfahrung
+      advanced: Erfahrener Tourenfahrer
+    form:
+      sending_as: Gesendet als %{name} (%{email})
+      crew_heading: Deine Crew
+      pillions: Sozius (Mitfahrer)
+      rental_bikes: Benötigte Mietmotorräder
+      crew_hint: Eine grobe Zahl reicht. Auf der nächsten Seite lädst du alle ein.
+      when_heading: Wann
+      start_date: Startdatum
+      days: Wie viele Tage?
+      flexible: Unsere Termine können sich um ±3 Tage verschieben
+      where_heading: Wo und wie
+      start_city: Start in
+      start_city_placeholder: Ort oder Stadt, z. B. München
+      city_finding: Ort wird gesucht…
+      city_found: 'Gefunden: %{place}'
+      city_not_found: Diesen Ort haben wir auf der Karte nicht gefunden. Prüfe die Schreibweise. Du kannst die Anfrage trotzdem senden.
+      style: Fahrstil
+      budget: Budget pro Fahrer
+      stay: Übernachtung
+      not_sure: Noch unklar
+      next_step: Danach bekommst du eine Crew-Seite mit einem Einladungslink für deine Fahrer.
+    member_form:
+      intro: Ein paar kurze Fragen, damit der Organisator eine sichere Tour planen kann.
+      bike_heading: Dein Motorrad
+      pillion_check: Ich fahre als Sozius (Mitfahrer) mit
+      needs_rental_check: Ich brauche ein Mietmotorrad
+      pillion: Sozius
+      needs_rental: Braucht ein Mietmotorrad
+      experience: Fahrerfahrung
+      experience_hint: Nicht nötig, wenn du als Sozius mitfährst.
+      safety_heading: Sicherheit
+      emergency_name: Name des Notfallkontakts
+      emergency_phone: Handynummer des Notfallkontakts
+      emergency: Notfallkontakt
+      blood_group: Blutgruppe
+      blood_unknown: Weiß ich nicht
+  notifications:
+    kinds:
+      crew_joined:
+        title: "%{name} ist deiner Crew beigetreten"
+        body: Jetzt sind %{total} Fahrer in deiner Crew. Öffne die Crew-Seite, um ihre Angaben zu sehen.
+  activerecord:
+    attributes:
+      crew_member:
+        bike_model: Dein Motorrad
+        experience: Fahrerfahrung
+        emergency_name: Name des Notfallkontakts
+        emergency_phone: Handynummer des Notfallkontakts
+        blood_group: Blutgruppe
+      group_enquiry:
+        days: Anzahl der Tage
+        start_city: Start in
+        riding_style: Fahrstil
+        pillions: Sozius
+        rental_bikes: Mietmotorräder
+    errors:
+      models:
+        crew_member:
+          attributes:
+            emergency_phone:
+              own_number: muss die Nummer einer anderen Person sein, nicht deine
+            bike_model:
+              unknown_bike: ist kein Motorrad, das wir kennen. Gib Marke und Modell an, z. B. Royal Enfield Classic 350 oder KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            rental_bikes:
+              more_than_riders: darf nicht größer als die Zahl der Fahrer sein

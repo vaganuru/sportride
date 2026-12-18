@@ -1,0 +1,140 @@
+# Private-ride crews: request form, crew page, joining questions (generated)
+fr:
+  crew:
+    created: Demande envoyée ! Voici la page de ta crew. Invite tes motards avec le lien ci-dessous.
+    joined: C'est fait ! Le chef de crew peut maintenant voir tes informations.
+    saved: Tes informations sont enregistrées.
+    left: Tu as quitté la crew.
+    removed: "%{name} a été retiré de la crew."
+    closed: Cette crew n'accepte plus de nouveaux motards.
+    not_allowed: Seul le chef de crew peut faire cela.
+    lead_cannot_leave: Le chef de crew ne peut pas quitter la crew. Demande à l'équipe ThumpNation de clôturer la demande.
+    kicker: Balade privée en groupe
+    title: La crew de %{name}
+    status:
+      new: Envoyée · en attente de l'organisateur
+      contacted: L'organisateur prépare votre balade
+      closed: Clôturée
+    joined_count: "%{joined} motards inscrits sur %{planned}"
+    your_details_missing: Ajoute tes infos de motard
+    your_details_why: Ta moto, ton expérience et un contact d'urgence aident l'organisateur à préparer une balade sûre.
+    add_details: Ajouter mes infos
+    plan: Le programme
+    day_one: 1 jour
+    days: "%{n} jours"
+    riders: 'Motards : %{n}'
+    pillions: 'Passagers : %{n}'
+    rentals: 'Motos de location : %{n}'
+    invite_heading: Invite ta crew
+    invite_hint: Partage ce lien dans votre discussion de groupe. Toute personne qui l'ouvre peut rejoindre la crew et ajouter ses infos.
+    invite_link: Lien d'invitation
+    copy: Copier le lien
+    copied: Copié !
+    whatsapp: Partager sur WhatsApp
+    invite_message: "%{lead} prépare une balade de groupe ThumpNation au départ de %{city} le %{date}. Rejoins la crew ici : %{link}"
+    who: Qui vient
+    private_note: Seuls toi, le chef de crew et les organisateurs ThumpNation voient les contacts d'urgence et les groupes sanguins.
+    lead: Chef de crew
+    you: "(toi)"
+    details_pending: Infos pas encore ajoutées
+    remove: Retirer
+    remove_confirm: Retirer %{name} de la crew ?
+    edit_details: Modifier mes infos
+    leave: Quitter la crew
+    leave_confirm: Quitter cette crew ?
+    invited: "%{name} t'invite à rouler"
+    join_hint: Réponds à quelques questions sur ta moto et un contact d'urgence, et c'est bon.
+    join_hint_signed_out: Connecte-toi ou deviens membre gratuitement, puis réponds à quelques questions rapides.
+    join: Rejoindre la crew
+    back: Retour à la crew
+    save: Enregistrer mes infos
+    my_crews: Mes crews
+    open_crew: Ouvrir la page de la crew
+    style:
+      relaxed: Tranquille
+      mixed: Mixte
+      offroad: Tout-terrain
+    style_hint:
+      relaxed: Bonnes routes, étapes courtes, beaucoup de pauses
+      mixed: Surtout du bitume avec quelques passages cassants
+      offroad: Gravier, passages de gué, cols d'altitude
+    stay:
+      camp: Camping
+      homestay: Chambres chez l'habitant
+      hotel: Hôtels
+      mixed: Un mélange
+    budget:
+      under: Moins de %{amount} par motard
+      between: "%{from} – %{to} par motard"
+      over: Plus de %{amount} par motard
+    experience:
+      beginner: Débutant
+      intermediate: Un peu de voyage à moto
+      advanced: Voyageur expérimenté
+    form:
+      sending_as: Envoi au nom de %{name} (%{email})
+      crew_heading: Ta crew
+      pillions: Passagers
+      rental_bikes: Motos de location nécessaires
+      crew_hint: Un nombre approximatif suffit. Tu inviteras tout le monde à la page suivante.
+      when_heading: Quand
+      start_date: Date de départ
+      days: Combien de jours ?
+      flexible: Nos dates peuvent bouger de ±3 jours
+      where_heading: Où et comment
+      start_city: Départ de
+      start_city_placeholder: Ville ou village, p. ex. Lyon
+      city_finding: Recherche du lieu…
+      city_found: 'Trouvé : %{place}'
+      city_not_found: Ce lieu est introuvable sur la carte. Vérifie l'orthographe. Tu peux quand même envoyer la demande.
+      style: Style de conduite
+      budget: Budget par motard
+      stay: Hébergement
+      not_sure: Pas encore décidé
+      next_step: Ensuite, tu auras une page de crew avec un lien d'invitation pour tes motards.
+    member_form:
+      intro: Quelques questions rapides pour que l'organisateur prépare une balade sûre.
+      bike_heading: Ta moto
+      pillion_check: Je viens en passager
+      needs_rental_check: J'aurai besoin d'une moto de location
+      pillion: Passager
+      needs_rental: A besoin d'une moto de location
+      experience: Expérience de conduite
+      experience_hint: Pas nécessaire si tu viens en passager.
+      safety_heading: Sécurité
+      emergency_name: Nom du contact d'urgence
+      emergency_phone: Portable du contact d'urgence
+      emergency: Contact d'urgence
+      blood_group: Groupe sanguin
+      blood_unknown: Je ne sais pas
+  notifications:
+    kinds:
+      crew_joined:
+        title: "%{name} a rejoint ta crew"
+        body: Ta crew compte maintenant %{total} motards. Ouvre la page de la crew pour voir leurs infos.
+  activerecord:
+    attributes:
+      crew_member:
+        bike_model: Ta moto
+        experience: Expérience de conduite
+        emergency_name: Nom du contact d'urgence
+        emergency_phone: Portable du contact d'urgence
+        blood_group: Groupe sanguin
+      group_enquiry:
+        days: Nombre de jours
+        start_city: Départ de
+        riding_style: Style de conduite
+        pillions: Passagers
+        rental_bikes: Motos de location
+    errors:
+      models:
+        crew_member:
+          attributes:
+            emergency_phone:
+              own_number: doit être le numéro de quelqu'un d'autre, pas le tien
+            bike_model:
+              unknown_bike: n'est pas une moto que nous connaissons. Indique la marque et le modèle, ex. Royal Enfield Classic 350 ou KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            rental_bikes:
+              more_than_riders: ne peut pas dépasser le nombre de motards

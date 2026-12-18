@@ -1,0 +1,49 @@
+<%# Joining questions for a crew. locals: member, url, method %>
+<%= form_with model: member, scope: :crew_member, url: url, method: method, class: "card mt-6 space-y-5" do |form| %>
+  <%= render "shared/errors", record: member %>
+
+  <fieldset class="space-y-3">
+    <legend class="text-lg font-bold"><%= t("crew.member_form.bike_heading") %></legend>
+    <label class="flex items-center gap-2 text-sm">
+      <%= form.check_box :pillion, class: "rounded border-gray-300 text-brand-600" %>
+      <%= t("crew.member_form.pillion_check") %>
+    </label>
+    <label class="flex items-center gap-2 text-sm">
+      <%= form.check_box :needs_rental, class: "rounded border-gray-300 text-brand-600" %>
+      <%= t("crew.member_form.needs_rental_check") %>
+    </label>
+    <%= render "shared/bike_field", form: form %>
+    <div>
+      <%= form.label :experience, t("crew.member_form.experience"), class: "label" %>
+      <%= form.select :experience, User::EXPERIENCE_LEVELS.map { |level| [ t("crew.experience.#{level}"), level ] },
+            { include_blank: true }, class: "input" %>
+      <p class="mt-1 text-xs text-gray-500"><%= t("crew.member_form.experience_hint") %></p>
+    </div>
+  </fieldset>
+
+  <fieldset class="space-y-3">
+    <legend class="text-lg font-bold"><%= t("crew.member_form.safety_heading") %></legend>
+    <p class="text-sm text-gray-600"><%= t("crew.private_note") %></p>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <%= form.label :emergency_name, t("crew.member_form.emergency_name"), class: "label" %>
+        <%= form.text_field :emergency_name, required: true, maxlength: 80, class: "input" %>
+      </div>
+      <div>
+        <%= form.label :emergency_phone, t("crew.member_form.emergency_phone"), class: "label" %>
+        <%= form.telephone_field :emergency_phone, required: true, placeholder: "+919876543210", class: "input" %>
+      </div>
+      <div>
+        <%= form.label :blood_group, t("crew.member_form.blood_group"), class: "label" %>
+        <%= form.select :blood_group,
+              CrewMember::BLOOD_GROUPS.map { |g| [ g == "unknown" ? t("crew.member_form.blood_unknown") : g, g ] },
+              { include_blank: true }, required: true, class: "input" %>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="flex flex-wrap gap-3">
+    <%= form.button submit_label, class: "btn-primary" %>
+    <%= link_to t("crew.back"), crew_path(member.group_enquiry.crew_token), class: "btn-secondary" %>
+  </div>
+<% end %>

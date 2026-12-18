@@ -60,4 +60,11 @@ Rails.application.routes.draw do
 
   root "home#show"
   resources :group_enquiries, only: %i[new create], path: "private-rides"
+
+  # Private-ride crew: the invite link is the crew page.
+  get "crew/:token", to: "crews#show", as: :crew
+  scope "crew/:token", as: :crew do
+    resource :membership, controller: "crew_members", only: %i[new create edit update destroy]
+    delete "members/:id", to: "crew_members#remove", as: :member
+  end
 end

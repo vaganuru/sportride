@@ -1,0 +1,140 @@
+# Private-ride crews: request form, crew page, joining questions (generated)
+mr:
+  crew:
+    created: विनंती पाठवली! हे तुमच्या क्रूचे पान आहे. खालील लिंकने तुमच्या रायडर्सना बोलवा.
+    joined: तुम्ही सामील झालात! क्रू लीड आता तुमची माहिती पाहू शकतात.
+    saved: तुमची माहिती सेव्ह झाली.
+    left: तुम्ही क्रू सोडला.
+    removed: "%{name} यांना क्रूमधून काढले."
+    closed: हा क्रू आता नवीन रायडर्स घेत नाही.
+    not_allowed: हे फक्त क्रू लीड करू शकतात.
+    lead_cannot_leave: क्रू लीड क्रू सोडू शकत नाहीत. विनंती बंद करण्यासाठी ThumpNation टीमला सांगा.
+    kicker: खाजगी ग्रुप राइड
+    title: "%{name} यांचा क्रू"
+    status:
+      new: पाठवली · आयोजकाची वाट पाहत आहे
+      contacted: आयोजक तुमच्या राइडचे नियोजन करत आहेत
+      closed: बंद
+    joined_count: "%{planned} पैकी %{joined} रायडर्स सामील"
+    your_details_missing: तुमची रायडर माहिती जोडा
+    your_details_why: तुमची बाइक, रायडिंगचा अनुभव आणि आपत्कालीन संपर्क सुरक्षित राइडच्या नियोजनासाठी मदत करतात.
+    add_details: माझी माहिती जोडा
+    plan: योजना
+    day_one: 1 दिवस
+    days: "%{n} दिवस"
+    riders: 'रायडर्स: %{n}'
+    pillions: 'मागे बसणारे: %{n}'
+    rentals: 'भाड्याच्या बाइक: %{n}'
+    invite_heading: तुमच्या क्रूला बोलवा
+    invite_hint: ही लिंक तुमच्या ग्रुप चॅटमध्ये शेअर करा. ती उघडणारा प्रत्येकजण सामील होऊन माहिती जोडू शकतो.
+    invite_link: आमंत्रण लिंक
+    copy: लिंक कॉपी करा
+    copied: कॉपी झाली!
+    whatsapp: WhatsApp वर शेअर करा
+    invite_message: "%{lead} %{date} रोजी %{city} पासून ThumpNation ग्रुप राइडचे नियोजन करत आहेत. इथे क्रूमध्ये सामील व्हा: %{link}"
+    who: कोण येत आहे
+    private_note: आपत्कालीन संपर्क आणि रक्तगट फक्त तुम्ही, क्रू लीड आणि ThumpNation आयोजक पाहू शकतात.
+    lead: क्रू लीड
+    you: "(तुम्ही)"
+    details_pending: रायडर माहिती अजून जोडलेली नाही
+    remove: काढा
+    remove_confirm: "%{name} यांना क्रूमधून काढायचे?"
+    edit_details: माझी माहिती बदला
+    leave: क्रू सोडा
+    leave_confirm: हा क्रू सोडायचा?
+    invited: "%{name} यांनी तुम्हाला राइडला बोलावले आहे"
+    join_hint: तुमची बाइक आणि आपत्कालीन संपर्काबद्दल काही प्रश्नांची उत्तरे द्या, आणि तुम्ही सामील व्हाल.
+    join_hint_signed_out: साइन इन करा किंवा मोफत सदस्य व्हा, मग काही छोट्या प्रश्नांची उत्तरे द्या.
+    join: या क्रूमध्ये सामील व्हा
+    back: क्रूवर परत
+    save: माझी माहिती सेव्ह करा
+    my_crews: माझे क्रू
+    open_crew: क्रू पान उघडा
+    style:
+      relaxed: आरामात
+      mixed: मिश्र
+      offroad: ऑफ-रोड
+    style_hint:
+      relaxed: चांगले रस्ते, कमी अंतराचे दिवस, भरपूर थांबे
+      mixed: बहुतेक डांबरी रस्ता, काही खडबडीत भाग
+      offroad: खडी, नदी पार करणे, उंच घाट
+    stay:
+      camp: कॅम्पिंग
+      homestay: होमस्टे
+      hotel: हॉटेल
+      mixed: मिश्र
+    budget:
+      under: प्रति रायडर %{amount} पेक्षा कमी
+      between: प्रति रायडर %{from} – %{to}
+      over: प्रति रायडर %{amount} पेक्षा जास्त
+    experience:
+      beginner: नवीन रायडर
+      intermediate: थोडा टूरिंग अनुभव
+      advanced: अनुभवी टूरर
+    form:
+      sending_as: "%{name} (%{email}) म्हणून पाठवत आहात"
+      crew_heading: तुमचा क्रू
+      pillions: मागे बसणारे (प्रवासी)
+      rental_bikes: लागणाऱ्या भाड्याच्या बाइक
+      crew_hint: अंदाजे संख्या पुरेशी आहे. पुढच्या पानावर तुम्ही सर्वांना बोलवाल.
+      when_heading: केव्हा
+      start_date: सुरुवातीची तारीख
+      days: किती दिवस?
+      flexible: आमच्या तारखा ±3 दिवस पुढे-मागे होऊ शकतात
+      where_heading: कुठे आणि कसे
+      start_city: कुठून सुरुवात
+      start_city_placeholder: गाव किंवा शहर, उदा. हैदराबाद
+      city_finding: ठिकाण शोधत आहोत…
+      city_found: 'सापडले: %{place}'
+      city_not_found: ते ठिकाण नकाशावर सापडले नाही. स्पेलिंग तपासा. तरीही तुम्ही विनंती पाठवू शकता.
+      style: रायडिंग शैली
+      budget: प्रति रायडर बजेट
+      stay: कुठे राहायचे
+      not_sure: अजून ठरलेले नाही
+      next_step: पुढे तुम्हाला तुमच्या रायडर्ससाठी आमंत्रण लिंक असलेले क्रू पान मिळेल.
+    member_form:
+      intro: आयोजकांना सुरक्षित राइडचे नियोजन करता यावे म्हणून काही छोटे प्रश्न.
+      bike_heading: तुमची बाइक
+      pillion_check: मी मागे बसून (प्रवासी म्हणून) येत आहे
+      needs_rental_check: मला भाड्याची बाइक लागेल
+      pillion: मागे बसणारे
+      needs_rental: भाड्याची बाइक लागेल
+      experience: रायडिंगचा अनुभव
+      experience_hint: तुम्ही मागे बसणार असाल तर गरज नाही.
+      safety_heading: सुरक्षा
+      emergency_name: आपत्कालीन संपर्काचे नाव
+      emergency_phone: आपत्कालीन संपर्काचा मोबाइल
+      emergency: आपत्कालीन संपर्क
+      blood_group: रक्तगट
+      blood_unknown: माहीत नाही
+  notifications:
+    kinds:
+      crew_joined:
+        title: "%{name} तुमच्या क्रूमध्ये सामील झाले"
+        body: आता तुमच्या क्रूमध्ये %{total} रायडर्स आहेत. त्यांची माहिती पाहण्यासाठी क्रू पान उघडा.
+  activerecord:
+    attributes:
+      crew_member:
+        bike_model: तुमची बाइक
+        experience: रायडिंगचा अनुभव
+        emergency_name: आपत्कालीन संपर्काचे नाव
+        emergency_phone: आपत्कालीन संपर्काचा मोबाइल
+        blood_group: रक्तगट
+      group_enquiry:
+        days: दिवसांची संख्या
+        start_city: कुठून सुरुवात
+        riding_style: रायडिंग शैली
+        pillions: मागे बसणारे
+        rental_bikes: भाड्याच्या बाइक
+    errors:
+      models:
+        crew_member:
+          attributes:
+            emergency_phone:
+              own_number: दुसऱ्या कोणाचा नंबर असावा, तुमचा नाही
+            bike_model:
+              unknown_bike: ओळखीची बाइक नाही. कंपनी आणि मॉडेल लिहा, उदा. Royal Enfield Classic 350 किंवा KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            rental_bikes:
+              more_than_riders: रायडर्सच्या संख्येपेक्षा जास्त असू शकत नाही

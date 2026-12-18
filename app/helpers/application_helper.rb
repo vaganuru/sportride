@@ -59,6 +59,10 @@ module ApplicationHelper
     l(time, format: :ride)
   end
 
+  def crew_days(count)
+    count.to_i == 1 ? t("crew.day_one") : t("crew.days", n: count)
+  end
+
   # Data attributes for the DD-MM-YYYY calendar (datepicker_controller.js),
   # with month and day names in the rider's language.
   def datepicker_data(time: false)

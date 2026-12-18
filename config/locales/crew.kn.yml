@@ -1,0 +1,140 @@
+# Private-ride crews: request form, crew page, joining questions (generated)
+kn:
+  crew:
+    created: ವಿನಂತಿ ಕಳುಹಿಸಲಾಗಿದೆ! ಇದು ನಿಮ್ಮ ತಂಡದ ಪುಟ. ಕೆಳಗಿನ ಲಿಂಕ್ ಮೂಲಕ ನಿಮ್ಮ ರೈಡರ್‌ಗಳನ್ನು ಆಹ್ವಾನಿಸಿ.
+    joined: ನೀವು ಸೇರಿದ್ದೀರಿ! ತಂಡದ ನಾಯಕರು ಈಗ ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನೋಡಬಹುದು.
+    saved: ನಿಮ್ಮ ವಿವರಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.
+    left: ನೀವು ತಂಡದಿಂದ ಹೊರಬಂದಿದ್ದೀರಿ.
+    removed: "%{name} ಅವರನ್ನು ತಂಡದಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ."
+    closed: ಈ ತಂಡ ಹೊಸ ರೈಡರ್‌ಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತಿಲ್ಲ.
+    not_allowed: ಇದನ್ನು ತಂಡದ ನಾಯಕರು ಮಾತ್ರ ಮಾಡಬಹುದು.
+    lead_cannot_leave: ತಂಡದ ನಾಯಕರು ಹೊರಬರಲು ಸಾಧ್ಯವಿಲ್ಲ. ವಿನಂತಿಯನ್ನು ಮುಚ್ಚಲು ThumpNation ತಂಡವನ್ನು ಕೇಳಿ.
+    kicker: ಖಾಸಗಿ ಗುಂಪು ರೈಡ್
+    title: "%{name} ಅವರ ತಂಡ"
+    status:
+      new: ಕಳುಹಿಸಲಾಗಿದೆ · ಆಯೋಜಕರಿಗಾಗಿ ಕಾಯುತ್ತಿದೆ
+      contacted: ಆಯೋಜಕರು ನಿಮ್ಮ ರೈಡ್ ಯೋಜಿಸುತ್ತಿದ್ದಾರೆ
+      closed: ಮುಚ್ಚಲಾಗಿದೆ
+    joined_count: "%{planned} ರಲ್ಲಿ %{joined} ರೈಡರ್‌ಗಳು ಸೇರಿದ್ದಾರೆ"
+    your_details_missing: ನಿಮ್ಮ ರೈಡರ್ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ
+    your_details_why: ನಿಮ್ಮ ಬೈಕ್, ಸವಾರಿ ಅನುಭವ ಮತ್ತು ತುರ್ತು ಸಂಪರ್ಕ ಸುರಕ್ಷಿತ ರೈಡ್ ಯೋಜಿಸಲು ಸಹಾಯ ಮಾಡುತ್ತವೆ.
+    add_details: ನನ್ನ ವಿವರಗಳನ್ನು ಸೇರಿಸಿ
+    plan: ಯೋಜನೆ
+    day_one: 1 ದಿನ
+    days: "%{n} ದಿನಗಳು"
+    riders: 'ರೈಡರ್‌ಗಳು: %{n}'
+    pillions: 'ಹಿಂಬದಿ ಸವಾರರು: %{n}'
+    rentals: 'ಬಾಡಿಗೆ ಬೈಕ್‌ಗಳು: %{n}'
+    invite_heading: ನಿಮ್ಮ ತಂಡವನ್ನು ಆಹ್ವಾನಿಸಿ
+    invite_hint: ಈ ಲಿಂಕ್ ಅನ್ನು ನಿಮ್ಮ ಗುಂಪು ಚಾಟ್‌ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ. ತೆರೆಯುವ ಎಲ್ಲರೂ ಸೇರಿ ತಮ್ಮ ವಿವರಗಳನ್ನು ಸೇರಿಸಬಹುದು.
+    invite_link: ಆಹ್ವಾನ ಲಿಂಕ್
+    copy: ಲಿಂಕ್ ನಕಲಿಸಿ
+    copied: ನಕಲಿಸಲಾಗಿದೆ!
+    whatsapp: WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ
+    invite_message: "%{lead} ಅವರು %{date} ರಂದು %{city} ಇಂದ ThumpNation ಗುಂಪು ರೈಡ್ ಯೋಜಿಸುತ್ತಿದ್ದಾರೆ. ಇಲ್ಲಿ ತಂಡಕ್ಕೆ ಸೇರಿ: %{link}"
+    who: ಯಾರು ಬರುತ್ತಿದ್ದಾರೆ
+    private_note: ತುರ್ತು ಸಂಪರ್ಕಗಳು ಮತ್ತು ರಕ್ತದ ಗುಂಪುಗಳನ್ನು ನೀವು, ತಂಡದ ನಾಯಕರು ಮತ್ತು ThumpNation ಆಯೋಜಕರು ಮಾತ್ರ ನೋಡಬಹುದು.
+    lead: ತಂಡದ ನಾಯಕ
+    you: "(ನೀವು)"
+    details_pending: ರೈಡರ್ ವಿವರಗಳನ್ನು ಇನ್ನೂ ಸೇರಿಸಿಲ್ಲ
+    remove: ತೆಗೆದುಹಾಕಿ
+    remove_confirm: "%{name} ಅವರನ್ನು ತಂಡದಿಂದ ತೆಗೆದುಹಾಕಬೇಕೆ?"
+    edit_details: ನನ್ನ ವಿವರಗಳನ್ನು ಬದಲಿಸಿ
+    leave: ತಂಡದಿಂದ ಹೊರಬನ್ನಿ
+    leave_confirm: ಈ ತಂಡದಿಂದ ಹೊರಬರಬೇಕೆ?
+    invited: "%{name} ಅವರು ನಿಮ್ಮನ್ನು ರೈಡ್‌ಗೆ ಆಹ್ವಾನಿಸಿದ್ದಾರೆ"
+    join_hint: ನಿಮ್ಮ ಬೈಕ್ ಮತ್ತು ತುರ್ತು ಸಂಪರ್ಕದ ಬಗ್ಗೆ ಕೆಲವು ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ, ನೀವು ಸೇರುತ್ತೀರಿ.
+    join_hint_signed_out: ಸೈನ್ ಇನ್ ಮಾಡಿ ಅಥವಾ ಉಚಿತ ಸದಸ್ಯರಾಗಿ, ನಂತರ ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ.
+    join: ಈ ತಂಡಕ್ಕೆ ಸೇರಿ
+    back: ತಂಡಕ್ಕೆ ಹಿಂತಿರುಗಿ
+    save: ನನ್ನ ವಿವರಗಳನ್ನು ಉಳಿಸಿ
+    my_crews: ನನ್ನ ತಂಡಗಳು
+    open_crew: ತಂಡದ ಪುಟ ತೆರೆಯಿರಿ
+    style:
+      relaxed: ನಿಧಾನವಾಗಿ
+      mixed: ಮಿಶ್ರ
+      offroad: ಆಫ್-ರೋಡ್
+    style_hint:
+      relaxed: ಒಳ್ಳೆಯ ರಸ್ತೆಗಳು, ಕಡಿಮೆ ದೂರದ ದಿನಗಳು, ಸಾಕಷ್ಟು ನಿಲುಗಡೆಗಳು
+      mixed: ಹೆಚ್ಚಾಗಿ ಡಾಂಬರು ರಸ್ತೆ, ಕೆಲವು ಒರಟು ಭಾಗಗಳು
+      offroad: ಜಲ್ಲಿ, ನದಿ ದಾಟುವಿಕೆ, ಎತ್ತರದ ಘಾಟಿಗಳು
+    stay:
+      camp: ಕ್ಯಾಂಪಿಂಗ್
+      homestay: ಹೋಮ್‌ಸ್ಟೇಗಳು
+      hotel: ಹೋಟೆಲ್‌ಗಳು
+      mixed: ಮಿಶ್ರ
+    budget:
+      under: ಪ್ರತಿ ರೈಡರ್‌ಗೆ %{amount} ಕ್ಕಿಂತ ಕಡಿಮೆ
+      between: ಪ್ರತಿ ರೈಡರ್‌ಗೆ %{from} – %{to}
+      over: ಪ್ರತಿ ರೈಡರ್‌ಗೆ %{amount} ಕ್ಕಿಂತ ಹೆಚ್ಚು
+    experience:
+      beginner: ಹೊಸ ರೈಡರ್
+      intermediate: ಸ್ವಲ್ಪ ಟೂರಿಂಗ್ ಅನುಭವ
+      advanced: ಅನುಭವಿ ಟೂರರ್
+    form:
+      sending_as: "%{name} (%{email}) ಆಗಿ ಕಳುಹಿಸುತ್ತಿದ್ದೀರಿ"
+      crew_heading: ನಿಮ್ಮ ತಂಡ
+      pillions: ಹಿಂಬದಿ ಸವಾರರು (ಪ್ರಯಾಣಿಕರು)
+      rental_bikes: ಬೇಕಾದ ಬಾಡಿಗೆ ಬೈಕ್‌ಗಳು
+      crew_hint: ಅಂದಾಜು ಸಂಖ್ಯೆ ಸಾಕು. ಮುಂದಿನ ಪುಟದಲ್ಲಿ ಎಲ್ಲರನ್ನೂ ಆಹ್ವಾನಿಸುತ್ತೀರಿ.
+      when_heading: ಯಾವಾಗ
+      start_date: ಆರಂಭದ ದಿನಾಂಕ
+      days: ಎಷ್ಟು ದಿನಗಳು?
+      flexible: ನಮ್ಮ ದಿನಾಂಕಗಳು ±3 ದಿನ ಬದಲಾಗಬಹುದು
+      where_heading: ಎಲ್ಲಿ ಮತ್ತು ಹೇಗೆ
+      start_city: ಎಲ್ಲಿಂದ ಆರಂಭ
+      start_city_placeholder: ಊರು ಅಥವಾ ನಗರ, ಉದಾ. ಹೈದರಾಬಾದ್
+      city_finding: ಸ್ಥಳವನ್ನು ಹುಡುಕುತ್ತಿದ್ದೇವೆ…
+      city_found: 'ಸಿಕ್ಕಿದೆ: %{place}'
+      city_not_found: ಆ ಸ್ಥಳ ನಕ್ಷೆಯಲ್ಲಿ ಸಿಗಲಿಲ್ಲ. ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ. ಆದರೂ ನೀವು ವಿನಂತಿ ಕಳುಹಿಸಬಹುದು.
+      style: ಸವಾರಿ ಶೈಲಿ
+      budget: ಪ್ರತಿ ರೈಡರ್ ಬಜೆಟ್
+      stay: ಎಲ್ಲಿ ಉಳಿಯುವುದು
+      not_sure: ಇನ್ನೂ ಖಚಿತವಿಲ್ಲ
+      next_step: ಮುಂದೆ ನಿಮ್ಮ ರೈಡರ್‌ಗಳಿಗಾಗಿ ಆಹ್ವಾನ ಲಿಂಕ್ ಇರುವ ತಂಡದ ಪುಟ ಸಿಗುತ್ತದೆ.
+    member_form:
+      intro: ಆಯೋಜಕರು ಸುರಕ್ಷಿತ ರೈಡ್ ಯೋಜಿಸಲು ಕೆಲವು ಸಣ್ಣ ಪ್ರಶ್ನೆಗಳು.
+      bike_heading: ನಿಮ್ಮ ಬೈಕ್
+      pillion_check: ನಾನು ಹಿಂಬದಿ ಸವಾರನಾಗಿ (ಪ್ರಯಾಣಿಕನಾಗಿ) ಬರುತ್ತಿದ್ದೇನೆ
+      needs_rental_check: ನನಗೆ ಬಾಡಿಗೆ ಬೈಕ್ ಬೇಕು
+      pillion: ಹಿಂಬದಿ ಸವಾರ
+      needs_rental: ಬಾಡಿಗೆ ಬೈಕ್ ಬೇಕು
+      experience: ಸವಾರಿ ಅನುಭವ
+      experience_hint: ನೀವು ಹಿಂಬದಿ ಸವಾರರಾಗಿದ್ದರೆ ಬೇಕಿಲ್ಲ.
+      safety_heading: ಸುರಕ್ಷತೆ
+      emergency_name: ತುರ್ತು ಸಂಪರ್ಕದ ಹೆಸರು
+      emergency_phone: ತುರ್ತು ಸಂಪರ್ಕದ ಮೊಬೈಲ್
+      emergency: ತುರ್ತು ಸಂಪರ್ಕ
+      blood_group: ರಕ್ತದ ಗುಂಪು
+      blood_unknown: ಗೊತ್ತಿಲ್ಲ
+  notifications:
+    kinds:
+      crew_joined:
+        title: "%{name} ಅವರು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ಸೇರಿದ್ದಾರೆ"
+        body: ಈಗ ನಿಮ್ಮ ತಂಡದಲ್ಲಿ %{total} ರೈಡರ್‌ಗಳಿದ್ದಾರೆ. ಅವರ ವಿವರಗಳನ್ನು ನೋಡಲು ತಂಡದ ಪುಟ ತೆರೆಯಿರಿ.
+  activerecord:
+    attributes:
+      crew_member:
+        bike_model: ನಿಮ್ಮ ಬೈಕ್
+        experience: ಸವಾರಿ ಅನುಭವ
+        emergency_name: ತುರ್ತು ಸಂಪರ್ಕದ ಹೆಸರು
+        emergency_phone: ತುರ್ತು ಸಂಪರ್ಕದ ಮೊಬೈಲ್
+        blood_group: ರಕ್ತದ ಗುಂಪು
+      group_enquiry:
+        days: ದಿನಗಳ ಸಂಖ್ಯೆ
+        start_city: ಎಲ್ಲಿಂದ ಆರಂಭ
+        riding_style: ಸವಾರಿ ಶೈಲಿ
+        pillions: ಹಿಂಬದಿ ಸವಾರರು
+        rental_bikes: ಬಾಡಿಗೆ ಬೈಕ್‌ಗಳು
+    errors:
+      models:
+        crew_member:
+          attributes:
+            emergency_phone:
+              own_number: ಬೇರೆಯವರ ಸಂಖ್ಯೆ ಆಗಿರಬೇಕು, ನಿಮ್ಮದಲ್ಲ
+            bike_model:
+              unknown_bike: ನಮಗೆ ಗೊತ್ತಿರುವ ಬೈಕ್ ಅಲ್ಲ. ಕಂಪನಿ ಮತ್ತು ಮಾಡೆಲ್ ಬರೆಯಿರಿ, ಉದಾ. Royal Enfield Classic 350 ಅಥವಾ KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            rental_bikes:
+              more_than_riders: ರೈಡರ್‌ಗಳ ಸಂಖ್ಯೆಗಿಂತ ಹೆಚ್ಚಿರಬಾರದು

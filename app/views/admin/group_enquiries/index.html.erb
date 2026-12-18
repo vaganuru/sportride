@@ -24,13 +24,26 @@
             <p class="text-sm text-gray-700">
               <%= mail_to enquiry.email, enquiry.email, class: "underline" %>
               <% if enquiry.phone.present? %> · <%= phone_to enquiry.phone, enquiry.phone, class: "underline" %><% end %>
-              <% if enquiry.preferred_date %> · When: <%= l(enquiry.preferred_date, format: :long) %>
+              <% if enquiry.preferred_date %> · When: <%= l(enquiry.preferred_date) %><% if enquiry.days %> – <%= l(enquiry.end_date) %> (<%= pluralize(enquiry.days, "day") %>)<% end %><%= " ±3 days" if enquiry.flexible_dates %>
               <% elsif enquiry.preferred_month.present? %> · When: <%= enquiry.preferred_month %><% end %>
             </p>
+            <% if enquiry.start_city || enquiry.riding_style %>
+              <p class="mt-1 text-sm text-gray-700">
+                <% if enquiry.start_city %>From <strong><%= enquiry.start_city %></strong><% if enquiry.start_lat %> (<%= link_to "map", "https://www.openstreetmap.org/?mlat=#{enquiry.start_lat}&mlon=#{enquiry.start_lng}#map=11/#{enquiry.start_lat}/#{enquiry.start_lng}", target: "_blank", rel: "noopener", class: "underline" %>)<% end %><% end %>
+                <% if enquiry.riding_style %> · <%= enquiry.riding_style.capitalize %> riding<% end %>
+                <% if enquiry.pillions.to_i > 0 %> · <%= pluralize(enquiry.pillions, "pillion") %><% end %>
+                <% if enquiry.rental_bikes.to_i > 0 %> · <%= pluralize(enquiry.rental_bikes, "rental bike") %><% end %>
+                <% if enquiry.budget_band.present? %> · Budget: <%= I18n.with_locale(:en) { enquiry.budget_label } %><% end %>
+                <% if enquiry.stay.present? %> · Stay: <%= enquiry.stay %><% end %>
+              </p>
+            <% end %>
             <% if enquiry.route_idea.present? %>
               <p class="mt-2 whitespace-pre-line text-gray-800"><%= enquiry.route_idea %></p>
             <% end %>
             <p class="mt-2 text-xs text-gray-500">Received <%= time_ago_in_words(enquiry.created_at) %> ago<%= " · member" if enquiry.user_id %></p>
+            <% if enquiry.crew_token %>
+              <p class="mt-2 text-sm"><%= link_to "Crew page (#{enquiry.crew_members.size} joined, #{enquiry.crew_members.count(&:details_given?)} with details)", crew_path(enquiry.crew_token), class: "font-semibold text-brand-600 underline" %></p>
+            <% end %>
           </div>
           <%= form_with model: enquiry, url: admin_group_enquiry_path(enquiry), method: :patch, class: "flex items-center gap-2" do |form| %>
             <%= form.label :status, "Status", class: "sr-only" %>
