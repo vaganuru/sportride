@@ -33,7 +33,7 @@ class Partner < ApplicationRecord
   scope :approved, -> { where(status: "approved") }
   scope :applied, -> { where(status: "applied") }
   scope :of_kind, ->(kind) { kind.to_s.in?(KINDS) ? where(kind: kind) : all }
-  scope :by_kind, -> { order(Arel.sql("CASE kind #{KINDS.each_with_index.map { |k, i| "WHEN '#{k}' THEN #{i}" }.join(' ')} END"), :city, :name) }
+  scope :by_kind, -> { in_order_of(:kind, KINDS).order(:city, :name) }
 
   after_create_commit :tell_organizers, if: -> { status == "applied" }
 
