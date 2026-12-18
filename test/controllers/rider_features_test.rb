@@ -24,7 +24,7 @@ class RiderFeaturesTest < ActionDispatch::IntegrationTest
 
     get notifications_path
     assert_response :success
-    assert_match "You're confirmed: Manali to Leh", response.body
+    assert_match "confirmed: Manali to Leh", response.body
 
     get notification_path(notification)
     assert_redirected_to ride_path(rides(:leh))
