@@ -7,8 +7,8 @@ class RideRequest < ApplicationRecord
   # The rider ticks "I agree to the cancellation policy and terms" (booking widget).
   attribute :accept_terms
   validates :accept_terms, acceptance: { accept: [ "1", true, "true" ], message: "must be accepted: please agree to the cancellation policy and terms" }, on: :create
-  validates :payment_status, inclusion: { in: PAYMENT_STATUSES }
-  has_secure_token :slip_token
+  validates :payment_status, inclusion: { in: PAYMENT_STATUSES }, if: -> { has_attribute?(:payment_status) }
+  before_create { self.slip_token ||= self.class.generate_unique_secure_token if has_attribute?(:slip_token) }
 
   belongs_to :user
   belongs_to :ride
@@ -105,7 +105,7 @@ class RideRequest < ApplicationRecord
   def mark_paid!(reference = nil)
     return false unless confirmed? && payment_status == "due"
 
-    regenerate_slip_token if slip_token.blank?
+    update_column(:slip_token, self.class.generate_unique_secure_token) if slip_token.blank?
     update!(payment_status: "paid", paid_at: Time.current, payment_reference: reference.to_s.strip.first(80).presence)
     Notifier.payment_received(self)
     true
@@ -225,8 +225,10 @@ class RideRequest < ApplicationRecord
 
     def stamp_request
       self.requested_at ||= Time.current
-      self.terms_accepted_at ||= Time.current if accept_terms.to_s.in?(%w[1 true])
-      self.policy_snapshot ||= ride.policy.snapshot
+      if has_attribute?(:policy_snapshot) # (absent while older data migrations run)
+        self.terms_accepted_at ||= Time.current if accept_terms.to_s.in?(%w[1 true])
+        self.policy_snapshot ||= ride.policy.snapshot
+      end
       # Full ride: the request is accepted onto the waitlist instead.
       self.status = "waitlisted" if pending? && ride.full?
     end

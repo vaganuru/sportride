@@ -7,9 +7,12 @@ class Ride < ApplicationRecord
   belongs_to :cancellation_policy, optional: true
 
   COVER_TYPES = %w[image/jpeg image/png image/webp].freeze
-  validates :inclusions, :exclusions, :itinerary, length: { maximum: 4000 }
-  validates :payment_link, format: { with: %r{\Ahttps://\S+\z}, message: "must start with https://" }, allow_blank: true
-  validates :payment_upi_id, format: { with: /\A[\w.\-]{2,256}@[a-zA-Z]{2,64}\z/, message: "must look like name@bank" }, allow_blank: true
+  # (Guarded so older data migrations, which run before these columns exist, still work.)
+  with_options if: -> { has_attribute?(:payment_link) } do
+    validates :inclusions, :exclusions, :itinerary, length: { maximum: 4000 }
+    validates :payment_link, format: { with: %r{\Ahttps://\S+\z}, message: "must start with https://" }, allow_blank: true
+    validates :payment_upi_id, format: { with: /\A[\w.\-]{2,256}@[a-zA-Z]{2,64}\z/, message: "must look like name@bank" }, allow_blank: true
+  end
   validate :cover_photo_is_a_small_image
 
   enum :status, { draft: "draft", announced: "announced", cancelled: "cancelled" },
@@ -183,7 +186,7 @@ class Ride < ApplicationRecord
     def tell_riders_about_changes
       if saved_change_to_status? && cancelled?
         riders_to_notify.find_each { |rider| Notifier.ride_cancelled(rider, self) }
-      elsif saved_change_to_postponed_at? && postponed_at && announced?
+      elsif has_attribute?(:postponed_at) && saved_change_to_postponed_at? && postponed_at && announced?
         riders_to_notify.find_each { |rider| Notifier.ride_postponed(rider, self) }
       elsif saved_change_to_starts_at? && announced? && starts_at&.future?
         riders_to_notify.find_each { |rider| Notifier.ride_changed(rider, self) }
