@@ -30,7 +30,7 @@ class ServicesTest < ActionDispatch::IntegrationTest
     assert_match "Riverside Camp Jispa", response.body
     assert_match "Keylong Bike Point", response.body # within 30 km of the route
     assert_no_match "Hyderabad Moto Garage", response.body
-    assert_includes response.body, "Riverside Camp Jispa · Stay" # on the map too
+    assert_match(/data-map-services-value="[^"]*Riverside Camp Jispa/, response.body) # on the map too
   end
 
   test "businesses apply, organizers approve, then riders see them" do
