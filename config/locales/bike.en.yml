@@ -5,7 +5,7 @@ en:
     placeholder: e.g. RE Classic 350
     hint: Type your bike, e.g. RE Classic 350 or KTM 390 Duke, then pick a suggestion.
   membership:
-    free: Membership is free, for life. You only pay for the rides you join.
+    free: Membership is free, for lifetime. You only pay for the rides you join.
   activerecord:
     attributes:
       user:
