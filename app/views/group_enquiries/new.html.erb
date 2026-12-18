@@ -25,7 +25,7 @@
       </div>
       <div>
         <%= form.label :preferred_date, t("group_enquiries.when"), class: "label" %>
-        <%= form.date_field :preferred_date, min: Date.current, max: 2.years.from_now.to_date, class: "input" %>
+        <%= form.date_field :preferred_date, min: Date.current, max: 2.years.from_now.to_date, class: "input", data: datepicker_data %>
       </div>
       <div>
         <%= form.label :region, t("layout.region"), class: "label" %>

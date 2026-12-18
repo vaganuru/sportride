@@ -1,7 +1,4 @@
 en:
-  time:
-    formats:
-      ride: "%a %-d %b %Y · %H:%M"
   layout:
     default_title: "ThumpNation — Organized rides"
     demo_banner: "Demo data · sample only — no real riders, bookings, rentals, prices or insurance"

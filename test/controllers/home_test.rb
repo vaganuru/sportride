@@ -36,6 +36,7 @@ class HomeTest < ActionDispatch::IntegrationTest
   test "a group can ask for a private ride and organizers are told" do
     get new_group_enquiry_path
     assert_response :success
+    assert_select "input[name='group_enquiry[preferred_date]'][data-controller='datepicker']"
 
     post group_enquiries_path, params: { group_enquiry: { name: "Ravi", email: "ravi@example.com", phone: "+91 98765 43210",
                                                           group_size: 8, preferred_date: Date.current + 6.months,
@@ -58,6 +59,7 @@ class HomeTest < ActionDispatch::IntegrationTest
     get admin_group_enquiries_path
     assert_response :success
     assert_match "Manali to Spiti", response.body
+    assert_match (Date.current + 6.months).strftime("%d-%m-%Y"), response.body
     patch admin_group_enquiry_path(enquiry), params: { group_enquiry: { status: "contacted" } }
     assert_equal "contacted", enquiry.reload.status
   end

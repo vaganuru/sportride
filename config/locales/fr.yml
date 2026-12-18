@@ -4,11 +4,6 @@ fr:
     day_names: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
     abbr_month_names: [~, janv., févr., mars, avr., mai, juin, juil., août, sept., oct., nov., déc.]
     month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
-    formats:
-      long: "%-d %B %Y"
-  time:
-    formats:
-      ride: "%a %-d %b %Y · %H:%M"
   layout:
     default_title: "ThumpNation — Balades organisées"
     demo_banner: "Données de démo · exemples seulement — aucun motard, réservation, location, prix ou assurance réels"

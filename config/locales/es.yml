@@ -4,11 +4,6 @@ es:
     day_names: [domingo, lunes, martes, miércoles, jueves, viernes, sábado]
     abbr_month_names: [~, ene, feb, mar, abr, may, jun, jul, ago, sept, oct, nov, dic]
     month_names: [~, enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
-    formats:
-      long: "%-d de %B de %Y"
-  time:
-    formats:
-      ride: "%a %-d %b %Y · %H:%M"
   layout:
     default_title: "ThumpNation — Rutas organizadas"
     demo_banner: "Datos de demostración · solo ejemplos — sin moteros, reservas, alquileres, precios ni seguros reales"

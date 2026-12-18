@@ -1,4 +1,5 @@
 @import "leaflet/dist/leaflet.css";
+@import "flatpickr/dist/flatpickr.css";
 
 @tailwind base;
 @tailwind components;
@@ -142,3 +143,13 @@
 
 /* Language menu: hide the default disclosure triangle */
 .language-menu > summary::-webkit-details-marker { display: none; }
+
+/* DD-MM-YYYY calendar (flatpickr) in ThumpNation colours. */
+.flatpickr-calendar { font-family: inherit; border-radius: 0.75rem; box-shadow: 0 12px 32px rgb(23 32 43 / 0.18); }
+.flatpickr-day.selected, .flatpickr-day.selected:hover, .flatpickr-day.selected:focus {
+  background: #F29A1F; border-color: #F29A1F; color: #17202B; font-weight: 700;
+}
+.flatpickr-day.today { border-color: #A3540A; }
+.flatpickr-day:hover, .flatpickr-day:focus { background: #FDF1E0; border-color: #FDF1E0; }
+.flatpickr-months .flatpickr-month, .flatpickr-current-month .flatpickr-monthDropdown-months { font-weight: 700; }
+.flatpickr-day.flatpickr-disabled, .flatpickr-day.flatpickr-disabled:hover { color: rgb(23 32 43 / 0.25); }

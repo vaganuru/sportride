@@ -17,8 +17,8 @@
   </div>
   <div class="grid gap-4 sm:grid-cols-4">
     <div class="sm:col-span-2">
-      <%= form.label :starts_at, "Date & time", class: "label" %>
-      <%= form.datetime_field :starts_at, required: true, class: "input" %>
+      <%= form.label :starts_at, "Date & time (DD-MM-YYYY HH:MM)", class: "label" %>
+      <%= form.datetime_local_field :starts_at, required: true, class: "input", value: form.object.starts_at&.strftime("%Y-%m-%dT%H:%M"), data: datepicker_data(time: true) %>
     </div>
     <div>
       <%= form.label :region, class: "label" %>

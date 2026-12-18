@@ -59,6 +59,20 @@ module ApplicationHelper
     l(time, format: :ride)
   end
 
+  # Data attributes for the DD-MM-YYYY calendar (datepicker_controller.js),
+  # with month and day names in the rider's language.
+  def datepicker_data(time: false)
+    {
+      controller: "datepicker",
+      datepicker_time_value: time,
+      datepicker_months_value: Array(t("date.month_names")).compact.to_json,
+      datepicker_months_short_value: Array(t("date.abbr_month_names")).compact.to_json,
+      datepicker_weekdays_value: Array(t("date.day_names")).to_json,
+      datepicker_weekdays_short_value: Array(t("date.abbr_day_names")).to_json,
+      datepicker_first_day_value: I18n.locale.to_s.in?(%w[de it fr es]) ? 1 : 0
+    }
+  end
+
   # Same page in another language (GET pages only; forms fall back to the home page).
   def locale_switch_path(code)
     return root_path(locale: code) unless request.method_symbol.in?(%i[get head])

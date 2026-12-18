@@ -1,0 +1,122 @@
+# One date style everywhere: DD-MM-YYYY (day, month, year), 24-hour clock.
+# Ride times keep the short weekday in the rider language, e.g. "Sat, 21-03-2027 · 07:00".
+en:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"
+hi:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"
+te:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"
+ta:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"
+kn:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"
+mr:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"
+de:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"
+it:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"
+fr:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"
+es:
+  date:
+    formats:
+      default: "%d-%m-%Y"
+      short: "%d-%m-%Y"
+      long: "%d-%m-%Y"
+  time:
+    formats:
+      default: "%d-%m-%Y %H:%M"
+      short: "%d-%m-%Y %H:%M"
+      long: "%d-%m-%Y %H:%M"
+      ride: "%a, %d-%m-%Y · %H:%M"

@@ -13,6 +13,7 @@ import RevealController from "./reveal_controller"
 import HeroVideoController from "./hero_video_controller"
 import PrintController from "./print_controller"
 import CaptchaController from "./captcha_controller"
+import DatepickerController from "./datepicker_controller"
 
 const application = Application.start()
 application.debug = false
@@ -32,3 +33,4 @@ application.register("reveal", RevealController)
 application.register("hero-video", HeroVideoController)
 application.register("print", PrintController)
 application.register("captcha", CaptchaController)
+application.register("datepicker", DatepickerController)

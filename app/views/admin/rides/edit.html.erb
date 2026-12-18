@@ -17,8 +17,8 @@
         <p class="text-xs text-gray-500">Already postponed once, from <%= ride_time(@ride.postponed_from) %>.</p>
       <% end %>
       <div>
-        <%= f.label :new_starts_at, "New start", class: "label" %>
-        <%= f.datetime_local_field :new_starts_at, required: true, class: "input", min: Time.current.strftime("%Y-%m-%dT%H:%M") %>
+        <%= f.label :new_starts_at, "New start (DD-MM-YYYY HH:MM)", class: "label" %>
+        <%= f.datetime_local_field :new_starts_at, required: true, class: "input", min: Time.current.strftime("%Y-%m-%dT%H:%M"), data: datepicker_data(time: true) %>
       </div>
       <div>
         <%= f.label :reason, "Reason (riders see this)", class: "label" %>
