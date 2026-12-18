@@ -17,6 +17,19 @@ module Geo
     points.each_cons(2).sum { |a, b| km(a, b) }
   end
 
+  # Closest distance (km) from a point to a polyline, checking every ~step_km along each stretch.
+  def km_to_path(point, path, step_km: 5)
+    return km(point, path.first) if path.size == 1
+
+    path.each_cons(2).flat_map do |a, b|
+      steps = [ (km(a, b) / step_km).ceil, 1 ].max
+      (0..steps).map do |i|
+        t = i.to_f / steps
+        km(point, [ a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t ])
+      end
+    end.min
+  end
+
   def valid_point?(lat, lng)
     lat.is_a?(Numeric) && lng.is_a?(Numeric) && lat.between?(-90, 90) && lng.between?(-180, 180)
   end

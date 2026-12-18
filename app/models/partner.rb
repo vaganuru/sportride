@@ -64,7 +64,7 @@ class Partner < ApplicationRecord
     return [] if path.empty?
 
     approved.where(kind: HELP_KINDS, region: ride.region).where.not(lat: nil).where.not(id: exclude)
-            .map { |partner| [ partner, path.map { |p| Geo.km(p, partner.point) }.min ] }
+            .map { |partner| [ partner, Geo.km_to_path(partner.point, path) ] }
             .select { |_, km| km <= NEAR_ROUTE_KM }
             .sort_by { |p, km| [ HELP_KINDS.index(p.kind), km ] }
   end
