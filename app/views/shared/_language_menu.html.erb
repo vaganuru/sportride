@@ -17,7 +17,7 @@
         <%= link_to region_switch_path(region), aria: { current: (active ? "true" : nil) },
               class: ["rounded-md px-2 py-1.5 text-center font-semibold",
                       active ? "bg-white text-gray-900 shadow-sm ring-1 ring-gray-200" : "text-gray-500 hover:text-gray-900"] do %>
-          <%= region == "india" ? "🇮🇳" : "🇪🇺" %> <%= t("regions.#{region}") %>
+          <%= t("regions.#{region}") %>
         <% end %>
       <% end %>
     </div>
