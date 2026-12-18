@@ -32,13 +32,13 @@ class CrewPlanningTest < ActionDispatch::IntegrationTest
 
   test "crew members talk on the crew page; outsiders can't" do
     sign_in_as users(:sam)
-    post crew_messages_path(@crew.crew_token), params: { crew_message: { body: "Who's carrying the tool kit?" } }
+    post crew_messages_path(@crew.crew_token), params: { crew_message: { body: "Bring spare clutch cables" } }
     get crew_path(@crew.crew_token)
-    assert_match "Who's carrying the tool kit?", response.body
+    assert_match "Bring spare clutch cables", response.body
 
     delete session_path
     get crew_path(@crew.crew_token)
-    assert_no_match "Who's carrying the tool kit?", response.body
+    assert_no_match "Bring spare clutch cables", response.body
   end
 
   test "organizer proposal becomes a private ride the crew books" do

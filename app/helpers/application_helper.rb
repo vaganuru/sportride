@@ -23,7 +23,19 @@ module ApplicationHelper
   def money(cents, currency)
     amount = cents.to_i / 100.0
     precision = currency == "INR" && (cents.to_i % 100).zero? ? 0 : 2
-    number_to_currency(amount, unit: CURRENCY_UNITS.fetch(currency, "#{currency} "), format: "%u%n", precision: precision)
+    unit = CURRENCY_UNITS.fetch(currency, "#{currency} ")
+    return "#{unit}#{indian_grouping(amount, precision)}" if currency == "INR"
+
+    number_to_currency(amount, unit: unit, format: "%u%n", precision: precision)
+  end
+
+  # Indian digit grouping: 5,00,000 and 12,50,000 (lakhs and crores).
+  def indian_grouping(amount, precision)
+    whole, fraction = format("%.#{precision}f", amount.abs).split(".")
+    last3 = whole[-3..] || whole
+    rest = whole[0...-3].to_s.reverse.scan(/\d{1,2}/).join(",").reverse
+    grouped = rest.empty? ? last3 : "#{rest},#{last3}"
+    "#{'-' if amount.negative?}#{grouped}#{".#{fraction}" if fraction}"
   end
 
   def ride_price(ride)
