@@ -6,3 +6,34 @@
                 form: { data: { turbo_confirm: "Delete this ride and all its requests?" } } %>
 </div>
 <%= render "form", ride: @ride %>
+
+<% if @ride.persisted? && !@ride.cancelled? %>
+  <section class="mt-10 grid gap-6 lg:grid-cols-2" aria-labelledby="ride-changes">
+    <h2 id="ride-changes" class="sr-only">Postpone or cancel this ride</h2>
+    <%= form_with url: postpone_admin_ride_path(@ride), method: :post, class: "card space-y-3" do |f| %>
+      <h3 class="text-lg font-bold">Postpone</h3>
+      <p class="text-sm text-gray-600">Riders are told the new date. They can keep their seat or cancel with a full refund.</p>
+      <% if @ride.postponed_from %>
+        <p class="text-xs text-gray-500">Already postponed once, from <%= ride_time(@ride.postponed_from) %>.</p>
+      <% end %>
+      <div>
+        <%= f.label :new_starts_at, "New start", class: "label" %>
+        <%= f.datetime_local_field :new_starts_at, required: true, class: "input", min: Time.current.strftime("%Y-%m-%dT%H:%M") %>
+      </div>
+      <div>
+        <%= f.label :reason, "Reason (riders see this)", class: "label" %>
+        <%= f.text_field :reason, maxlength: 500, placeholder: "e.g. Rohtang pass closed by early snow", class: "input" %>
+      </div>
+      <%= f.button "Postpone ride", class: "btn-secondary", data: { turbo_confirm: "Postpone this ride and tell every rider?" } %>
+    <% end %>
+    <%= form_with url: cancel_ride_admin_ride_path(@ride), method: :post, class: "card space-y-3 ring-1 ring-red-200" do |f| %>
+      <h3 class="text-lg font-bold text-red-800">Cancel ride</h3>
+      <p class="text-sm text-gray-600">Every request is cancelled and riders are told why. Anyone who paid is due a full refund; you'll see the list on the requests page.</p>
+      <div>
+        <%= f.label :reason, "Reason (riders see this)", class: "label", for: "cancel_reason" %>
+        <%= f.text_field :reason, id: "cancel_reason", required: true, maxlength: 500, placeholder: "e.g. Not enough riders this season", class: "input" %>
+      </div>
+      <%= f.button "Cancel this ride", class: "btn-danger", data: { turbo_confirm: "Cancel the whole ride? This can't be undone." } %>
+    <% end %>
+  </section>
+<% end %>

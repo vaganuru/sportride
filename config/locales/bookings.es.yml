@@ -1,0 +1,84 @@
+# Booking, payment, cancellation and booking slip (generated)
+es:
+  bookings:
+    pay_link: 'Paga aquí: %{link}'
+    pay_upi: 'ID de UPI: %{upi}'
+    pay_details_follow: El organizador te enviará los datos de pago.
+    reason: 'Motivo: %{reason}'
+    cannot_cancel: Esta reserva no se puede cancelar.
+    cancelled: Tu reserva se ha cancelado.
+    cancelled_with_refund: 'Tu reserva se ha cancelado. Reembolso pendiente: %{refund}.'
+    not_included: No incluido
+    itinerary: Itinerario
+    postponed_note: Esta ruta se ha aplazado (inicialmente %{from}). Puedes mantener tu plaza o cancelar con reembolso completo.
+    terms: Términos y condiciones
+    paid: Pagado
+    free: Reservado
+    refund_due: Reembolso pendiente
+    refunded: Reembolsado
+    released: Tu plaza se liberó porque el pago no llegó en 24 horas.
+    policy:
+      heading: Política de cancelación
+      intro: 'El reembolso depende de cuánto antes de la salida canceles (política: %{name}). La aceptas al solicitar plaza.'
+      when: Si cancelas
+      refund: Reembolso
+      more_than: "%{hours} horas o más antes de la salida"
+      between: Entre %{from} y %{to} horas antes
+      less_than: Menos de %{hours} horas antes
+    widget:
+      pay_note: Pagas cuando el organizador confirme tu plaza (24 horas para pagar).
+      agree_before: Acepto la
+      policy_link: política de cancelación y los términos
+      and: y las
+      responsibilities_link: responsabilidades del motero
+      agree_after: ". Mi plaza solo está confirmada cuando el organizador la confirma y pago."
+    pay:
+      heading: Paga %{amount} para mantener tu plaza
+      due: Paga antes del %{due}. Después, la plaza pasa al siguiente en la lista de espera.
+      button: Pagar ahora
+      upi_button: Pagar con una app UPI
+      after: Cuando pagues, el organizador registra el pago y recibes tu comprobante de reserva.
+    slip:
+      open: Abrir comprobante de reserva
+      title: Comprobante de reserva
+      print: Descargar PDF / Imprimir
+      rider: Motero
+      start: Punto de salida
+      bike: Moto
+      own_bike: Moto propia
+      gear: Equipo
+      paid: Pagado
+      reference: Referencia del pago
+      agreed_on: Aceptado el %{date}
+      footer: 'Muestra este comprobante en el check-in. Tu comprobante en línea:'
+    cancel:
+      link: Cancelar reserva
+      title: Cancelar tu reserva
+      refund_now: Si cancelas ahora, recuperas %{refund} (%{percent} %).
+      paid_was: Pagaste %{amount}.
+      nothing_paid: No has pagado nada, así que no hay nada que reembolsar.
+      hours_left: La ruta empieza en %{hours} horas.
+      seat_freed: Tu plaza pasa al siguiente en la lista de espera.
+      your_policy: La política que aceptaste
+      confirm: Sí, cancelar mi reserva
+      keep: Mantener mi reserva
+  notifications:
+    kinds:
+      payment_due:
+        title: 'Plaza confirmada, paga para mantenerla: %{ride}'
+        body: Paga %{amount} antes del %{due}. %{how}
+      payment_received:
+        title: 'Reserva confirmada: %{ride}'
+        body: Hemos recibido %{amount}. Abre tu comprobante para ver ruta, itinerario, qué incluye y los términos.
+      hold_released:
+        title: 'Plaza liberada: %{ride}'
+        body: El pago no llegó en 24 horas, así que tu plaza pasó a la lista de espera. Puedes volver a solicitarla si quedan plazas.
+      booking_cancelled:
+        title: 'Reserva cancelada: %{ride}'
+        body: 'Tu reserva está cancelada. Reembolso: %{refund} (%{percent} %).'
+      refund_sent:
+        title: 'Reembolso enviado: %{ride}'
+        body: Te enviamos el reembolso de %{refund}. Puede tardar unos días hábiles en llegar.
+      ride_postponed:
+        title: 'Ruta aplazada: %{ride}'
+        body: 'Nueva salida: %{when}. %{reason} Mantén tu plaza o cancela desde Mis rutas con reembolso completo.'

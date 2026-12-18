@@ -24,12 +24,50 @@ module Notifier
             name: enquiry.name, size: enquiry.group_size
   end
 
+  # Confirmed → pay within 24 h to keep the seat. The message carries the payment link / UPI ID
+  # so it works from WhatsApp too.
+  def payment_due(ride_request)
+    ride = ride_request.ride
+    user = ride_request.user
+    deliver user, :payment_due, url: routes.ride_requests_path,
+            ride: ride.title, amount: money(ride_request.amount_cents, ride.currency),
+            due: I18n.l(ride_request.payment_due_at, format: :ride, locale: user.locale),
+            how: how_to_pay(user, ride)
+  end
+
+  def payment_received(ride_request)
+    ride = ride_request.ride
+    deliver ride_request.user, :payment_received, url: routes.booking_slip_path(ride_request.slip_token),
+            ride: ride.title, amount: money(ride_request.amount_cents, ride.currency)
+  end
+
+  def hold_released(ride_request)
+    deliver ride_request.user, :hold_released, url: routes.ride_path(ride_request.ride), ride: ride_request.ride.title
+  end
+
+  def booking_cancelled(ride_request)
+    ride = ride_request.ride
+    deliver ride_request.user, :booking_cancelled, url: routes.ride_requests_path, ride: ride.title,
+            refund: money(ride_request.refund_cents.to_i, ride.currency), percent: ride_request.refund_percent.to_i
+  end
+
+  def refund_sent(ride_request)
+    ride = ride_request.ride
+    deliver ride_request.user, :refund_sent, url: routes.ride_requests_path, ride: ride.title,
+            refund: money(ride_request.refund_cents.to_i, ride.currency)
+  end
+
+  def ride_postponed(rider, ride)
+    deliver rider, :ride_postponed, url: routes.ride_requests_path, ride: ride.title,
+            when: when_text(rider, ride), reason: reason_text(rider, ride)
+  end
+
   def ride_changed(rider, ride)
     deliver rider, :ride_changed, url: routes.ride_path(ride), ride: ride.title, when: when_text(rider, ride)
   end
 
   def ride_cancelled(rider, ride)
-    deliver rider, :ride_cancelled, url: routes.ride_path(ride), ride: ride.title
+    deliver rider, :ride_cancelled, url: routes.ride_path(ride), ride: ride.title, reason: reason_text(rider, ride)
   end
 
   def reminder(rider, ride)
@@ -50,6 +88,25 @@ module Notifier
           body: I18n.t("notifications.kinds.#{kind}.body", **values)
         )
       end
+    end
+
+    def money(cents, currency)
+      ApplicationController.helpers.money(cents, currency)
+    end
+
+    def how_to_pay(user, ride)
+      I18n.with_locale(user.locale) do
+        parts = []
+        parts << I18n.t("bookings.pay_link", link: ride.payment_link) if ride.payment_link.present?
+        parts << I18n.t("bookings.pay_upi", upi: ride.payment_upi_id) if ride.payment_upi_id.present?
+        parts.empty? ? I18n.t("bookings.pay_details_follow") : parts.join(" ")
+      end
+    end
+
+    def reason_text(user, ride)
+      return "" if ride.change_reason.blank?
+
+      I18n.t("bookings.reason", reason: ride.change_reason, locale: user.locale)
     end
 
     def status_name(user, status)

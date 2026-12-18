@@ -1,6 +1,6 @@
 module Admin
   class RidesController < BaseController
-    before_action :set_ride, only: %i[show edit update destroy]
+    before_action :set_ride, only: %i[show edit update destroy postpone cancel_ride]
 
     def index
       @rides = Ride.order(:starts_at)
@@ -39,6 +39,26 @@ module Admin
       redirect_to admin_rides_path, notice: "Ride deleted.", status: :see_other
     end
 
+    # Move the ride to a new start; riders may keep their seat or cancel with a full refund.
+    def postpone
+      new_start = Time.zone.parse(params[:new_starts_at].to_s) rescue nil
+      if @ride.postpone!(new_start, params[:reason])
+        redirect_to admin_ride_ride_requests_path(@ride), notice: "Ride postponed to #{I18n.l(@ride.starts_at, format: :ride)}. Riders were told.", status: :see_other
+      else
+        redirect_to edit_admin_ride_path(@ride), alert: "Choose a new start date and time in the future.", status: :see_other
+      end
+    end
+
+    # Cancel the whole ride: riders are told with the reason; everyone who paid is due a full refund.
+    def cancel_ride
+      if params[:reason].to_s.strip.blank?
+        redirect_to edit_admin_ride_path(@ride), alert: "Give a reason: riders see it in their message.", status: :see_other
+      else
+        @ride.cancel_ride!(params[:reason])
+        redirect_to admin_ride_ride_requests_path(@ride), notice: "Ride cancelled. Riders were told; refunds due are listed below.", status: :see_other
+      end
+    end
+
     private
       def set_ride
         @ride = Ride.find(params[:id])
@@ -47,6 +67,7 @@ module Admin
       def ride_params
         params.expect(ride: %i[title origin destination starts_at season route_description
                                capacity price status region currency inclusions cover_photo
+                               exclusions itinerary payment_link payment_upi_id cancellation_policy_id
                                origin_lat origin_lng destination_lat destination_lng route_points_json])
       end
   end

@@ -36,6 +36,29 @@
       </ul>
     <% end %>
 
+    <% if @ride.exclusion_items.any? %>
+      <h2 class="mt-8 font-bold"><%= t("bookings.not_included") %></h2>
+      <ul class="mt-2 space-y-1.5 text-gray-800">
+        <% @ride.exclusion_items.each do |item| %>
+          <li class="flex gap-2"><span class="text-gray-500" aria-hidden="true">✕</span><span><%= item %></span></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <% if @ride.itinerary_items.any? %>
+      <h2 class="mt-8 font-bold"><%= t("bookings.itinerary") %></h2>
+      <ol class="mt-2 space-y-1.5 border-l-2 border-brand-200 pl-4 text-gray-800">
+        <% @ride.itinerary_items.each do |item| %><li><%= item %></li><% end %>
+      </ol>
+    <% end %>
+
+    <% if @ride.postponed_from %>
+      <p class="mt-6 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+        <%= t("bookings.postponed_note", from: ride_time(@ride.postponed_from)) %>
+        <% if @ride.change_reason.present? %><%= t("bookings.reason", reason: @ride.change_reason) %><% end %>
+      </p>
+    <% end %>
+
     <h2 class="mt-8 font-bold"><%= t("rides.show.route") %></h2>
     <p class="mt-2 whitespace-pre-line text-gray-700"><%= @ride.route_description.presence || t("rides.show.route_soon") %></p>
     <% if @ride.mapped? %>
@@ -77,7 +100,16 @@
               formAction: ride_ride_requests_path(@ride),
               csrfToken: form_authenticity_token,
               price: ride_price(@ride),
-              responsibilitiesUrl: responsibilities_path
+              responsibilitiesUrl: responsibilities_path,
+              policyUrl: "#cancellation-policy",
+              text: {
+                payNote: t("bookings.widget.pay_note"),
+                agreeBefore: t("bookings.widget.agree_before"),
+                policy: t("bookings.widget.policy_link"),
+                and: t("bookings.widget.and"),
+                responsibilities: t("bookings.widget.responsibilities_link"),
+                agreeAfter: t("bookings.widget.agree_after")
+              }
             }.to_json
           } do %>
         <div class="space-y-3" aria-hidden="true">
@@ -99,6 +131,20 @@
     <% end %>
   </aside>
 </div>
+
+<section id="cancellation-policy" class="mt-10 scroll-mt-6 max-w-3xl" aria-labelledby="policy-heading">
+  <h2 id="policy-heading" class="text-xl font-bold"><%= t("bookings.policy.heading") %></h2>
+  <p class="mt-1 text-sm text-gray-600"><%= t("bookings.policy.intro", name: @ride.policy.name) %></p>
+  <%= render "shared/policy_table", tiers: @ride.policy.sorted_tiers %>
+  <% if @ride.policy.terms.present? %>
+    <details class="mt-4 rounded-lg bg-white p-4 ring-1 ring-gray-200">
+      <summary class="cursor-pointer font-semibold"><%= t("bookings.terms") %></summary>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-gray-700">
+        <% @ride.policy.terms.lines.map(&:strip).reject(&:blank?).each do |line| %><li><%= line %></li><% end %>
+      </ul>
+    </details>
+  <% end %>
+</section>
 
 <section id="reviews" class="mt-10 scroll-mt-6" aria-labelledby="reviews-heading">
   <div class="flex flex-wrap items-baseline gap-3">

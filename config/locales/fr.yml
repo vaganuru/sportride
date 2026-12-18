@@ -157,7 +157,7 @@ fr:
         body: "Nouveau départ : %{when}. Vérifie la page de la balade."
       ride_cancelled:
         title: "Balade annulée : %{ride}"
-        body: "L'organisateur a annulé cette balade. Désolé pour ce changement."
+        body: "L'organisateur a annulé cette balade. Désolé pour ce changement. %{reason}"
       reminder:
         title: "Rappel : %{ride}"
         body: "Départ %{when} à %{start}. Prends ton permis, ton casque et fais le plein."

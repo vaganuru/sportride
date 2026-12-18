@@ -15,6 +15,45 @@
       <% end %>
     </p>
     <p class="mt-1 text-xs text-gray-500">Requested <%= l(ride_request.requested_at, format: :short) %></p>
+
+    <% ride = ride_request.ride %>
+    <% if ride_request.confirmed? && ride_request.payment_status == "due" %>
+      <div class="mt-3 rounded-xl bg-amber-50 p-4 ring-1 ring-amber-200">
+        <p class="font-bold text-amber-950"><%= t("bookings.pay.heading", amount: money(ride_request.amount_cents, ride.currency)) %></p>
+        <p class="mt-1 text-sm text-amber-900"><%= t("bookings.pay.due", due: l(ride_request.payment_due_at, format: :ride)) %></p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <% if (pay_url = external_https(ride.payment_link)) %>
+            <%= link_to t("bookings.pay.button"), pay_url, class: "btn-primary", target: "_blank", rel: "noopener" %>
+          <% end %>
+          <% if (upi = ride.upi_pay_url(ride_request.amount_cents)) %>
+            <%= link_to t("bookings.pay.upi_button"), upi, class: "btn-secondary" %>
+          <% end %>
+        </div>
+        <% if ride.payment_upi_id.present? %>
+          <p class="mt-2 text-sm text-amber-900"><%= t("bookings.pay_upi", upi: ride.payment_upi_id) %></p>
+        <% end %>
+        <% unless ride.payment_details? %>
+          <p class="mt-2 text-sm text-amber-900"><%= t("bookings.pay_details_follow") %></p>
+        <% end %>
+        <p class="mt-2 text-xs text-amber-800"><%= t("bookings.pay.after") %></p>
+      </div>
+    <% elsif ride_request.confirmed? && ride_request.payment_status.in?(%w[paid not_required]) %>
+      <p class="mt-3 flex flex-wrap items-center gap-3 text-sm">
+        <span class="badge bg-green-100 text-green-800"><%= ride_request.payment_status == "paid" ? t("bookings.paid") : t("bookings.free") %></span>
+        <% if ride_request.slip_token.present? %>
+          <%= link_to t("bookings.slip.open"), booking_slip_path(ride_request.slip_token), class: "font-semibold text-brand-700 underline" %>
+        <% end %>
+      </p>
+    <% elsif ride_request.payment_status.in?(%w[refund_due refunded]) %>
+      <p class="mt-3 text-sm">
+        <span class="badge <%= ride_request.payment_status == 'refunded' ? 'bg-gray-100 text-gray-700' : 'bg-blue-100 text-blue-800' %>">
+          <%= ride_request.payment_status == "refunded" ? t("bookings.refunded") : t("bookings.refund_due") %>
+        </span>
+        <%= money(ride_request.refund_cents.to_i, ride.currency) %> (<%= ride_request.refund_percent %>%)
+      </p>
+    <% elsif ride_request.payment_status == "released" %>
+      <p class="mt-3 text-sm text-gray-600"><%= t("bookings.released") %></p>
+    <% end %>
   </div>
   <div class="flex flex-col items-end gap-2">
     <%= status_badge(ride_request.status) %>
@@ -24,9 +63,8 @@
       <span class="text-xs text-gray-500">You'll move up if a place frees up</span>
     <% end %>
     <% if ride_request.cancellable? %>
-      <%= button_to "Cancel request", ride_request_path(ride_request), method: :delete,
-                    class: "text-xs font-semibold text-red-600 hover:underline",
-                    form: { data: { turbo_confirm: "Cancel your request for #{ride_request.ride.title}?" } } %>
+      <%= link_to t("bookings.cancel.link"), cancel_ride_request_path(ride_request),
+                  class: "text-xs font-semibold text-red-600 hover:underline", data: { turbo_frame: "_top" } %>
     <% end %>
   </div>
 <% end %>

@@ -11,6 +11,7 @@ import PhotoPreviewController from "./photo_preview_controller"
 import DropdownController from "./dropdown_controller"
 import RevealController from "./reveal_controller"
 import HeroVideoController from "./hero_video_controller"
+import PrintController from "./print_controller"
 
 const application = Application.start()
 application.debug = false
@@ -28,3 +29,4 @@ application.register("photo-preview", PhotoPreviewController)
 application.register("dropdown", DropdownController)
 application.register("reveal", RevealController)
 application.register("hero-video", HeroVideoController)
+application.register("print", PrintController)

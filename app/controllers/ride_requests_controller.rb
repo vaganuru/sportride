@@ -1,6 +1,7 @@
 class RideRequestsController < ApplicationController
   # "My rides"
   def index
+    RideRequest.release_expired_holds!(Current.user.ride_requests)
     @ride_requests = Current.user.ride_requests
                             .includes(:ride, :rental_bike, :gear_items)
                             .joins(:ride)
@@ -27,18 +28,28 @@ class RideRequestsController < ApplicationController
     end
   end
 
+  # Shows what cancelling now would refund, under the policy the rider agreed to.
+  def cancel
+    @ride_request = Current.user.ride_requests.find(params[:id])
+    return redirect_to(ride_requests_path, alert: t("bookings.cannot_cancel")) unless @ride_request.cancellable?
+
+    @quote = @ride_request.refund_quote
+  end
+
   def destroy
     ride_request = Current.user.ride_requests.find(params[:id])
     if ride_request.cancellable?
-      ride_request.cancel!
-      redirect_to ride_requests_path, notice: "Your request was cancelled.", status: :see_other
+      quote = ride_request.cancel_by_rider!
+      notice = quote[:cents].positive? ? t("bookings.cancelled_with_refund", refund: helpers.money(quote[:cents], ride_request.ride.currency)) : t("bookings.cancelled")
+      redirect_to ride_requests_path, notice: notice, status: :see_other
     else
-      redirect_to ride_requests_path, alert: "This request can't be cancelled.", status: :see_other
+      redirect_to ride_requests_path, alert: t("bookings.cannot_cancel"), status: :see_other
     end
   end
 
   private
     def ride_request_params
-      params.expect(ride_request: [ :bike_choice, :rental_bike_id, :notes, gear_item_ids: [] ])
+      params.expect(ride_request: [ :bike_choice, :rental_bike_id, :notes, :accept_terms, gear_item_ids: [] ])
+            .with_defaults(accept_terms: "0") # unticked box = not accepted
     end
 end

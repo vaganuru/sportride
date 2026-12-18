@@ -1,0 +1,84 @@
+# Booking, payment, cancellation and booking slip (generated)
+de:
+  bookings:
+    pay_link: 'Hier bezahlen: %{link}'
+    pay_upi: 'UPI-ID: %{upi}'
+    pay_details_follow: Der Organisator schickt dir die Zahlungsdetails.
+    reason: 'Grund: %{reason}'
+    cannot_cancel: Diese Buchung kann nicht storniert werden.
+    cancelled: Deine Buchung wurde storniert.
+    cancelled_with_refund: 'Deine Buchung wurde storniert. Erstattung fällig: %{refund}.'
+    not_included: Nicht enthalten
+    itinerary: Ablauf
+    postponed_note: Diese Tour wurde verschoben (ursprünglich %{from}). Du kannst deinen Platz behalten oder mit voller Erstattung stornieren.
+    terms: Geschäftsbedingungen
+    paid: Bezahlt
+    free: Gebucht
+    refund_due: Erstattung fällig
+    refunded: Erstattet
+    released: Dein Platz wurde freigegeben, weil die Zahlung nicht innerhalb von 24 Stunden eingegangen ist.
+    policy:
+      heading: Stornobedingungen
+      intro: 'Die Erstattung hängt davon ab, wie lange vor dem Start du stornierst (Regel: %{name}). Du stimmst dem bei deiner Anfrage zu.'
+      when: Wenn du stornierst
+      refund: Erstattung
+      more_than: "%{hours} Stunden oder mehr vor dem Start"
+      between: Zwischen %{from} und %{to} Stunden vorher
+      less_than: Weniger als %{hours} Stunden vorher
+    widget:
+      pay_note: Bezahlung, nachdem der Organisator deinen Platz bestätigt hat (24 Stunden Zeit).
+      agree_before: Ich stimme den
+      policy_link: Stornobedingungen und AGB
+      and: und den
+      responsibilities_link: Pflichten der Fahrer
+      agree_after: zu. Mein Platz ist erst fest, wenn der Organisator bestätigt und ich bezahlt habe.
+    pay:
+      heading: Zahle %{amount}, um deinen Platz zu behalten
+      due: Zahle bis %{due}. Danach geht der Platz an den Nächsten auf der Warteliste.
+      button: Jetzt bezahlen
+      upi_button: Mit UPI-App bezahlen
+      after: Nach deiner Zahlung trägt der Organisator sie ein und du bekommst deinen Buchungsbeleg.
+    slip:
+      open: Buchungsbeleg öffnen
+      title: Buchungsbeleg
+      print: PDF herunterladen / Drucken
+      rider: Fahrer
+      start: Startpunkt
+      bike: Motorrad
+      own_bike: Eigenes Motorrad
+      gear: Ausrüstung
+      paid: Bezahlt
+      reference: Zahlungsreferenz
+      agreed_on: Zugestimmt am %{date}
+      footer: 'Zeig diesen Beleg beim Check-in. Dein Beleg online:'
+    cancel:
+      link: Buchung stornieren
+      title: Buchung stornieren
+      refund_now: Wenn du jetzt stornierst, bekommst du %{refund} zurück (%{percent} %).
+      paid_was: Du hast %{amount} bezahlt.
+      nothing_paid: Du hast noch nichts bezahlt, es gibt also nichts zu erstatten.
+      hours_left: Die Tour startet in %{hours} Stunden.
+      seat_freed: Dein Platz geht an den Nächsten auf der Warteliste.
+      your_policy: Die Regeln, denen du zugestimmt hast
+      confirm: Ja, Buchung stornieren
+      keep: Buchung behalten
+  notifications:
+    kinds:
+      payment_due:
+        title: 'Platz bestätigt, bitte bezahlen: %{ride}'
+        body: Zahle %{amount} bis %{due}. %{how}
+      payment_received:
+        title: 'Buchung bestätigt: %{ride}'
+        body: Wir haben %{amount} erhalten. Öffne deinen Buchungsbeleg für Route, Ablauf, Leistungen und Bedingungen.
+      hold_released:
+        title: 'Platz freigegeben: %{ride}'
+        body: Die Zahlung kam nicht innerhalb von 24 Stunden, daher ging dein Platz an die Warteliste. Du kannst erneut anfragen, wenn Plätze frei sind.
+      booking_cancelled:
+        title: 'Buchung storniert: %{ride}'
+        body: 'Deine Buchung ist storniert. Erstattung: %{refund} (%{percent} %).'
+      refund_sent:
+        title: 'Erstattung gesendet: %{ride}'
+        body: Wir haben dir %{refund} erstattet. Es kann einige Werktage dauern, bis das Geld auf deinem Konto ist.
+      ride_postponed:
+        title: 'Tour verschoben: %{ride}'
+        body: 'Neuer Start: %{when}. %{reason} Behalte deinen Platz oder storniere unter Meine Touren mit voller Erstattung.'

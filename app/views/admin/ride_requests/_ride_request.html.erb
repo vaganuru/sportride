@@ -14,6 +14,28 @@
         · Gear: <%= ride_request.gear_items.map(&:label).to_sentence %>
       <% end %>
     </p>
+    <% if ride_request.payment_status != "none" %>
+      <% cur = ride_request.ride.currency %>
+      <p class="mt-2 text-sm">
+        <% ps = ride_request.payment_status %>
+        <% if ps == "due" %>
+          <span class="badge <%= ride_request.payment_overdue? ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800' %>">Payment due</span>
+          <%= money(ride_request.amount_cents, cur) %> by <%= l(ride_request.payment_due_at, format: :short) %>
+        <% elsif ps == "paid" %>
+          <span class="badge bg-green-100 text-green-800">Paid</span> <%= money(ride_request.amount_cents, cur) %>
+          <%= " · ref #{ride_request.payment_reference}" if ride_request.payment_reference.present? %>
+        <% elsif ps == "not_required" %>
+          <span class="badge bg-gray-100 text-gray-700">Free ride</span>
+        <% elsif ps == "refund_due" %>
+          <span class="badge bg-red-100 text-red-800">Refund due</span>
+          <%= money(ride_request.refund_cents.to_i, cur) %> (<%= ride_request.refund_percent %>%, cancelled by <%= ride_request.cancelled_by %>)
+        <% elsif ps == "refunded" %>
+          <span class="badge bg-gray-100 text-gray-700">Refunded</span> <%= money(ride_request.refund_cents.to_i, cur) %>
+        <% elsif ps == "released" %>
+          <span class="badge bg-gray-100 text-gray-700">Seat released</span> not paid within 24 hours
+        <% end %>
+      </p>
+    <% end %>
     <% if ride_request.notes.present? %>
       <p class="mt-1 text-sm italic text-gray-600">“<%= ride_request.notes %>”</p>
     <% end %>
@@ -21,6 +43,22 @@
 
   <div class="flex flex-col items-end gap-2">
     <%= status_badge(ride_request.status) %>
+    <% if ride_request.confirmed? && ride_request.payment_status == "due" %>
+      <%= form_with url: mark_paid_admin_ride_ride_request_path(ride_request.ride, ride_request), method: :patch, class: "flex items-center gap-2" do |f| %>
+        <%= f.label :reference, "Payment reference", class: "sr-only", for: dom_id(ride_request, :paid_ref) %>
+        <%= f.text_field :reference, id: dom_id(ride_request, :paid_ref), placeholder: "UPI / payment ref (optional)", class: "input !mt-0 w-44 text-xs" %>
+        <%= f.button "Mark paid", class: "btn-primary !px-3 !py-1" %>
+      <% end %>
+    <% elsif ride_request.payment_status == "refund_due" %>
+      <%= form_with url: mark_refunded_admin_ride_ride_request_path(ride_request.ride, ride_request), method: :patch, class: "flex items-center gap-2" do |f| %>
+        <%= f.label :reference, "Refund reference", class: "sr-only", for: dom_id(ride_request, :refund_ref) %>
+        <%= f.text_field :reference, id: dom_id(ride_request, :refund_ref), placeholder: "Refund ref (optional)", class: "input !mt-0 w-44 text-xs" %>
+        <%= f.button "Mark refunded", class: "btn-secondary !px-3 !py-1" %>
+      <% end %>
+    <% end %>
+    <% if ride_request.slip_token.present? && ride_request.payment_status.in?(%w[paid not_required]) %>
+      <%= link_to "Booking slip", booking_slip_path(ride_request.slip_token), class: "text-xs font-semibold text-brand-700 underline", target: "_blank", rel: "noopener" %>
+    <% end %>
     <% unless ride_request.cancelled? %>
       <div class="flex gap-2">
         <% unless ride_request.confirmed? %>

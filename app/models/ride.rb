@@ -4,9 +4,12 @@ class Ride < ApplicationRecord
   has_many :ride_requests, dependent: :destroy
   has_many :reviews, dependent: :destroy
   has_one_attached :cover_photo
+  belongs_to :cancellation_policy, optional: true
 
   COVER_TYPES = %w[image/jpeg image/png image/webp].freeze
-  validates :inclusions, length: { maximum: 2000 }
+  validates :inclusions, :exclusions, :itinerary, length: { maximum: 4000 }
+  validates :payment_link, format: { with: %r{\Ahttps://\S+\z}, message: "must start with https://" }, allow_blank: true
+  validates :payment_upi_id, format: { with: /\A[\w.\-]{2,256}@[a-zA-Z]{2,64}\z/, message: "must look like name@bank" }, allow_blank: true
   validate :cover_photo_is_a_small_image
 
   enum :status, { draft: "draft", announced: "announced", cancelled: "cancelled" },
@@ -78,9 +81,49 @@ class Ride < ApplicationRecord
     Geo.km([ lat, lng ], start_point).round if mapped?
   end
 
-  # "What's included": one item per line.
-  def inclusion_items
-    inclusions.to_s.lines.map(&:strip).reject(&:blank?)
+  # "What's included" / "Not included" / itinerary: one item per line.
+  def inclusion_items = lines_of(inclusions)
+  def exclusion_items = lines_of(exclusions)
+  def itinerary_items = lines_of(itinerary)
+
+  def policy
+    cancellation_policy || CancellationPolicy.default_policy
+  end
+
+  def payment_details?
+    payment_link.present? || payment_upi_id.present?
+  end
+
+  # UPI deep link (opens GPay/PhonePe/Paytm on phones) for the amount due.
+  def upi_pay_url(amount_cents)
+    return if payment_upi_id.blank?
+
+    query = { pa: payment_upi_id, pn: "ThumpNation", am: format("%.2f", amount_cents / 100.0), cu: "INR", tn: title.first(40) }
+    "upi://pay?#{query.to_query}"
+  end
+
+  # Offer freed seats to the waitlist, first come first served. Each gets a payment hold.
+  def promote_waitlist!
+    return unless announced? && starts_at&.future?
+
+    ride_requests.waitlisted.first_come_first_served.each do |waiting|
+      break if confirmed_count >= capacity
+      waiting.confirm!
+    end
+  end
+
+  # Organizer cancels the ride: riders are told (with the reason) and paid riders get a full refund.
+  def cancel_ride!(reason)
+    update!(status: "cancelled", change_reason: reason.to_s.strip.first(500).presence)
+    ride_requests.active.find_each(&:cancel_by_organizer!)
+  end
+
+  # Organizer moves the ride: riders keep their seat or cancel with a full refund.
+  def postpone!(new_start, reason)
+    return false unless new_start && new_start > Time.current
+
+    update(postponed_from: postponed_from || starts_at, postponed_at: Time.current,
+           starts_at: new_start, change_reason: reason.to_s.strip.first(500).presence)
   end
 
   def average_rating
@@ -133,9 +176,15 @@ class Ride < ApplicationRecord
       errors.add(:cover_photo, "must be under 5 MB") if cover_photo.byte_size.to_i > 5.megabytes
     end
 
+    def lines_of(text)
+      text.to_s.lines.map(&:strip).reject(&:blank?)
+    end
+
     def tell_riders_about_changes
       if saved_change_to_status? && cancelled?
         riders_to_notify.find_each { |rider| Notifier.ride_cancelled(rider, self) }
+      elsif saved_change_to_postponed_at? && postponed_at && announced?
+        riders_to_notify.find_each { |rider| Notifier.ride_postponed(rider, self) }
       elsif saved_change_to_starts_at? && announced? && starts_at&.future?
         riders_to_notify.find_each { |rider| Notifier.ride_changed(rider, self) }
       end

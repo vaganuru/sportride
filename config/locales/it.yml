@@ -157,7 +157,7 @@ it:
         body: "Nuova partenza: %{when}. Controlla la pagina del giro."
       ride_cancelled:
         title: "Giro annullato: %{ride}"
-        body: "L'organizzatore ha annullato questo giro. Ci dispiace per il cambio di programma."
+        body: "L'organizzatore ha annullato questo giro. Ci dispiace per il cambio di programma. %{reason}"
       reminder:
         title: "Promemoria: %{ride}"
         body: "Partenza %{when} da %{start}. Porta patente, casco e il pieno."

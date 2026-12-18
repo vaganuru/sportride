@@ -1,6 +1,14 @@
 class RideRequest < ApplicationRecord
   HOLDING_STATUSES = %w[pending confirmed].freeze
   DECISIONS = %w[confirmed waitlisted declined].freeze
+  PAYMENT_STATUSES = %w[none due paid not_required refund_due refunded released].freeze
+  PAYMENT_HOLD = 24.hours # confirmed but unpaid seats go to the waitlist after this
+
+  # The rider ticks "I agree to the cancellation policy and terms" (booking widget).
+  attribute :accept_terms
+  validates :accept_terms, acceptance: { accept: [ "1", true, "true" ], message: "must be accepted: please agree to the cancellation policy and terms" }, on: :create
+  validates :payment_status, inclusion: { in: PAYMENT_STATUSES }
+  has_secure_token :slip_token
 
   belongs_to :user
   belongs_to :ride
@@ -70,9 +78,112 @@ class RideRequest < ApplicationRecord
         errors.add(:base, blocker)
         false
       else
-        update!(status: "confirmed", decided_at: Time.current)
+        update!(status: "confirmed", decided_at: Time.current, **payment_request_attributes)
       end
     end
+  end
+
+  # Confirmation asks for payment: the seat is held for PAYMENT_HOLD.
+  def payment_request_attributes
+    amount = ride.price_cents.to_i
+    if amount.zero?
+      { amount_cents: 0, payment_status: "not_required", payment_due_at: nil }
+    else
+      { amount_cents: amount, payment_status: "due", payment_due_at: PAYMENT_HOLD.from_now }
+    end
+  end
+
+  def booked?
+    confirmed? && payment_status.in?(%w[paid not_required])
+  end
+
+  def payment_overdue?
+    confirmed? && payment_status == "due" && payment_due_at&.past?
+  end
+
+  # Admin: payment received (bank/UPI/payment link). Sends the booking slip.
+  def mark_paid!(reference = nil)
+    return false unless confirmed? && payment_status == "due"
+
+    regenerate_slip_token if slip_token.blank?
+    update!(payment_status: "paid", paid_at: Time.current, payment_reference: reference.to_s.strip.first(80).presence)
+    Notifier.payment_received(self)
+    true
+  end
+
+  def mark_refunded!(reference = nil)
+    return false unless payment_status == "refund_due"
+
+    update!(payment_status: "refunded", refunded_at: Time.current,
+            payment_reference: [ payment_reference, reference.to_s.strip.first(80).presence ].compact.join(" / ").presence)
+    Notifier.refund_sent(self)
+    true
+  end
+
+  # What cancelling now would give back, from the policy the rider agreed to.
+  # Returns { percent:, cents:, hours: } — cents 0 when nothing was paid.
+  def refund_quote(at: Time.current)
+    hours = ((ride.starts_at - at) / 3600.0).floor
+    percent =
+      if hours.positive? && ride_postponed_after_booking?
+        100 # the organizer moved the ride: riders may leave with a full refund
+      else
+        CancellationPolicy.refund_percent_for(policy_tiers, hours)
+      end
+    paid = payment_status == "paid" ? amount_cents.to_i : 0
+    { percent: percent, cents: (paid * percent / 100.0).round, hours: hours }
+  end
+
+  def policy_tiers
+    policy_snapshot.is_a?(Hash) ? policy_snapshot["tiers"] : ride.policy.sorted_tiers
+  end
+
+  def policy_terms
+    policy_snapshot.is_a?(Hash) ? policy_snapshot["terms"] : ride.policy.terms
+  end
+
+  # Rider cancels: refund per policy if paid; the seat goes to the waitlist.
+  def cancel_by_rider!
+    quote = refund_quote
+    was_confirmed = confirmed?
+    attrs = { status: "cancelled", decided_at: Time.current, cancelled_by: "rider" }
+    if payment_status == "paid"
+      attrs.merge!(payment_status: quote[:cents].positive? ? "refund_due" : "paid",
+                   refund_percent: quote[:percent], refund_cents: quote[:cents])
+    elsif payment_status == "due"
+      attrs[:payment_status] = "none"
+    end
+    update!(attrs)
+    Notifier.booking_cancelled(self)
+    ride.promote_waitlist! if was_confirmed
+    quote
+  end
+
+  # Organizer cancelled the whole ride: everyone who paid gets everything back.
+  def cancel_by_organizer!
+    attrs = { status: "cancelled", decided_at: Time.current, cancelled_by: "organizer" }
+    if payment_status == "paid"
+      attrs.merge!(payment_status: "refund_due", refund_percent: 100, refund_cents: amount_cents.to_i)
+    elsif payment_status == "due"
+      attrs[:payment_status] = "none"
+    end
+    update!(attrs)
+  end
+
+  # Confirmed but not paid in time: release the seat to the waitlist.
+  def release_unpaid!
+    return false unless payment_overdue?
+
+    update!(status: "cancelled", decided_at: Time.current, cancelled_by: "system", payment_status: "released")
+    Notifier.hold_released(self)
+    ride.promote_waitlist!
+    true
+  end
+
+  # Cheap to call on busy pages; also run by `bin/rails bookings:release_unpaid` (cron, paid plan).
+  def self.release_expired_holds!(scope = all)
+    scope.where(status: "confirmed", payment_status: "due").where(payment_due_at: ...Time.current)
+         .includes(:ride, :user).find_each(&:release_unpaid!)
   end
 
   def cancel!
@@ -99,7 +210,13 @@ class RideRequest < ApplicationRecord
     end
 
     def send_decision_notice
-      Notifier.decision(self) if status.in?(DECISIONS)
+      return unless status.in?(DECISIONS)
+
+      confirmed? && payment_status == "due" ? Notifier.payment_due(self) : Notifier.decision(self)
+    end
+
+    def ride_postponed_after_booking?
+      ride.postponed_at.present? && requested_at.present? && requested_at < ride.postponed_at
     end
 
     def clear_rental_bike_for_own_bike
@@ -108,6 +225,8 @@ class RideRequest < ApplicationRecord
 
     def stamp_request
       self.requested_at ||= Time.current
+      self.terms_accepted_at ||= Time.current if accept_terms.to_s.in?(%w[1 true])
+      self.policy_snapshot ||= ride.policy.snapshot
       # Full ride: the request is accepted onto the waitlist instead.
       self.status = "waitlisted" if pending? && ride.full?
     end

@@ -36,7 +36,7 @@ class RiderFlowTest < ActionDispatch::IntegrationTest
     assert_equal 2, response.parsed_body["seats_left"]
 
     assert_difference "RideRequest.count", 1 do
-      post ride_ride_requests_path(ride), params: { ride_request: {
+      post ride_ride_requests_path(ride), params: { ride_request: { accept_terms: "1",
         bike_choice: "rental", rental_bike_id: rental_items(:sport_bike).id,
         gear_item_ids: [ "", rental_items(:helmet_m).id ]
       } }
@@ -49,7 +49,7 @@ class RiderFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "requesting requires sign in" do
-    post ride_ride_requests_path(rides(:lakes)), params: { ride_request: { bike_choice: "own_bike" } }
+    post ride_ride_requests_path(rides(:lakes)), params: { ride_request: { bike_choice: "own_bike", accept_terms: "1" } }
     assert_redirected_to new_session_path
   end
 

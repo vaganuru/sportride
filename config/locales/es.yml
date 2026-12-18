@@ -157,7 +157,7 @@ es:
         body: "Nueva salida: %{when}. Revisa la página de la ruta."
       ride_cancelled:
         title: "Ruta cancelada: %{ride}"
-        body: "El organizador ha cancelado esta ruta. Sentimos el cambio de planes."
+        body: "El organizador ha cancelado esta ruta. Sentimos el cambio de planes. %{reason}"
       reminder:
         title: "Recordatorio: %{ride}"
         body: "Salida %{when} en %{start}. Lleva el carné, el casco y el depósito lleno."

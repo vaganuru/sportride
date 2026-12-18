@@ -150,7 +150,7 @@ en:
         body: "New start: %{when}. Please check the ride page."
       ride_cancelled:
         title: "Ride cancelled: %{ride}"
-        body: "The organizer cancelled this ride. We're sorry for the change of plans."
+        body: "The organizer cancelled this ride. We're sorry for the change of plans. %{reason}"
       reminder:
         title: "Ride reminder: %{ride}"
         body: "Starts %{when} at %{start}. Bring your licence, helmet and a full tank."

@@ -157,7 +157,7 @@ de:
         body: "Neuer Start: %{when}. Bitte prüfe die Tourseite."
       ride_cancelled:
         title: "Tour abgesagt: %{ride}"
-        body: "Der Organisator hat diese Tour abgesagt. Entschuldige die Planänderung."
+        body: "Der Organisator hat diese Tour abgesagt. Entschuldige die Planänderung. %{reason}"
       reminder:
         title: "Erinnerung: %{ride}"
         body: "Start %{when} in %{start}. Denk an Führerschein, Helm und vollen Tank."

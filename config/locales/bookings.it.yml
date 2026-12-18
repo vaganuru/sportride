@@ -1,0 +1,84 @@
+# Booking, payment, cancellation and booking slip (generated)
+it:
+  bookings:
+    pay_link: 'Paga qui: %{link}'
+    pay_upi: 'ID UPI: %{upi}'
+    pay_details_follow: L'organizzatore ti invierà i dettagli per il pagamento.
+    reason: 'Motivo: %{reason}'
+    cannot_cancel: Questa prenotazione non può essere annullata.
+    cancelled: La tua prenotazione è stata annullata.
+    cancelled_with_refund: 'La tua prenotazione è stata annullata. Rimborso dovuto: %{refund}.'
+    not_included: Non incluso
+    itinerary: Programma
+    postponed_note: Questo giro è stato rinviato (in origine %{from}). Puoi tenere il posto o annullare con rimborso completo.
+    terms: Termini e condizioni
+    paid: Pagato
+    free: Prenotato
+    refund_due: Rimborso dovuto
+    refunded: Rimborsato
+    released: Il tuo posto è stato liberato perché il pagamento non è arrivato entro 24 ore.
+    policy:
+      heading: Condizioni di cancellazione
+      intro: 'Il rimborso dipende da quanto prima della partenza annulli (regola: %{name}). Le accetti quando richiedi un posto.'
+      when: Se annulli
+      refund: Rimborso
+      more_than: "%{hours} ore o più prima della partenza"
+      between: Tra %{from} e %{to} ore prima
+      less_than: Meno di %{hours} ore prima
+    widget:
+      pay_note: Paghi dopo che l'organizzatore conferma il posto (24 ore per pagare).
+      agree_before: Accetto le
+      policy_link: condizioni di cancellazione e i termini
+      and: e le
+      responsibilities_link: responsabilità del motociclista
+      agree_after: ". Il mio posto è confermato solo dopo la conferma dell'organizzatore e il pagamento."
+    pay:
+      heading: Paga %{amount} per tenere il posto
+      due: Paga entro %{due}. Dopo, il posto passa al prossimo in lista d'attesa.
+      button: Paga ora
+      upi_button: Paga con un'app UPI
+      after: Dopo il pagamento, l'organizzatore lo registra e ricevi la conferma di prenotazione.
+    slip:
+      open: Apri la conferma di prenotazione
+      title: Conferma di prenotazione
+      print: Scarica PDF / Stampa
+      rider: Motociclista
+      start: Punto di partenza
+      bike: Moto
+      own_bike: Moto propria
+      gear: Attrezzatura
+      paid: Pagato
+      reference: Riferimento pagamento
+      agreed_on: Accettato il %{date}
+      footer: 'Mostra questa conferma al check-in. La tua conferma online:'
+    cancel:
+      link: Annulla prenotazione
+      title: Annulla la prenotazione
+      refund_now: Se annulli ora, ricevi %{refund} (%{percent}%).
+      paid_was: Hai pagato %{amount}.
+      nothing_paid: Non hai pagato nulla, quindi non c'è niente da rimborsare.
+      hours_left: Il giro parte tra %{hours} ore.
+      seat_freed: Il tuo posto passa al prossimo in lista d'attesa.
+      your_policy: Le condizioni che hai accettato
+      confirm: Sì, annulla la prenotazione
+      keep: Tieni la prenotazione
+  notifications:
+    kinds:
+      payment_due:
+        title: 'Posto confermato, paga per tenerlo: %{ride}'
+        body: Paga %{amount} entro %{due}. %{how}
+      payment_received:
+        title: 'Prenotazione confermata: %{ride}'
+        body: Abbiamo ricevuto %{amount}. Apri la conferma per percorso, programma, cosa è incluso e termini.
+      hold_released:
+        title: 'Posto liberato: %{ride}'
+        body: Il pagamento non è arrivato entro 24 ore, quindi il posto è andato alla lista d'attesa. Puoi richiederlo di nuovo se ci sono posti.
+      booking_cancelled:
+        title: 'Prenotazione annullata: %{ride}'
+        body: 'La tua prenotazione è annullata. Rimborso: %{refund} (%{percent}%).'
+      refund_sent:
+        title: 'Rimborso inviato: %{ride}'
+        body: Ti abbiamo inviato il rimborso di %{refund}. Possono servire alcuni giorni lavorativi.
+      ride_postponed:
+        title: 'Giro rinviato: %{ride}'
+        body: 'Nuova partenza: %{when}. %{reason} Tieni il posto o annulla da I miei giri con rimborso completo.'

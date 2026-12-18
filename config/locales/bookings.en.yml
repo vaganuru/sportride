@@ -1,0 +1,84 @@
+# Booking, payment, cancellation and booking slip (generated)
+en:
+  bookings:
+    pay_link: 'Pay here: %{link}'
+    pay_upi: 'UPI ID: %{upi}'
+    pay_details_follow: The organizer will send you the payment details.
+    reason: 'Reason: %{reason}'
+    cannot_cancel: This booking can't be cancelled.
+    cancelled: Your booking was cancelled.
+    cancelled_with_refund: 'Your booking was cancelled. Refund due: %{refund}.'
+    not_included: Not included
+    itinerary: Itinerary
+    postponed_note: This ride was postponed (originally %{from}). You can keep your seat or cancel with a full refund.
+    terms: Terms and conditions
+    paid: Paid
+    free: Booked
+    refund_due: Refund due
+    refunded: Refunded
+    released: Your seat was released because payment didn't arrive within 24 hours.
+    policy:
+      heading: Cancellation policy
+      intro: 'Refunds depend on how long before the start you cancel (policy: %{name}). You agree to this when you request a seat.'
+      when: If you cancel
+      refund: Refund
+      more_than: "%{hours} hours or more before the start"
+      between: Between %{from} and %{to} hours before
+      less_than: Less than %{hours} hours before
+    widget:
+      pay_note: Pay after the organizer confirms your seat (24 hours to pay).
+      agree_before: I agree to the
+      policy_link: cancellation policy and terms
+      and: and the
+      responsibilities_link: rider responsibilities
+      agree_after: ". My seat is confirmed only after the organizer confirms it and I pay."
+    pay:
+      heading: Pay %{amount} to keep your seat
+      due: Pay by %{due}. After that, the seat goes to the next rider on the waitlist.
+      button: Pay now
+      upi_button: Pay with a UPI app
+      after: After you pay, the organizer records your payment and you get your booking slip.
+    slip:
+      open: Open booking slip
+      title: Booking slip
+      print: Download PDF / Print
+      rider: Rider
+      start: Start point
+      bike: Bike
+      own_bike: Own bike
+      gear: Gear
+      paid: Paid
+      reference: Payment reference
+      agreed_on: Agreed on %{date}
+      footer: 'Show this slip at check-in. Your slip online:'
+    cancel:
+      link: Cancel booking
+      title: Cancel your booking
+      refund_now: If you cancel now, you get %{refund} back (%{percent}%).
+      paid_was: You paid %{amount}.
+      nothing_paid: You haven't paid anything, so there's nothing to refund.
+      hours_left: The ride starts in %{hours} hours.
+      seat_freed: Your seat goes to the next rider on the waitlist.
+      your_policy: The policy you agreed to
+      confirm: Yes, cancel my booking
+      keep: Keep my booking
+  notifications:
+    kinds:
+      payment_due:
+        title: 'Seat confirmed, pay to keep it: %{ride}'
+        body: Pay %{amount} by %{due}. %{how}
+      payment_received:
+        title: 'Booking confirmed: %{ride}'
+        body: We received %{amount}. Open your booking slip for the route, itinerary, what's included and the terms.
+      hold_released:
+        title: 'Seat released: %{ride}'
+        body: Payment didn't arrive within 24 hours, so your seat went to the waitlist. You can request again if seats are free.
+      booking_cancelled:
+        title: 'Booking cancelled: %{ride}'
+        body: 'Your booking is cancelled. Refund: %{refund} (%{percent}%).'
+      refund_sent:
+        title: 'Refund sent: %{ride}'
+        body: We sent your refund of %{refund}. It can take a few working days to reach your account.
+      ride_postponed:
+        title: 'Ride postponed: %{ride}'
+        body: 'New start: %{when}. %{reason} Keep your seat, or cancel from My rides for a full refund.'

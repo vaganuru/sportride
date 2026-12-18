@@ -1,0 +1,31 @@
+<% content_for :title, "#{t('bookings.cancel.title')} · ThumpNation" %>
+<% ride = @ride_request.ride %>
+
+<div class="mx-auto max-w-2xl">
+  <%= link_to "← #{t('nav.my_rides')}", ride_requests_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
+  <h1 class="mt-3 text-3xl font-extrabold"><%= t("bookings.cancel.title") %></h1>
+  <p class="mt-1 text-gray-700"><strong><%= ride.title %></strong> · <%= ride_time(ride.starts_at) %></p>
+
+  <div class="card mt-6">
+    <% if @ride_request.payment_status == "paid" %>
+      <p class="text-lg font-bold">
+        <%= t("bookings.cancel.refund_now", refund: money(@quote[:cents], ride.currency), percent: @quote[:percent]) %>
+      </p>
+      <p class="mt-1 text-sm text-gray-600"><%= t("bookings.cancel.paid_was", amount: money(@ride_request.amount_cents, ride.currency)) %></p>
+    <% else %>
+      <p class="text-lg font-bold"><%= t("bookings.cancel.nothing_paid") %></p>
+    <% end %>
+    <p class="mt-2 text-sm text-gray-600"><%= t("bookings.cancel.hours_left", hours: [ @quote[:hours], 0 ].max) %></p>
+    <% if @ride_request.confirmed? %>
+      <p class="mt-2 text-sm text-gray-600"><%= t("bookings.cancel.seat_freed") %></p>
+    <% end %>
+
+    <h2 class="mt-6 font-bold"><%= t("bookings.cancel.your_policy") %></h2>
+    <%= render "shared/policy_table", tiers: @ride_request.policy_tiers %>
+
+    <div class="mt-6 flex flex-wrap gap-3">
+      <%= button_to t("bookings.cancel.confirm"), ride_request_path(@ride_request), method: :delete, class: "btn-danger" %>
+      <%= link_to t("bookings.cancel.keep"), ride_requests_path, class: "btn-secondary" %>
+    </div>
+  </div>
+</div>

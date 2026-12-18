@@ -9,7 +9,11 @@ Rails.application.routes.draw do
     resources :ride_requests, only: :create
     resources :reviews, only: %i[create destroy]
   end
-  resources :ride_requests, only: %i[index destroy], path: "my-rides" # destroy = cancel
+  resources :ride_requests, only: %i[index destroy], path: "my-rides" do # destroy = cancel
+    get :cancel, on: :member # refund preview before cancelling
+  end
+  # One-page booking slip; the token link is what goes to WhatsApp (works without signing in).
+  get "slip/:token", to: "booking_slips#show", as: :booking_slip
   get "responsibilities", to: "pages#responsibilities"
   get "offline", to: "pages#offline"
   resource :profile, only: %i[edit update]
@@ -26,8 +30,18 @@ Rails.application.routes.draw do
     root "dashboard#show"
     # Admin sign-in lives at /admin itself: signed-out visitors see the form there.
     resource :session, only: :create
+    resources :cancellation_policies, except: :show
     resources :rides do
-      resources :ride_requests, only: %i[index update]
+      member do
+        post :postpone
+        post :cancel_ride
+      end
+      resources :ride_requests, only: %i[index update] do
+        member do
+          patch :mark_paid
+          patch :mark_refunded
+        end
+      end
       resources :check_ins, only: %i[index update]
       resource :reminder, only: :create
     end

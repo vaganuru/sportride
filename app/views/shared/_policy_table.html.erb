@@ -1,0 +1,30 @@
+<%# Refund table. locals: tiers ([{hours_before, refund_percent}] sorted desc) %>
+<% rows = tiers.each_with_index.map { |tier, i| [ tier, i.zero? ? nil : tiers[i - 1]["hours_before"] ] } %>
+<table class="mt-3 w-full border-separate border-spacing-0 overflow-clip rounded-lg text-sm ring-1 ring-gray-200">
+  <thead>
+    <tr>
+      <th scope="col" class="w-[65%] border-b border-gray-200 bg-gray-50 px-3 py-2 text-left font-semibold"><%= t("bookings.policy.when") %></th>
+      <th scope="col" class="w-[35%] border-b border-gray-200 bg-gray-50 px-3 py-2 text-right font-semibold"><%= t("bookings.policy.refund") %></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% rows.each_with_index do |(tier, upper), i| %>
+      <% hours = tier["hours_before"] %>
+      <% last = i == rows.size - 1 %>
+      <tr>
+        <td class="<%= 'border-b border-gray-200' unless last %> px-3 py-2">
+          <% if upper.nil? %>
+            <%= t("bookings.policy.more_than", hours: hours) %>
+          <% elsif hours.zero? %>
+            <%= t("bookings.policy.less_than", hours: upper) %>
+          <% else %>
+            <%= t("bookings.policy.between", from: hours, to: upper) %>
+          <% end %>
+        </td>
+        <td class="<%= 'border-b border-gray-200' unless last %> px-3 py-2 text-right font-semibold <%= tier['refund_percent'].zero? ? 'text-red-700' : 'text-green-800' %>">
+          <%= tier["refund_percent"] %>%
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

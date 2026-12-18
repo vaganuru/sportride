@@ -80,6 +80,11 @@ module ApplicationHelper
     metres < 1000 ? "#{(metres / 50.0).round * 50} m" : "#{number_with_delimiter((metres / 1000.0).round)} km"
   end
 
+  # Only https links leave the app (payment links typed by organizers).
+  def external_https(url)
+    url.to_s.start_with?("https://") ? url.to_s : nil
+  end
+
   def stars(rating)
     full = rating.to_f.round
     tag.span("★" * full + "☆" * (5 - full), class: "tracking-tight text-amber-500",

@@ -7,7 +7,7 @@ function Availability({ remaining }) {
   return <span className="text-gray-500">{remaining} left</span>
 }
 
-export default function BookingWidget({ availabilityUrl, formAction, csrfToken, price, responsibilitiesUrl }) {
+export default function BookingWidget({ availabilityUrl, formAction, csrfToken, price, responsibilitiesUrl, policyUrl = "#cancellation-policy", text = {} }) {
   const [data, setData] = useState(null)
   const [loadError, setLoadError] = useState(null)
   const [bikeChoice, setBikeChoice] = useState("own_bike")
@@ -58,6 +58,7 @@ export default function BookingWidget({ availabilityUrl, formAction, csrfToken, 
     <form action={formAction} method="post" className="space-y-5">
       <input type="hidden" name="authenticity_token" value={csrfToken} />
       <input type="hidden" name="ride_request[bike_choice]" value={bikeChoice} />
+      <input type="hidden" name="ride_request[accept_terms]" value={understood ? "1" : "0"} />
       <input type="hidden" name="ride_request[rental_bike_id]" value={bikeChoice === "rental" ? bikeId : ""} />
       <input type="hidden" name="ride_request[gear_item_ids][]" value="" />
       {gearIds.map((id) => (
@@ -73,7 +74,7 @@ export default function BookingWidget({ availabilityUrl, formAction, csrfToken, 
           {data.pending_requests > 0 && ` · ${data.pending_requests} request(s) ahead of you`}
         </p>
         <p className="mt-1 text-sm text-gray-600">
-          {price} per ride · paid later, no payment is taken here
+          {price} · {text.payNote ?? "Pay after the organizer confirms your seat (24 hours to pay)."}
         </p>
       </div>
 
@@ -182,8 +183,11 @@ export default function BookingWidget({ availabilityUrl, formAction, csrfToken, 
           onChange={(event) => setUnderstood(event.target.checked)}
         />
         <span>
-          I understand this is a <strong>request</strong>, not a confirmed booking, and I've read the{" "}
-          <a href={responsibilitiesUrl} className="underline">responsibilities</a>.
+          {text.agreeBefore ?? "I agree to the"}{" "}
+          <a href={policyUrl} className="font-semibold underline">{text.policy ?? "cancellation policy and terms"}</a>{" "}
+          {text.and ?? "and the"}{" "}
+          <a href={responsibilitiesUrl} className="underline">{text.responsibilities ?? "rider responsibilities"}</a>
+          {text.agreeAfter ?? ". My seat is confirmed only after the organizer confirms it and I pay."}
         </span>
       </label>
 

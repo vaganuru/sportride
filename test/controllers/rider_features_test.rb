@@ -13,21 +13,21 @@ class RiderFeaturesTest < ActionDispatch::IntegrationTest
 
   test "a request and its decision show up in the rider's notifications" do
     sign_in_as users(:alex)
-    post ride_ride_requests_path(rides(:leh)), params: { ride_request: { bike_choice: "own_bike" } }
+    post ride_ride_requests_path(rides(:leh)), params: { ride_request: { bike_choice: "own_bike", accept_terms: "1" } }
     assert_equal "request_received", users(:alex).notifications.recent.first.kind
     assert users(:organizer).notifications.exists?(kind: "new_request")
 
     users(:alex).ride_requests.last.confirm!
     notification = users(:alex).notifications.recent.first
-    assert_equal "confirmed", notification.kind
+    assert_equal "payment_due", notification.kind # a paid ride: confirmation asks for payment
     assert_match "Manali to Leh", notification.title
 
     get notifications_path
     assert_response :success
-    assert_match "confirmed: Manali to Leh", response.body
+    assert_match "pay to keep it: Manali to Leh", response.body
 
     get notification_path(notification)
-    assert_redirected_to ride_path(rides(:leh))
+    assert_redirected_to ride_requests_path
     assert notification.reload.read?
 
     patch read_all_notifications_path
@@ -39,7 +39,7 @@ class RiderFeaturesTest < ActionDispatch::IntegrationTest
     assert_enqueued_with(job: NotificationDeliveryJob) do
       RideRequest.create!(user: users(:alex), ride: rides(:leh), bike_choice: "own_bike").confirm!
     end
-    assert_match "आपकी सीट पक्की", users(:alex).notifications.recent.first.title
+    assert_match "सीट पक्की", users(:alex).notifications.recent.first.title
   end
 
   test "delivery without provider keys stays in-app and logs instead" do
