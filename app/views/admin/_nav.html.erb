@@ -3,6 +3,7 @@
   <span class="px-3 text-xs font-bold uppercase tracking-wide text-gray-400">Admin</span>
   <% [ [ "Dashboard", admin_root_path, %w[dashboard] ],
        [ "Rides & requests", admin_rides_path, %w[rides ride_requests check_ins] ],
+       [ "Group enquiries", admin_group_enquiries_path, %w[group_enquiries] ],
        [ "Users", admin_users_path, %w[users] ],
        [ "Rental stock", admin_rental_items_path, %w[rental_items] ] ].each do |label, path, sections| %>
     <%= link_to label, path,

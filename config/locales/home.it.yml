@@ -1,0 +1,122 @@
+# Homepage, private group rides (generated from one line list per language)
+it:
+  home:
+    title: ThumpNation — Tour in moto organizzati in India
+    hero:
+      eyebrow: Tour in moto organizzati in tutta l'India
+      headline: Tu guidi. Noi pensiamo a percorso, alloggi, meccanico e permessi.
+      subline: Unisciti a un giro di gruppo pianificato con capogita, meccanico al seguito e alloggi e soste per mangiare verificati. Tu porti solo patente e casco.
+      find_ride: Trova il tuo giro
+      how: Come funziona
+      trust:
+        route: Percorsi provati prima dal nostro team
+        mechanic: Meccanico e mezzo di supporto con il gruppo
+        stays: Alloggi e soste per mangiare verificati
+    rides:
+      heading: Prossimi giri
+      intro: Ogni prezzo è tutto compreso. Apri un giro per vedere cosa include.
+      show_map: Mostra sulla mappa
+      show_list: Mostra elenco
+      all_rides: Tutti i giri
+      all_in: tutto compreso
+      included: Cosa è incluso
+      request_seat: Richiedi un posto
+      crew_heading: Hai già un gruppo di amici motociclisti?
+      crew_body: Portali. Scegli date e percorso; noi aggiungiamo capogita, meccanico, alloggi e permessi. Il tuo gruppo, zero organizzazione.
+    why:
+      heading: Perché non organizzarlo con gli amici?
+      intro: Si può, e costa meno. Ecco cosa dovreste organizzare voi e cosa facciamo noi al posto vostro.
+      topic: Voce
+      own: Il vostro gruppo
+      us: Giro ThumpNation
+      rows:
+        route:
+          topic: Percorso
+          own: Settimane di ricerche e discussioni nei forum
+          us: Provato prima dal nostro team
+        stays:
+          topic: Alloggi
+          own: Prenotate voi e sperate ci sia posto per le moto
+          us: Soste verificate con parcheggio sicuro
+        breakdown:
+          topic: Guasto al km 180
+          own: Cercate un meccanico da soli, spesso senza campo
+          us: Meccanico e mezzo di supporto con il gruppo
+        permits:
+          topic: Permessi
+          own: Li richiedete voi
+          us: Ci pensiamo noi
+        emergency:
+          topic: Emergenza
+          own: Chi ha campo
+          us: Capogita con i contatti di emergenza di tutti
+        cost:
+          topic: Costo
+          own: Più basso
+          us: Più alto, ma senza niente da organizzare
+    how:
+      heading: Come funziona
+      pick:
+        title: Scegli un giro
+        body: Filtra per regione e stagione. Ogni giro mostra il prezzo completo e cosa copre.
+      request:
+        title: Richiedi il tuo posto
+        body: Con la tua moto o con moto e attrezzatura a noleggio. L'organizzatore conferma il posto e ricevi una notifica.
+      ride:
+        title: Pensa solo a guidare
+        body: Fai il check-in alla partenza. Percorso, soste, alloggi e supporto sono già organizzati.
+    safety:
+      heading: Qualcuno sa sempre dove sei
+      intro: La parte che leggerà la tua famiglia. Ogni giro segue le stesse regole di sicurezza.
+      leader:
+        title: Capogita e chiudifila
+        body: Nessuno resta da solo in coda.
+      checkin:
+        title: Check-in alla partenza
+        body: Il capogita spunta ogni motociclista prima di partire.
+      contacts:
+        title: Contatti di emergenza
+        body: Sul telefono del capogita, anche senza campo.
+      insurance:
+        title: Opzioni assicurative
+        body: Da partner autorizzati, sempre a tua scelta. In arrivo.
+    groups:
+      heading: Il tuo gruppo. La nostra logistica.
+      body: 'Giri privati per club, team aziendali e amici: voi scegliete date e percorso, noi organizziamo tutto il resto.'
+      button: Organizza un giro privato
+    stories:
+      heading: Dalla strada
+      empty: Foto e recensioni dei motociclisti compariranno qui dopo i primi giri.
+    faq:
+      heading: Domande frequenti
+      own_bike:
+        q: Posso portare la mia moto?
+        a: Sì, quasi tutti lo fanno. La moto deve avere documenti e assicurazione validi e viene controllata alla partenza.
+      breakdown:
+        q: Cosa succede se la moto si guasta?
+        a: Nei giri di più giorni un meccanico e un mezzo di supporto viaggiano con il gruppo. Se la riparazione richiede tempo, il team ti aiuta a raggiungere la sosta successiva.
+      price:
+        q: Perché costa più che andare con gli amici?
+        a: Paghi la pianificazione, capogita e chiudifila, meccanico e supporto, alloggi verificati e permessi. Il prezzo è tutto compreso, quindi niente sorprese per strada.
+      private:
+        q: Il mio gruppo può prenotare un giro privato?
+        a: Sì. Mandaci date, numero di persone e idea di percorso, al resto pensiamo noi.
+  group_enquiries:
+    title: Organizza un giro privato
+    intro: Raccontaci del tuo gruppo. Ti risponderemo con un percorso e un prezzo tutto compreso.
+    name: Il tuo nome
+    phone: Cellulare (facoltativo)
+    group_size: Motociclisti nel gruppo
+    when: Quando vorreste partire?
+    when_placeholder: es. giugno 2027
+    route_idea: Idea di percorso (facoltativa)
+    route_placeholder: es. da Manali a Spiti, 7 giorni, esperienza mista
+    privacy: Usiamo questi dati solo per rispondere a questa richiesta.
+    send: Invia richiesta
+    thanks: Grazie! Abbiamo ricevuto la tua richiesta e ti risponderemo presto.
+    too_many: Troppe richieste. Riprova più tardi.
+  notifications:
+    kinds:
+      group_enquiry:
+        title: Richiesta di giro privato da %{name}
+        body: Un gruppo di %{size} motociclisti vuole un giro privato. Apri le richieste per rispondere.

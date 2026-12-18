@@ -21,6 +21,7 @@ class User < ApplicationRecord
   has_many :ride_requests, dependent: :destroy
   has_many :notifications, dependent: :destroy
   has_many :reviews, dependent: :destroy
+  has_many :group_enquiries, dependent: :nullify
 
   enum :role, { rider: "rider", organizer: "organizer" }, default: "rider", validate: true
 

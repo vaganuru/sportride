@@ -1,5 +1,5 @@
 class Notification < ApplicationRecord
-  KINDS = %w[request_received new_request confirmed waitlisted declined ride_changed ride_cancelled reminder review_invite].freeze
+  KINDS = %w[request_received new_request confirmed waitlisted declined ride_changed ride_cancelled reminder review_invite group_enquiry].freeze
 
   belongs_to :user
 

@@ -27,6 +27,15 @@
       <div><dt class="text-gray-500"><%= t("rides.show.seats_left") %></dt><dd class="font-semibold"><%= @ride.seats_left %></dd></div>
     </dl>
 
+    <% if @ride.inclusion_items.any? %>
+      <h2 class="mt-8 font-bold"><%= t("home.rides.included") %></h2>
+      <ul class="mt-2 space-y-1.5 text-gray-800">
+        <% @ride.inclusion_items.each do |item| %>
+          <li class="flex gap-2"><span class="text-green-700" aria-hidden="true">✓</span><span><%= item %></span></li>
+        <% end %>
+      </ul>
+    <% end %>
+
     <h2 class="mt-8 font-bold"><%= t("rides.show.route") %></h2>
     <p class="mt-2 whitespace-pre-line text-gray-700"><%= @ride.route_description.presence || t("rides.show.route_soon") %></p>
     <% if @ride.mapped? %>

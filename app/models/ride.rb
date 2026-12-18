@@ -3,6 +3,11 @@ class Ride < ApplicationRecord
 
   has_many :ride_requests, dependent: :destroy
   has_many :reviews, dependent: :destroy
+  has_one_attached :cover_photo
+
+  COVER_TYPES = %w[image/jpeg image/png image/webp].freeze
+  validates :inclusions, length: { maximum: 2000 }
+  validate :cover_photo_is_a_small_image
 
   enum :status, { draft: "draft", announced: "announced", cancelled: "cancelled" },
        default: "draft", validate: true
@@ -73,6 +78,11 @@ class Ride < ApplicationRecord
     Geo.km([ lat, lng ], start_point).round if mapped?
   end
 
+  # "What's included": one item per line.
+  def inclusion_items
+    inclusions.to_s.lines.map(&:strip).reject(&:blank?)
+  end
+
   def average_rating
     reviews.average(:rating)&.to_f&.round(1)
   end
@@ -116,6 +126,13 @@ class Ride < ApplicationRecord
   end
 
   private
+    def cover_photo_is_a_small_image
+      return unless cover_photo.attached?
+
+      errors.add(:cover_photo, "must be a JPEG, PNG or WebP image") unless cover_photo.content_type.in?(COVER_TYPES)
+      errors.add(:cover_photo, "must be under 5 MB") if cover_photo.byte_size.to_i > 5.megabytes
+    end
+
     def tell_riders_about_changes
       if saved_change_to_status? && cancelled?
         riders_to_notify.find_each { |rider| Notifier.ride_cancelled(rider, self) }

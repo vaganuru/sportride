@@ -1,0 +1,122 @@
+# Homepage, private group rides (generated from one line list per language)
+fr:
+  home:
+    title: ThumpNation — Balades moto organisées en Inde
+    hero:
+      eyebrow: Balades moto organisées à travers l'Inde
+      headline: Tu roules. On s'occupe de l'itinéraire, des nuits, du mécanicien et des permis.
+      subline: Rejoins une balade en groupe préparée, avec un responsable, un mécanicien dans le véhicule d'assistance et des étapes vérifiées pour dormir et manger. Tu n'apportes que ton permis et ton casque.
+      find_ride: Trouver ma balade
+      how: Comment ça marche
+      trust:
+        route: Itinéraires roulés d'abord par notre équipe
+        mechanic: Mécanicien et véhicule d'assistance avec le groupe
+        stays: Nuits et repas vérifiés
+    rides:
+      heading: Prochaines balades
+      intro: Chaque prix est tout compris. Ouvre une balade pour voir exactement ce qu'il couvre.
+      show_map: Voir sur la carte
+      show_list: Voir la liste
+      all_rides: Toutes les balades
+      all_in: tout compris
+      included: Ce qui est inclus
+      request_seat: Demander une place
+      crew_heading: Tu as déjà ta bande de motards ?
+      crew_body: Emmène-les. Choisis les dates et l'itinéraire ; on ajoute le responsable, le mécanicien, les nuits et les permis. Ton groupe, zéro organisation.
+    why:
+      heading: Pourquoi ne pas tout organiser entre amis ?
+      intro: C'est possible, et moins cher. Voici ce que vous devriez organiser vous-mêmes, et ce dont on se charge.
+      topic: Sujet
+      own: Votre propre groupe
+      us: Balade ThumpNation
+      rows:
+        route:
+          topic: Itinéraire
+          own: Des semaines de recherches et de forums
+          us: Roulé d'abord par notre équipe
+        stays:
+          topic: Nuits
+          own: Réserver soi-même et espérer un parking moto
+          us: Étapes vérifiées avec parking sécurisé
+        breakdown:
+          topic: Panne au km 180
+          own: Trouver un mécanicien soi-même, souvent sans réseau
+          us: Mécanicien et véhicule d'assistance avec le groupe
+        permits:
+          topic: Permis
+          own: À demander soi-même
+          us: On s'en charge
+        emergency:
+          topic: Urgence
+          own: Celui qui a du réseau
+          us: Responsable avec les contacts d'urgence de chacun
+        cost:
+          topic: Coût
+          own: Plus bas
+          us: Plus élevé, mais plus rien à organiser
+    how:
+      heading: Comment ça marche
+      pick:
+        title: Choisis une balade
+        body: Filtre par région et saison. Chaque balade affiche son prix complet et ce qu'il couvre.
+      request:
+        title: Demande ta place
+        body: Avec ta moto, ou avec une moto et de l'équipement en location. L'organisateur confirme ta place et tu reçois une notification.
+      ride:
+        title: Roule, c'est tout
+        body: Enregistre-toi au départ. Itinéraire, arrêts, nuits et assistance sont déjà réglés.
+    safety:
+      heading: Quelqu'un sait toujours où tu es
+      intro: La partie que ta famille lira. Chaque balade suit les mêmes règles de sécurité.
+      leader:
+        title: Responsable et serre-file
+        body: Personne ne roule seul en queue de groupe.
+      checkin:
+        title: Enregistrement au départ
+        body: Le responsable pointe chaque motard avant le départ.
+      contacts:
+        title: Contacts d'urgence
+        body: Sur le téléphone du responsable, même sans réseau.
+      insurance:
+        title: Options d'assurance
+        body: Auprès de partenaires agréés, toujours à ton choix. Bientôt disponible.
+    groups:
+      heading: Ta bande. Notre logistique.
+      body: 'Balades privées pour clubs, équipes et amis : vous choisissez les dates et l''itinéraire, on organise tout le reste.'
+      button: Organiser une balade privée
+    stories:
+      heading: Sur la route
+      empty: Les photos et avis des motards apparaîtront ici après les premières balades.
+    faq:
+      heading: Questions des motards
+      own_bike:
+        q: Puis-je venir avec ma moto ?
+        a: Oui, la plupart le font. Ta moto doit avoir des papiers et une assurance valides ; elle est vérifiée au départ.
+      breakdown:
+        q: Que se passe-t-il en cas de panne ?
+        a: Sur les balades de plusieurs jours, un mécanicien et un véhicule d'assistance accompagnent le groupe. Si la réparation prend du temps, l'équipe t'aide à rejoindre l'étape suivante.
+      price:
+        q: Pourquoi est-ce plus cher que rouler entre amis ?
+        a: 'Tu paies la préparation, le responsable et le serre-file, le mécanicien et l''assistance, des nuits vérifiées et les permis. Le prix est tout compris : aucune surprise en route.'
+      private:
+        q: Mon groupe peut-il réserver une balade privée ?
+        a: Oui. Envoie-nous vos dates, la taille du groupe et une idée d'itinéraire, on prépare le reste.
+  group_enquiries:
+    title: Organiser une balade privée
+    intro: Parle-nous de ta bande. Nous reviendrons vers toi avec un itinéraire et un prix tout compris.
+    name: Ton nom
+    phone: Portable (facultatif)
+    group_size: Motards dans le groupe
+    when: Quand voulez-vous rouler ?
+    when_placeholder: ex. juin 2027
+    route_idea: Idée d'itinéraire (facultatif)
+    route_placeholder: ex. Manali – Spiti, 7 jours, niveaux mélangés
+    privacy: Nous utilisons ces informations uniquement pour répondre à cette demande.
+    send: Envoyer la demande
+    thanks: Merci ! Nous avons bien reçu ta demande et te répondrons bientôt.
+    too_many: Trop de demandes. Réessaie plus tard.
+  notifications:
+    kinds:
+      group_enquiry:
+        title: Demande de balade privée de %{name}
+        body: Un groupe de %{size} motards souhaite une balade privée. Ouvre les demandes pour répondre.

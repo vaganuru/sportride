@@ -1,0 +1,42 @@
+<% content_for :title, "#{t('group_enquiries.title')} · ThumpNation" %>
+
+<div class="mx-auto max-w-2xl font-display">
+  <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%]"><%= t("group_enquiries.title") %></h1>
+  <p class="mt-3 text-lg text-gray-600"><%= t("group_enquiries.intro") %></p>
+
+  <%= form_with model: @enquiry, url: group_enquiries_path, class: "card mt-6 space-y-4" do |form| %>
+    <%= render "shared/errors", record: @enquiry %>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <%= form.label :name, t("group_enquiries.name"), class: "label" %>
+        <%= form.text_field :name, required: true, autocomplete: "name", class: "input" %>
+      </div>
+      <div>
+        <%= form.label :email, t("sessions.email"), class: "label" %>
+        <%= form.email_field :email, required: true, autocomplete: "email", class: "input" %>
+      </div>
+      <div>
+        <%= form.label :phone, t("group_enquiries.phone"), class: "label" %>
+        <%= form.telephone_field :phone, autocomplete: "tel", placeholder: "+919876543210", class: "input" %>
+      </div>
+      <div>
+        <%= form.label :group_size, t("group_enquiries.group_size"), class: "label" %>
+        <%= form.number_field :group_size, min: 2, max: 60, required: true, class: "input" %>
+      </div>
+      <div>
+        <%= form.label :preferred_month, t("group_enquiries.when"), class: "label" %>
+        <%= form.text_field :preferred_month, placeholder: t("group_enquiries.when_placeholder"), class: "input" %>
+      </div>
+      <div>
+        <%= form.label :region, t("layout.region"), class: "label" %>
+        <%= form.select :region, Ride.regions.keys.map { |r| [ region_label(r), r ] }, {}, class: "input" %>
+      </div>
+    </div>
+    <div>
+      <%= form.label :route_idea, t("group_enquiries.route_idea"), class: "label" %>
+      <%= form.text_area :route_idea, rows: 4, maxlength: 1000, placeholder: t("group_enquiries.route_placeholder"), class: "input" %>
+    </div>
+    <p class="text-sm text-gray-600"><%= t("group_enquiries.privacy") %></p>
+    <%= form.button t("group_enquiries.send"), class: "btn-primary" %>
+  <% end %>
+</div>

@@ -1,0 +1,230 @@
+<% content_for :title, t("home.title") %>
+<% content_for :full_width, true %>
+<% check = capture do %><svg aria-hidden="true" class="h-5 w-5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><% end %>
+
+<div class="font-display text-ink">
+
+<%# 1. Hero: video or photo, one clear sentence, one main button %>
+<section class="relative flex min-h-[600px] items-end overflow-hidden bg-[#26303B] text-white" data-controller="hero-video">
+  <% if @hero_image %>
+    <img src="<%= @hero_image %>" alt="" class="absolute inset-0 h-full w-full object-cover" data-hero-video-target="poster">
+  <% end %>
+  <% if @hero_video %>
+    <%= tag.video class: "absolute inset-0 hidden h-full w-full object-cover", muted: true, loop: true, playsinline: true,
+                  preload: "none", poster: @hero_image, aria: { hidden: true }, data: { hero_video_target: "video" } do %>
+      <%= tag.source src: @hero_video %>
+    <% end %>
+  <% end %>
+  <div class="absolute inset-0 bg-ink/60"></div>
+  <div class="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-28">
+    <p class="mb-4 text-base font-semibold text-[#F6C27A]"><%= t("home.hero.eyebrow") %></p>
+    <h1 class="max-w-4xl text-5xl font-extrabold leading-[0.95] tracking-tight [font-stretch:72%] sm:text-7xl lg:text-[88px]">
+      <%= t("home.hero.headline") %>
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-gray-200 sm:text-xl"><%= t("home.hero.subline") %></p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#rides" class="rounded-[10px] bg-saffron px-7 py-4 text-lg font-extrabold text-ink transition hover:bg-[#F6AE48] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"><%= t("home.hero.find_ride") %></a>
+      <a href="#how" class="rounded-[10px] border-[1.5px] border-white px-6 py-[15px] text-lg font-semibold text-white transition hover:bg-white/10"><%= t("home.hero.how") %></a>
+    </div>
+    <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-base">
+      <% %w[route mechanic stays].each do |point| %>
+        <li class="flex items-center gap-2.5"><span class="text-saffron"><%= check %></span><%= t("home.hero.trust.#{point}") %></li>
+      <% end %>
+    </ul>
+  </div>
+</section>
+
+<%# 2. Next rides: the fastest path to a booking. Map stays behind a button. %>
+<section id="rides" class="mx-auto max-w-6xl scroll-mt-4 px-4 pb-10 pt-20" data-controller="reveal">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h2 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("home.rides.heading") %></h2>
+      <p class="mt-2.5 text-lg text-gray-600"><%= t("home.rides.intro") %></p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" class="inline-flex items-center gap-2 rounded-[10px] border-[1.5px] border-ink bg-white px-5 py-3 font-bold text-ink hover:bg-gray-50"
+              data-action="reveal#toggle" aria-expanded="false" data-reveal-target="button"
+              data-reveal-show-text-value="<%= t('home.rides.show_map') %>" data-reveal-hide-text-value="<%= t('home.rides.show_list') %>">
+        <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>
+        <span data-reveal-target="label"><%= t("home.rides.show_map") %></span>
+      </button>
+      <%= link_to t("home.rides.all_rides"), rides_path, class: "inline-flex items-center rounded-[10px] px-4 py-3 font-semibold text-saffron-dark underline-offset-4 hover:underline" %>
+    </div>
+  </div>
+
+  <%# The map is only built when asked for (Leaflet can't measure a hidden box). %>
+  <div class="mt-8" hidden data-reveal-target="panel"></div>
+  <template data-reveal-target="template">
+    <%= render "shared/map", rides: @rides, css: "h-80 sm:h-[28rem]", label: t("rides.index.map_label") %>
+  </template>
+
+  <div class="mt-8 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal-target="list">
+    <% @rides.each do |ride| %>
+      <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
+        <%= link_to ride_path(ride), tabindex: -1, aria: { hidden: true } do %>
+          <% if ride.cover_photo.attached? %>
+            <%= image_tag rails_blob_path(ride.cover_photo, disposition: "inline"), alt: "", loading: "lazy",
+                  class: "aspect-[16/10] w-full object-cover" %>
+          <% else %>
+            <div class="flex aspect-[16/10] w-full items-end bg-[#2E3A47] p-5">
+              <span class="text-2xl font-extrabold text-white/90 [font-stretch:75%]"><%= ride.origin %> → <%= ride.destination %></span>
+            </div>
+          <% end %>
+        <% end %>
+        <div class="p-6">
+          <div class="flex flex-wrap gap-2 text-sm font-semibold">
+            <span class="rounded-md bg-stone px-2.5 py-1 text-gray-700"><%= l(ride.starts_at.to_date, format: :long) %></span>
+            <% if ride.full? %>
+              <span class="rounded-md bg-blue-50 px-2.5 py-1 text-blue-800"><%= t("rides.full_waitlist") %></span>
+            <% else %>
+              <span class="rounded-md bg-green-50 px-2.5 py-1 text-green-800"><%= t("rides.seats_of", left: ride.seats_left, capacity: ride.capacity) %></span>
+            <% end %>
+          </div>
+          <h3 class="mt-3.5 text-[28px] font-extrabold leading-tight [font-stretch:78%]"><%= link_to ride.title, ride_path(ride), class: "text-ink hover:underline" %></h3>
+          <p class="mt-1 text-gray-600"><%= ride.origin %> → <%= ride.destination %></p>
+          <p class="mt-4 text-3xl font-extrabold"><%= ride_price(ride) %> <span class="text-base font-medium text-gray-600"><%= t("home.rides.all_in") %></span></p>
+          <% if ride.inclusion_items.any? %>
+            <details class="group mt-3.5 rounded-[10px] bg-stone">
+              <summary class="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 font-bold">
+                <%= t("home.rides.included") %>
+                <span aria-hidden="true" class="text-xl leading-none text-saffron-dark group-open:hidden">+</span>
+                <span aria-hidden="true" class="hidden text-xl leading-none text-saffron-dark group-open:inline">−</span>
+              </summary>
+              <ul class="space-y-1.5 px-4 pb-4">
+                <% ride.inclusion_items.each do |item| %>
+                  <li class="flex gap-2"><span class="mt-0.5 text-green-700"><%= check %></span><span><%= item %></span></li>
+                <% end %>
+              </ul>
+            </details>
+          <% end %>
+          <%= link_to t("home.rides.request_seat"), ride_path(ride),
+                class: "mt-3.5 block rounded-[10px] bg-saffron py-3.5 text-center text-[17px] font-extrabold text-ink hover:bg-[#F6AE48]" %>
+        </div>
+      </article>
+    <% end %>
+
+    <article class="flex min-h-[340px] flex-col gap-3.5 rounded-2xl bg-ink p-8 text-white">
+      <h3 class="text-[32px] font-extrabold leading-tight [font-stretch:75%]"><%= t("home.rides.crew_heading") %></h3>
+      <p class="text-[17px] leading-relaxed text-gray-300"><%= t("home.rides.crew_body") %></p>
+      <%= link_to t("home.groups.button"), new_group_enquiry_path,
+            class: "mt-auto self-start rounded-[10px] bg-saffron px-5 py-3.5 text-[17px] font-extrabold text-ink hover:bg-[#F6AE48]" %>
+    </article>
+  </div>
+  <% if @rides.empty? %>
+    <p class="mt-6 text-gray-600"><%= t("rides.index.none") %></p>
+  <% end %>
+</section>
+
+<%# 3. Why pay instead of planning it with friends? Honest comparison. %>
+<section id="why" class="mx-auto max-w-6xl px-4 py-14">
+  <h2 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("home.why.heading") %></h2>
+  <p class="mt-3 max-w-2xl text-lg leading-relaxed text-gray-600"><%= t("home.why.intro") %></p>
+  <div class="mt-7 overflow-x-auto rounded-2xl ring-1 ring-gray-200">
+    <table class="w-full min-w-[640px] border-separate border-spacing-0 bg-white text-left text-[17px]">
+      <thead>
+        <tr>
+          <th scope="col" class="w-[22%] border-b border-gray-200 px-5 py-4"><span class="sr-only"><%= t("home.why.topic") %></span></th>
+          <th scope="col" class="w-[39%] border-b border-gray-200 px-5 py-4 text-lg font-extrabold"><%= t("home.why.own") %></th>
+          <th scope="col" class="w-[39%] border-b border-gray-200 bg-saffron-light px-5 py-4 text-lg font-extrabold"><%= t("home.why.us") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% %w[route stays breakdown permits emergency cost].each_with_index do |row, i| %>
+          <% last = i == 5 %>
+          <tr>
+            <th scope="row" class="<%= 'border-b border-gray-200' unless last %> px-5 py-4 align-top font-bold"><%= t("home.why.rows.#{row}.topic") %></th>
+            <td class="<%= 'border-b border-gray-200' unless last %> px-5 py-4 align-top text-gray-700"><%= t("home.why.rows.#{row}.own") %></td>
+            <td class="<%= 'border-b border-gray-200' unless last %> bg-saffron-light px-5 py-4 align-top"><%= t("home.why.rows.#{row}.us") %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%# 4. How it works %>
+<section id="how" class="scroll-mt-4 bg-white">
+  <div class="mx-auto max-w-6xl px-4 py-[72px]">
+    <h2 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("home.how.heading") %></h2>
+    <ol class="mt-8 grid gap-8 md:grid-cols-3">
+      <% %w[pick request ride].each_with_index do |step, i| %>
+        <li class="border-t-[3px] border-ink pt-4">
+          <p class="text-6xl font-extrabold leading-none text-saffron-dark [font-stretch:70%]" aria-hidden="true"><%= i + 1 %></p>
+          <h3 class="mt-2.5 text-2xl font-extrabold [font-stretch:85%]"><%= t("home.how.#{step}.title") %></h3>
+          <p class="mt-2 text-[17px] leading-relaxed text-gray-600"><%= t("home.how.#{step}.body") %></p>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+</section>
+
+<%# 5. Safety: the part families read %>
+<section id="safety" class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-[72px] lg:grid-cols-2">
+  <div>
+    <h2 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("home.safety.heading") %></h2>
+    <p class="mt-3.5 text-lg leading-relaxed text-gray-600"><%= t("home.safety.intro") %></p>
+  </div>
+  <ul class="grid gap-4 sm:grid-cols-2">
+    <% %w[leader checkin contacts insurance].each do |item| %>
+      <li class="rounded-2xl bg-white p-5 ring-1 ring-gray-200">
+        <p class="text-lg font-extrabold"><%= t("home.safety.#{item}.title") %></p>
+        <p class="mt-1.5 text-[15px] leading-relaxed text-gray-600"><%= t("home.safety.#{item}.body") %></p>
+      </li>
+    <% end %>
+  </ul>
+</section>
+
+<%# 6. Private group rides %>
+<section id="groups" class="bg-saffron">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-4 py-16">
+    <div class="max-w-3xl">
+      <h2 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("home.groups.heading") %></h2>
+      <p class="mt-3 text-lg leading-relaxed"><%= t("home.groups.body") %></p>
+    </div>
+    <%= link_to t("home.groups.button"), new_group_enquiry_path,
+          class: "rounded-[10px] bg-ink px-6 py-4 text-lg font-extrabold text-white hover:bg-[#26303B]" %>
+  </div>
+</section>
+
+<%# 7. From the road: real reviews only %>
+<section id="stories" class="mx-auto max-w-6xl px-4 py-[72px]">
+  <h2 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("home.stories.heading") %></h2>
+  <% if @reviews.any? %>
+    <div class="mt-7 grid gap-4 md:grid-cols-3">
+      <% @reviews.each do |review| %>
+        <%= link_to ride_path(review.ride, anchor: "reviews"), class: "card-link flex flex-col" do %>
+          <% if review.photos.attached? %>
+            <%= image_tag rails_blob_path(review.photos.first, disposition: "inline"), alt: t("reviews.photo_alt", name: review.user.first_name),
+                  loading: "lazy", class: "-mx-6 -mt-6 mb-4 aspect-[4/3] w-[calc(100%+3rem)] max-w-none object-cover" %>
+          <% end %>
+          <p class="text-sm"><%= stars(review.rating) %></p>
+          <p class="mt-2 line-clamp-4 text-gray-800"><%= review.body %></p>
+          <p class="mt-auto pt-3 text-sm text-gray-600"><%= review.user.first_name %> · <%= review.ride.title %></p>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="mt-3 text-lg text-gray-600"><%= t("home.stories.empty") %></p>
+  <% end %>
+</section>
+
+<%# 8. FAQ %>
+<section id="faq" class="bg-white">
+  <div class="mx-auto max-w-3xl px-4 py-[72px]">
+    <h2 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("home.faq.heading") %></h2>
+    <div class="mt-6 border-t border-gray-200">
+      <% %w[own_bike breakdown price private].each_with_index do |q, i| %>
+        <details class="group border-b border-gray-200" <%= "open" if i.zero? %>>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-bold">
+            <%= t("home.faq.#{q}.q") %>
+            <span aria-hidden="true" class="text-2xl leading-none text-saffron-dark group-open:hidden">+</span>
+            <span aria-hidden="true" class="hidden text-2xl leading-none text-saffron-dark group-open:inline">−</span>
+          </summary>
+          <p class="pb-5 text-[17px] leading-relaxed text-gray-700"><%= t("home.faq.#{q}.a") %></p>
+        </details>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+</div>

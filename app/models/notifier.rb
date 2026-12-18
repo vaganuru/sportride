@@ -19,6 +19,11 @@ module Notifier
             ride: ride_request.ride.title
   end
 
+  def group_enquiry(organizer, enquiry)
+    deliver organizer, :group_enquiry, url: routes.admin_group_enquiries_path,
+            name: enquiry.name, size: enquiry.group_size
+  end
+
   def ride_changed(rider, ride)
     deliver rider, :ride_changed, url: routes.ride_path(ride), ride: ride.title, when: when_text(rider, ride)
   end

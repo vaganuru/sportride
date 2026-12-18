@@ -1,0 +1,122 @@
+# Homepage, private group rides (generated from one line list per language)
+en:
+  home:
+    title: ThumpNation — Organised motorcycle tours in India
+    hero:
+      eyebrow: Organised motorcycle tours across India
+      headline: You ride. We handle the route, stays, mechanic and permits.
+      subline: Join a planned group ride with a ride leader, a backup mechanic and checked places to sleep and eat. All you bring is your licence and your helmet.
+      find_ride: Find your ride
+      how: How it works
+      trust:
+        route: Routes ridden by our team first
+        mechanic: Mechanic and backup vehicle with the group
+        stays: Checked stays and food stops
+    rides:
+      heading: Next rides
+      intro: Every price is all-in. Open a ride to see exactly what it covers.
+      show_map: Show on map
+      show_list: Show list
+      all_rides: All rides
+      all_in: all-in
+      included: What's included
+      request_seat: Request a seat
+      crew_heading: Already have a riding crew?
+      crew_body: Bring them. Pick your dates and route; we add the ride leader, mechanic, stays and permits. Your group, no planning.
+    why:
+      heading: Why not just plan it with your friends?
+      intro: You can, and it's cheaper. Here is what you would be organising yourselves, and what we take off your hands.
+      topic: Topic
+      own: Your own group
+      us: ThumpNation ride
+      rows:
+        route:
+          topic: Route
+          own: Weeks of research and forum threads
+          us: Ridden by our team first
+        stays:
+          topic: Stays
+          own: Book yourself and hope there is bike parking
+          us: Checked halts with secure parking
+        breakdown:
+          topic: Breakdown at km 180
+          own: Find a mechanic yourself, often with no signal
+          us: Mechanic and backup vehicle with the group
+        permits:
+          topic: Permits
+          own: Apply yourself
+          us: Handled for you
+        emergency:
+          topic: Emergency
+          own: Whoever has signal
+          us: Ride leader with everyone's emergency contacts
+        cost:
+          topic: Cost
+          own: Lower
+          us: Higher, with nothing left to organise
+    how:
+      heading: How it works
+      pick:
+        title: Pick a ride
+        body: Filter by region and season. Every ride shows its full price and what it covers.
+      request:
+        title: Request your seat
+        body: Bring your own bike or add a rental and gear. The organiser confirms your seat and you get a notification.
+      ride:
+        title: Just ride
+        body: Check in at the start. Route, stops, stays and backup are already sorted.
+    safety:
+      heading: Someone always knows where you are
+      intro: The part your family will read. Every ride runs with the same safety basics.
+      leader:
+        title: Leader and sweep
+        body: Nobody rides alone at the back.
+      checkin:
+        title: Check-in at the start
+        body: The leader ticks off every rider before setting off.
+      contacts:
+        title: Emergency contacts
+        body: On the leader's phone, even without signal.
+      insurance:
+        title: Insurance options
+        body: From licensed partners, always your choice. Coming soon.
+    groups:
+      heading: Your crew. Our logistics.
+      body: 'Private group rides for clubs, office teams and friends: you choose the dates and the route, we plan everything else.'
+      button: Plan a private group ride
+    stories:
+      heading: From the road
+      empty: Photos and reviews from riders appear here after the first rides.
+    faq:
+      heading: Questions riders ask
+      own_bike:
+        q: Can I bring my own bike?
+        a: Yes, most riders do. Your bike needs valid papers and insurance, and it is checked at the start.
+      breakdown:
+        q: What happens if my bike breaks down?
+        a: On multi-day rides a mechanic and backup vehicle travel with the group. If a repair takes longer, the team helps you get to the next stop.
+      price:
+        q: Why does it cost more than riding with friends?
+        a: You pay for the planning, the leader and sweep, the mechanic and backup, checked stays and permits. The price is all-in, so there are no surprises on the road.
+      private:
+        q: Can my group book a private ride?
+        a: Yes. Send us your dates, group size and route idea, and we plan the rest.
+  group_enquiries:
+    title: Plan a private group ride
+    intro: Tell us about your crew. We will get back to you with a route and an all-in price.
+    name: Your name
+    phone: Mobile number (optional)
+    group_size: Riders in your group
+    when: When would you like to ride?
+    when_placeholder: e.g. June 2027
+    route_idea: Route idea (optional)
+    route_placeholder: e.g. Manali to Spiti, 7 days, mixed experience
+    privacy: We only use these details to reply to this request.
+    send: Send request
+    thanks: Thanks! We have your request and will get back to you soon.
+    too_many: Too many requests. Please try again later.
+  notifications:
+    kinds:
+      group_enquiry:
+        title: Private ride request from %{name}
+        body: A group of %{size} riders wants a private ride. Open the enquiries to reply.

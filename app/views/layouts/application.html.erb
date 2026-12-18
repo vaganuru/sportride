@@ -13,6 +13,9 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
@@ -66,10 +69,17 @@
       </div>
     </div>
 
-    <main class="mx-auto max-w-6xl px-4 py-8">
-      <%= render "shared/flash" %>
-      <%= yield %>
-    </main>
+    <% if content_for?(:full_width) %>
+      <main>
+        <div class="mx-auto max-w-6xl px-4 empty:hidden"><%= render "shared/flash" %></div>
+        <%= yield %>
+      </main>
+    <% else %>
+      <main class="mx-auto max-w-6xl px-4 py-8">
+        <%= render "shared/flash" %>
+        <%= yield %>
+      </main>
+    <% end %>
 
     <footer class="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-4 px-4 pb-10 text-xs text-gray-500">
       <p class="max-w-xl"><%= t("layout.footer") %></p>

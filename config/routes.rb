@@ -32,6 +32,7 @@ Rails.application.routes.draw do
       resource :reminder, only: :create
     end
     resources :reminders, only: :create
+    resources :group_enquiries, only: %i[index update]
     resources :rental_items, except: :show
     resources :users, only: %i[index show update] do
       member do
@@ -43,5 +44,6 @@ Rails.application.routes.draw do
 
   get "up" => "rails/health#show", as: :rails_health_check
 
-  root "rides#index"
+  root "home#show"
+  resources :group_enquiries, only: %i[new create], path: "private-rides"
 end

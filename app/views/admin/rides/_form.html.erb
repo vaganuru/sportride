@@ -52,6 +52,25 @@
     <%= form.text_area :route_description, rows: 4, class: "input" %>
   </div>
 
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <%= form.label :inclusions, "What's included (one item per line)", class: "label" %>
+      <%= form.text_area :inclusions, rows: 6, class: "input",
+            placeholder: "Ride leader and sweep rider\nBackup vehicle with mechanic\n3 nights, twin share\nBreakfast and dinner" %>
+      <p class="mt-1 text-xs text-gray-500">Shown on the homepage and the ride page so riders see what the all-in price covers.</p>
+    </div>
+    <div>
+      <%= form.label :cover_photo, "Cover photo", class: "label" %>
+      <% if ride.cover_photo.attached? && ride.cover_photo.persisted? %>
+        <%= image_tag rails_blob_path(ride.cover_photo, disposition: "inline"), alt: "",
+              class: "mb-2 aspect-[16/10] w-full max-w-xs rounded-lg object-cover ring-1 ring-gray-200" %>
+      <% end %>
+      <%= form.file_field :cover_photo, accept: "image/jpeg,image/png,image/webp",
+            class: "block w-full text-sm text-gray-700 file:mr-3 file:rounded-md file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:font-semibold" %>
+      <p class="mt-1 text-xs text-gray-500">JPEG, PNG or WebP under 5 MB. Your own photo of the route works best.</p>
+    </div>
+  </div>
+
   <fieldset class="rounded-xl border border-gray-200 p-4" data-controller="map-picker">
     <legend class="px-1 text-sm font-semibold text-gray-700">Route on the map</legend>
     <p class="text-xs text-gray-500">

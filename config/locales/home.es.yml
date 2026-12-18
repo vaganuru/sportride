@@ -1,0 +1,122 @@
+# Homepage, private group rides (generated from one line list per language)
+es:
+  home:
+    title: ThumpNation — Rutas en moto organizadas en India
+    hero:
+      eyebrow: Rutas en moto organizadas por toda India
+      headline: Tú conduces. Nosotros nos ocupamos de la ruta, el alojamiento, el mecánico y los permisos.
+      subline: Únete a una ruta en grupo planificada, con responsable de ruta, mecánico en el vehículo de apoyo y alojamientos y paradas para comer revisados. Tú solo traes el carné y el casco.
+      find_ride: Encuentra tu ruta
+      how: Cómo funciona
+      trust:
+        route: Rutas recorridas antes por nuestro equipo
+        mechanic: Mecánico y vehículo de apoyo con el grupo
+        stays: Alojamientos y paradas para comer revisados
+    rides:
+      heading: Próximas rutas
+      intro: Todos los precios lo incluyen todo. Abre una ruta para ver exactamente qué cubre.
+      show_map: Ver en el mapa
+      show_list: Ver lista
+      all_rides: Todas las rutas
+      all_in: todo incluido
+      included: Qué incluye
+      request_seat: Solicitar plaza
+      crew_heading: "¿Ya tienes tu grupo de moteros?"
+      crew_body: Tráelos. Elige fechas y ruta; nosotros ponemos responsable, mecánico, alojamiento y permisos. Tu grupo, sin organizar nada.
+    why:
+      heading: "¿Por qué no organizarlo con tus amigos?"
+      intro: Se puede, y es más barato. Esto es lo que tendríais que organizar vosotros y lo que hacemos nosotros.
+      topic: Tema
+      own: Vuestro propio grupo
+      us: Ruta ThumpNation
+      rows:
+        route:
+          topic: Ruta
+          own: Semanas de investigación y foros
+          us: Recorrida antes por nuestro equipo
+        stays:
+          topic: Alojamiento
+          own: Reservar por tu cuenta y esperar que haya aparcamiento para motos
+          us: Paradas revisadas con aparcamiento seguro
+        breakdown:
+          topic: Avería en el km 180
+          own: Buscar un mecánico por tu cuenta, a menudo sin cobertura
+          us: Mecánico y vehículo de apoyo con el grupo
+        permits:
+          topic: Permisos
+          own: Tramitarlos tú
+          us: Nos encargamos nosotros
+        emergency:
+          topic: Emergencia
+          own: Quien tenga cobertura
+          us: Responsable con los contactos de emergencia de todos
+        cost:
+          topic: Coste
+          own: Más bajo
+          us: Más alto, sin nada que organizar
+    how:
+      heading: Cómo funciona
+      pick:
+        title: Elige una ruta
+        body: Filtra por región y temporada. Cada ruta muestra su precio total y lo que cubre.
+      request:
+        title: Solicita tu plaza
+        body: Con tu moto, o con moto y equipo de alquiler. El organizador confirma tu plaza y recibes una notificación.
+      ride:
+        title: Solo conduce
+        body: Haz el check-in en la salida. Ruta, paradas, alojamiento y apoyo ya están resueltos.
+    safety:
+      heading: Siempre hay alguien que sabe dónde estás
+      intro: La parte que leerá tu familia. Todas las rutas siguen las mismas normas de seguridad.
+      leader:
+        title: Responsable y escoba
+        body: Nadie va solo al final del grupo.
+      checkin:
+        title: Check-in en la salida
+        body: El responsable comprueba a cada motero antes de salir.
+      contacts:
+        title: Contactos de emergencia
+        body: En el móvil del responsable, incluso sin cobertura.
+      insurance:
+        title: Opciones de seguro
+        body: De socios autorizados, siempre opcional. Próximamente.
+    groups:
+      heading: Tu grupo. Nuestra logística.
+      body: 'Rutas privadas para clubes, equipos de empresa y amigos: vosotros elegís fechas y ruta, nosotros organizamos el resto.'
+      button: Planificar una ruta privada
+    stories:
+      heading: Desde la carretera
+      empty: Las fotos y opiniones de los moteros aparecerán aquí tras las primeras rutas.
+    faq:
+      heading: Preguntas de los moteros
+      own_bike:
+        q: "¿Puedo llevar mi propia moto?"
+        a: Sí, la mayoría lo hace. Tu moto necesita papeles y seguro en regla, y se revisa en la salida.
+      breakdown:
+        q: "¿Qué pasa si se me avería la moto?"
+        a: En las rutas de varios días viajan con el grupo un mecánico y un vehículo de apoyo. Si la reparación tarda, el equipo te ayuda a llegar a la siguiente parada.
+      price:
+        q: "¿Por qué cuesta más que ir con amigos?"
+        a: Pagas la planificación, el responsable y el escoba, el mecánico y el apoyo, alojamientos revisados y permisos. El precio lo incluye todo, así que no hay sorpresas en la carretera.
+      private:
+        q: "¿Puede mi grupo reservar una ruta privada?"
+        a: Sí. Envíanos fechas, tamaño del grupo e idea de ruta, y planificamos el resto.
+  group_enquiries:
+    title: Planificar una ruta privada
+    intro: Cuéntanos sobre tu grupo. Te responderemos con una ruta y un precio con todo incluido.
+    name: Tu nombre
+    phone: Móvil (opcional)
+    group_size: Moteros en tu grupo
+    when: "¿Cuándo os gustaría salir?"
+    when_placeholder: p. ej. junio de 2027
+    route_idea: Idea de ruta (opcional)
+    route_placeholder: p. ej. de Manali a Spiti, 7 días, experiencia variada
+    privacy: Solo usamos estos datos para responder a esta solicitud.
+    send: Enviar solicitud
+    thanks: "¡Gracias! Hemos recibido tu solicitud y te responderemos pronto."
+    too_many: Demasiadas solicitudes. Inténtalo más tarde.
+  notifications:
+    kinds:
+      group_enquiry:
+        title: Solicitud de ruta privada de %{name}
+        body: Un grupo de %{size} moteros quiere una ruta privada. Abre las solicitudes para responder.

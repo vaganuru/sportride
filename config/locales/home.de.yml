@@ -1,0 +1,122 @@
+# Homepage, private group rides (generated from one line list per language)
+de:
+  home:
+    title: ThumpNation — Organisierte Motorradtouren in Indien
+    hero:
+      eyebrow: Organisierte Motorradtouren quer durch Indien
+      headline: Du fährst. Wir kümmern uns um Route, Unterkunft, Mechaniker und Genehmigungen.
+      subline: Fahr in einer geplanten Gruppe mit Tourleiter, Mechaniker im Begleitfahrzeug und geprüften Unterkünften und Essensstopps. Du bringst nur Führerschein und Helm mit.
+      find_ride: Finde deine Tour
+      how: So funktioniert's
+      trust:
+        route: Routen, die unser Team selbst gefahren ist
+        mechanic: Mechaniker und Begleitfahrzeug in der Gruppe
+        stays: Geprüfte Unterkünfte und Essensstopps
+    rides:
+      heading: Nächste Touren
+      intro: Jeder Preis ist ein Komplettpreis. Öffne eine Tour und sieh genau, was enthalten ist.
+      show_map: Auf der Karte zeigen
+      show_list: Liste zeigen
+      all_rides: Alle Touren
+      all_in: komplett
+      included: Was enthalten ist
+      request_seat: Platz anfragen
+      crew_heading: Du hast schon eine Truppe?
+      crew_body: Bring sie mit. Wähle Termin und Route; wir stellen Tourleiter, Mechaniker, Unterkünfte und Genehmigungen. Deine Gruppe, keine Planung.
+    why:
+      heading: Warum nicht einfach mit Freunden planen?
+      intro: Das geht, und es ist günstiger. Hier siehst du, was ihr selbst organisieren müsstet und was wir euch abnehmen.
+      topic: Thema
+      own: Eigene Gruppe
+      us: ThumpNation-Tour
+      rows:
+        route:
+          topic: Route
+          own: Wochen voller Recherche und Forenbeiträge
+          us: Von unserem Team vorab gefahren
+        stays:
+          topic: Unterkunft
+          own: Selbst buchen und auf einen Motorradstellplatz hoffen
+          us: Geprüfte Stopps mit sicherem Stellplatz
+        breakdown:
+          topic: Panne bei km 180
+          own: Selbst einen Mechaniker finden, oft ohne Netz
+          us: Mechaniker und Begleitfahrzeug in der Gruppe
+        permits:
+          topic: Genehmigungen
+          own: Selbst beantragen
+          us: Erledigen wir für dich
+        emergency:
+          topic: Notfall
+          own: Wer gerade Netz hat
+          us: Tourleiter mit den Notfallkontakten aller
+        cost:
+          topic: Kosten
+          own: Niedriger
+          us: Höher, dafür gibt es nichts mehr zu organisieren
+    how:
+      heading: So funktioniert's
+      pick:
+        title: Tour wählen
+        body: Nach Region und Jahreszeit filtern. Jede Tour zeigt den Komplettpreis und was er abdeckt.
+      request:
+        title: Platz anfragen
+        body: Mit eigenem Motorrad oder mit Mietmaschine und Ausrüstung. Der Organisator bestätigt deinen Platz, und du bekommst eine Benachrichtigung.
+      ride:
+        title: Einfach fahren
+        body: Am Start einchecken. Route, Stopps, Unterkünfte und Begleitung sind schon organisiert.
+    safety:
+      heading: Jemand weiß immer, wo du bist
+      intro: Der Teil, den deine Familie liest. Jede Tour läuft mit denselben Sicherheitsgrundlagen.
+      leader:
+        title: Tourleiter und Schlussfahrer
+        body: Niemand fährt allein am Ende.
+      checkin:
+        title: Check-in am Start
+        body: Der Tourleiter hakt jeden Fahrer vor der Abfahrt ab.
+      contacts:
+        title: Notfallkontakte
+        body: Auf dem Handy des Tourleiters, auch ohne Netz.
+      insurance:
+        title: Versicherungsoptionen
+        body: Von zugelassenen Partnern, immer freiwillig. Folgt bald.
+    groups:
+      heading: Deine Truppe. Unsere Logistik.
+      body: 'Private Gruppentouren für Clubs, Firmenteams und Freunde: Ihr wählt Termin und Route, wir planen den Rest.'
+      button: Private Gruppentour planen
+    stories:
+      heading: Von unterwegs
+      empty: Fotos und Bewertungen von Fahrern erscheinen hier nach den ersten Touren.
+    faq:
+      heading: Was Fahrer fragen
+      own_bike:
+        q: Kann ich mein eigenes Motorrad mitbringen?
+        a: Ja, die meisten tun das. Dein Motorrad braucht gültige Papiere und Versicherung und wird am Start geprüft.
+      breakdown:
+        q: Was passiert bei einer Panne?
+        a: Bei mehrtägigen Touren fahren ein Mechaniker und ein Begleitfahrzeug mit. Dauert eine Reparatur länger, hilft dir das Team zum nächsten Stopp.
+      price:
+        q: Warum kostet es mehr als mit Freunden zu fahren?
+        a: Du bezahlst die Planung, Tourleiter und Schlussfahrer, Mechaniker und Begleitfahrzeug, geprüfte Unterkünfte und Genehmigungen. Der Preis ist komplett, also keine Überraschungen unterwegs.
+      private:
+        q: Kann meine Gruppe eine private Tour buchen?
+        a: Ja. Schick uns Termin, Gruppengröße und Routenidee, wir planen den Rest.
+  group_enquiries:
+    title: Private Gruppentour planen
+    intro: Erzähl uns von deiner Truppe. Wir melden uns mit einer Route und einem Komplettpreis.
+    name: Dein Name
+    phone: Handynummer (optional)
+    group_size: Fahrer in deiner Gruppe
+    when: Wann möchtet ihr fahren?
+    when_placeholder: z. B. Juni 2027
+    route_idea: Routenidee (optional)
+    route_placeholder: z. B. Manali nach Spiti, 7 Tage, gemischte Erfahrung
+    privacy: Wir nutzen diese Angaben nur, um auf diese Anfrage zu antworten.
+    send: Anfrage senden
+    thanks: Danke! Deine Anfrage ist da, wir melden uns bald.
+    too_many: Zu viele Anfragen. Bitte versuche es später noch einmal.
+  notifications:
+    kinds:
+      group_enquiry:
+        title: Anfrage für private Tour von %{name}
+        body: Eine Gruppe von %{size} Fahrern möchte eine private Tour. Öffne die Anfragen, um zu antworten.
