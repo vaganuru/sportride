@@ -1,4 +1,4 @@
-# What do you ride? + free membership + CAPTCHA message
+# What do you ride? + free membership + CAPTCHA + enquiry date messages
 mr:
   bike:
     label: तुम्ही कोणती बाइक चालवता?
@@ -10,11 +10,18 @@ mr:
     attributes:
       user:
         bike_model: तुमची बाइक
+      group_enquiry:
+        preferred_date: राइडची तारीख
     errors:
       models:
         user:
           attributes:
             bike_model:
               unknown_bike: ओळखीची बाइक नाही. कंपनी आणि मॉडेल लिहा, उदा. Royal Enfield Classic 350 किंवा KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            preferred_date:
+              in_the_past: मागील तारीख असू शकत नाही
+              too_far: दोन वर्षांपेक्षा जास्त दूर आहे
   captcha:
     failed: कृपया सुरक्षा तपासणी पूर्ण करा आणि पुन्हा प्रयत्न करा.

@@ -21,6 +21,6 @@ class GroupEnquiriesController < ApplicationController
 
   private
     def enquiry_params
-      params.expect(group_enquiry: %i[name email phone group_size preferred_month route_idea region])
+      params.expect(group_enquiry: %i[name email phone group_size preferred_date route_idea region])
     end
 end

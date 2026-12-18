@@ -38,15 +38,21 @@ class HomeTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     post group_enquiries_path, params: { group_enquiry: { name: "Ravi", email: "ravi@example.com", phone: "+91 98765 43210",
-                                                          group_size: 8, preferred_month: "June 2027",
+                                                          group_size: 8, preferred_date: Date.current + 6.months,
                                                           route_idea: "Manali to Spiti", region: "india" } }
     assert_redirected_to root_path
     enquiry = GroupEnquiry.last
     assert_equal "+919876543210", enquiry.phone
     assert users(:organizer).notifications.exists?(kind: "group_enquiry")
 
+    assert_equal Date.current + 6.months, enquiry.preferred_date
+
     post group_enquiries_path, params: { group_enquiry: { name: "", email: "nope", group_size: 1 } }
     assert_response :unprocessable_entity
+
+    post group_enquiries_path, params: { group_enquiry: { name: "Ravi", email: "ravi@example.com", group_size: 6,
+                                                          preferred_date: Date.current - 1.day, region: "india" } }
+    assert_response :unprocessable_entity # a date in the past
 
     sign_in_as users(:organizer)
     get admin_group_enquiries_path

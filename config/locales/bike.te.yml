@@ -1,4 +1,4 @@
-# What do you ride? + free membership + CAPTCHA message
+# What do you ride? + free membership + CAPTCHA + enquiry date messages
 te:
   bike:
     label: మీరు ఏ బైక్ నడుపుతారు?
@@ -10,11 +10,18 @@ te:
     attributes:
       user:
         bike_model: మీ బైక్
+      group_enquiry:
+        preferred_date: రైడ్ తేదీ
     errors:
       models:
         user:
           attributes:
             bike_model:
               unknown_bike: మాకు తెలిసిన బైక్ కాదు. కంపెనీ, మోడల్‌తో రాయండి, ఉదా. Royal Enfield Classic 350 లేదా KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            preferred_date:
+              in_the_past: గతంలో ఉండకూడదు
+              too_far: రెండేళ్ల కంటే దూరంగా ఉంది
   captcha:
     failed: దయచేసి భద్రతా తనిఖీ పూర్తి చేసి మళ్ళీ ప్రయత్నించండి.

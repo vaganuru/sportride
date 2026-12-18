@@ -1,4 +1,4 @@
-# What do you ride? + free membership + CAPTCHA message
+# What do you ride? + free membership + CAPTCHA + enquiry date messages
 ta:
   bike:
     label: நீங்கள் எந்த பைக் ஓட்டுகிறீர்கள்?
@@ -10,11 +10,18 @@ ta:
     attributes:
       user:
         bike_model: உங்கள் பைக்
+      group_enquiry:
+        preferred_date: ரைடு தேதி
     errors:
       models:
         user:
           attributes:
             bike_model:
               unknown_bike: எங்களுக்குத் தெரிந்த பைக் அல்ல. நிறுவனம் மற்றும் மாடலுடன் எழுதுங்கள், உ.தா. Royal Enfield Classic 350 அல்லது KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            preferred_date:
+              in_the_past: கடந்த தேதியாக இருக்கக்கூடாது
+              too_far: இரண்டு ஆண்டுகளுக்கு மேல் தொலைவில் உள்ளது
   captcha:
     failed: பாதுகாப்புச் சரிபார்ப்பை முடித்து மீண்டும் முயலவும்.

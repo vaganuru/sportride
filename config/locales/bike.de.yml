@@ -1,4 +1,4 @@
-# What do you ride? + free membership + CAPTCHA message
+# What do you ride? + free membership + CAPTCHA + enquiry date messages
 de:
   bike:
     label: Was fährst du?
@@ -10,11 +10,18 @@ de:
     attributes:
       user:
         bike_model: Dein Motorrad
+      group_enquiry:
+        preferred_date: Wunschtermin
     errors:
       models:
         user:
           attributes:
             bike_model:
               unknown_bike: ist kein Motorrad, das wir kennen. Gib Marke und Modell an, z. B. Royal Enfield Classic 350 oder KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            preferred_date:
+              in_the_past: darf nicht in der Vergangenheit liegen
+              too_far: liegt mehr als zwei Jahre in der Zukunft
   captcha:
     failed: Bitte schließe die Sicherheitsprüfung ab und versuche es erneut.

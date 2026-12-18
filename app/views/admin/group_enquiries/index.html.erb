@@ -24,7 +24,8 @@
             <p class="text-sm text-gray-700">
               <%= mail_to enquiry.email, enquiry.email, class: "underline" %>
               <% if enquiry.phone.present? %> · <%= phone_to enquiry.phone, enquiry.phone, class: "underline" %><% end %>
-              <% if enquiry.preferred_month.present? %> · When: <%= enquiry.preferred_month %><% end %>
+              <% if enquiry.preferred_date %> · When: <%= l(enquiry.preferred_date, format: :long) %>
+              <% elsif enquiry.preferred_month.present? %> · When: <%= enquiry.preferred_month %><% end %>
             </p>
             <% if enquiry.route_idea.present? %>
               <p class="mt-2 whitespace-pre-line text-gray-800"><%= enquiry.route_idea %></p>

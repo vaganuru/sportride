@@ -24,8 +24,8 @@
         <%= form.number_field :group_size, min: 2, max: 60, required: true, class: "input" %>
       </div>
       <div>
-        <%= form.label :preferred_month, t("group_enquiries.when"), class: "label" %>
-        <%= form.text_field :preferred_month, placeholder: t("group_enquiries.when_placeholder"), class: "input" %>
+        <%= form.label :preferred_date, t("group_enquiries.when"), class: "label" %>
+        <%= form.date_field :preferred_date, min: Date.current, max: 2.years.from_now.to_date, class: "input" %>
       </div>
       <div>
         <%= form.label :region, t("layout.region"), class: "label" %>

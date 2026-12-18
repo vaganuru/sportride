@@ -1,4 +1,4 @@
-# What do you ride? + free membership + CAPTCHA message
+# What do you ride? + free membership + CAPTCHA + enquiry date messages
 es:
   bike:
     label: ¿Qué moto llevas?
@@ -10,11 +10,18 @@ es:
     attributes:
       user:
         bike_model: Tu moto
+      group_enquiry:
+        preferred_date: Fecha de la ruta
     errors:
       models:
         user:
           attributes:
             bike_model:
               unknown_bike: no es una moto que reconozcamos. Escribe marca y modelo, p. ej. Royal Enfield Classic 350 o KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            preferred_date:
+              in_the_past: no puede estar en el pasado
+              too_far: está a más de dos años
   captcha:
     failed: Completa la verificación de seguridad e inténtalo de nuevo.

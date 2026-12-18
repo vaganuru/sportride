@@ -1,4 +1,4 @@
-# What do you ride? + free membership + CAPTCHA message
+# What do you ride? + free membership + CAPTCHA + enquiry date messages
 en:
   bike:
     label: What do you ride?
@@ -10,11 +10,18 @@ en:
     attributes:
       user:
         bike_model: Your bike
+      group_enquiry:
+        preferred_date: Date to ride
     errors:
       models:
         user:
           attributes:
             bike_model:
               unknown_bike: isn't a bike we recognise. Start with the make and model, e.g. Royal Enfield Classic 350 or KTM 390 Duke.
+        group_enquiry:
+          attributes:
+            preferred_date:
+              in_the_past: can't be in the past
+              too_far: is more than two years away
   captcha:
     failed: Please complete the security check and try again.
