@@ -46,6 +46,7 @@ Rails.application.routes.draw do
         end
       end
       resources :check_ins, only: %i[index update]
+      resource :emergency_sheet, only: :show
       resource :reminder, only: :create
     end
     resources :reminders, only: :create

@@ -1,0 +1,37 @@
+# Emergency and medical details (generated)
+it:
+  medical:
+    heading: Dati di emergenza e sanitari
+    intro: Servono prima del giro. Se succede qualcosa, il capogita li usa per farti avere subito l'aiuto giusto.
+    contact_heading: Contatto di emergenza
+    contact_hint: 'Qualcuno che risponda al telefono mentre sei in giro: non qualcuno che viaggia con te, e non il tuo numero.'
+    relation: Rapporto
+    health_heading: Salute
+    allergies: Allergie (facoltativo)
+    allergies_placeholder: es. Penicillina, punture d'ape, arachidi
+    conditions: Patologie e farmaci abituali (facoltativo)
+    conditions_placeholder: es. Asma, usa un inalatore. Diabete, prende insulina.
+    consent: Accetto che ThumpNation e gli organizzatori dei miei giri usino il mio gruppo sanguigno e i miei dati sanitari solo per aiutarmi in un'emergenza durante un giro. Posso modificarli o cancellarli qui in qualsiasi momento.
+    who_sees: Solo tu e gli organizzatori ThumpNation vedete questi dati. Gli altri motociclisti mai.
+    before_booking_heading: Prima aggiungi i dati di emergenza
+    before_booking: Prima di richiedere un posto, aggiungi il tuo gruppo sanguigno e un contatto di emergenza raggiungibile durante il giro. Ci vuole un minuto.
+    add_now: Aggiungi i dati di emergenza
+    signup_note: Prima del tuo primo giro ti chiederemo gruppo sanguigno e un contatto di emergenza.
+  activerecord:
+    attributes:
+      user:
+        medical_consent: Consenso
+        blood_group: Gruppo sanguigno
+        allergies: Allergie
+        medical_conditions: Patologie e farmaci
+        emergency_contact_relation: Rapporto
+    errors:
+      models:
+        user:
+          attributes:
+            medical_consent:
+              required_for_medical: 'è necessario per salvare i dati sanitari: spunta la casella'
+            emergency_contact_phone:
+              own_number: deve essere il numero di un'altra persona, non il tuo
+        ride_request:
+          emergency_details_missing: Aggiungi gruppo sanguigno e contatto di emergenza nel tuo profilo prima di richiedere un posto.

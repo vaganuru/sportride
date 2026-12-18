@@ -49,6 +49,17 @@ class User < ApplicationRecord
   validates :phone, presence: { message: "is needed for WhatsApp or SMS updates" }, unless: -> { phone_channel == "none" }
   validates :emergency_contact_name, length: { maximum: 80 }
 
+  # Emergency medical details (blood group, allergies, conditions and medicines).
+  BLOOD_GROUPS = %w[A+ A- B+ B- AB+ AB- O+ O- unknown].freeze
+  attribute :medical_consent, :boolean
+  validates :blood_group, inclusion: { in: BLOOD_GROUPS }, allow_blank: true, if: -> { has_attribute?(:blood_group) }
+  validates :allergies, length: { maximum: 300 }, if: -> { has_attribute?(:allergies) }
+  validates :medical_conditions, length: { maximum: 1000 }, if: -> { has_attribute?(:medical_conditions) }
+  before_validation :record_medical_consent, if: -> { has_attribute?(:medical_consent_at) }
+  validate :medical_details_need_consent, if: -> { has_attribute?(:medical_consent_at) }
+  validates :emergency_contact_relation, length: { maximum: 40 }, if: -> { has_attribute?(:emergency_contact_relation) }
+  validate :emergency_contact_is_someone_else
+
   before_validation :record_consent, on: :create
   validate :consent_given, on: :create
 
@@ -57,6 +68,14 @@ class User < ApplicationRecord
     term = "%#{sanitize_sql_like(q.to_s.strip.downcase)}%"
     where("LOWER(name) LIKE :t OR LOWER(email_address) LIKE :t", t: term)
   }
+
+  # Enough to ride: blood group (or "don't know"), an emergency contact, and consent to use them.
+  def emergency_ready?
+    return true unless has_attribute?(:blood_group)
+
+    blood_group.present? && emergency_contact_name.present? && emergency_contact_phone.present? &&
+      emergency_contact_relation.present? && medical_consent_at.present?
+  end
 
   def first_name
     name.to_s.split.first
@@ -92,6 +111,29 @@ class User < ApplicationRecord
     def bike_model_is_recognised
       errors.add(:bike_model, :unknown_bike) if @bike_model_unknown
     end
+    # Ticking the box records consent; unticking it clears the medical details.
+    def record_medical_consent
+      return if medical_consent.nil?
+
+      if medical_consent
+        self.medical_consent_at ||= Time.current
+      else
+        self.medical_consent_at = nil
+        self.blood_group = self.allergies = self.medical_conditions = nil
+      end
+    end
+
+    def emergency_contact_is_someone_else
+      return if emergency_contact_phone.blank? || phone.blank?
+
+      errors.add(:emergency_contact_phone, :own_number) if emergency_contact_phone == phone
+    end
+
+    def medical_details_need_consent
+      given = blood_group.present? || allergies.present? || medical_conditions.present?
+      errors.add(:medical_consent, :required_for_medical) if given && medical_consent_at.blank?
+    end
+
     def record_consent
       self.consented_at ||= Time.current if consent
     end

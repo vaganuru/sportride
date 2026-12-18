@@ -40,6 +40,7 @@
       <p class="mt-1 text-sm italic text-gray-600">“<%= ride_request.notes %>”</p>
     <% end %>
     <% if ride_request.status.in?(%w[pending confirmed]) %>
+      <%= render "admin/medical_line", rider: ride_request.user %>
       <p class="mt-1 text-sm">
         Insurance:
         <% if ride_request.insurance_ready? %>

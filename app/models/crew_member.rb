@@ -2,7 +2,7 @@
 # others join from the invite link and answer the joining questions once.
 class CrewMember < ApplicationRecord
   ROLES = %w[lead member].freeze
-  BLOOD_GROUPS = %w[A+ A- B+ B- AB+ AB- O+ O- unknown].freeze
+  BLOOD_GROUPS = User::BLOOD_GROUPS
 
   belongs_to :group_enquiry
   belongs_to :user
@@ -49,6 +49,7 @@ class CrewMember < ApplicationRecord
     self.experience ||= user.experience_level
     self.emergency_name ||= user.emergency_contact_name.presence
     self.emergency_phone ||= user.emergency_contact_phone.presence
+    self.blood_group ||= user.blood_group.presence if user.has_attribute?(:blood_group)
     self
   end
 

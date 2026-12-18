@@ -13,6 +13,7 @@
     <span class="badge <%= checked == @ride_requests.size && checked.positive? ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800' %>">
       <%= checked %> of <%= @ride_requests.size %> checked in
     </span>
+    <%= link_to "Emergency sheet", admin_ride_emergency_sheet_path(@ride), class: "btn-secondary text-sm" %>
     <%= button_to "Send reminder now", admin_ride_reminder_path(@ride), class: "btn-secondary text-sm",
           disabled: @ride_requests.empty?,
           form: { data: { turbo_confirm: "Send a reminder to all #{@ride_requests.size} confirmed riders?" } } %>
@@ -45,12 +46,13 @@
           </p>
           <p class="text-sm">
             <% if rider.emergency_contact_phone.present? %>
-              🆘 Emergency: <%= rider.emergency_contact_name.presence || "contact" %>,
+              🆘 Emergency: <%= rider.emergency_contact_name.presence || "contact" %><% if rider.emergency_contact_relation.present? %> (<%= rider.emergency_contact_relation %>)<% end %>,
               <%= phone_to rider.emergency_contact_phone, rider.emergency_contact_phone, class: "font-medium text-red-700 underline" %>
             <% else %>
               <span class="font-medium text-red-700">No emergency contact — ask before the ride starts</span>
             <% end %>
           </p>
+          <%= render "admin/medical_line", rider: rider %>
         </div>
         <%= button_to admin_ride_check_in_path(@ride, ride_request), method: :patch,
               class: ride_request.checked_in? ? "btn-secondary" : "btn-primary" do %>

@@ -1,0 +1,37 @@
+# Emergency and medical details (generated)
+en:
+  medical:
+    heading: Emergency and medical details
+    intro: Needed before you ride. If something happens on a ride, the ride leader uses these to get you the right help fast.
+    contact_heading: Emergency contact
+    contact_hint: 'Someone who will answer calls while you''re riding: not someone riding with you, and not your own number.'
+    relation: Relationship
+    health_heading: Medical
+    allergies: Allergies (optional)
+    allergies_placeholder: e.g. Penicillin, bee stings, peanuts
+    conditions: Conditions and regular medicines (optional)
+    conditions_placeholder: e.g. Asthma, uses an inhaler. Diabetic, takes insulin.
+    consent: I agree that ThumpNation and my ride organizers may use my blood group and medical details only to help me in an emergency on a ride. I can change or remove them here at any time.
+    who_sees: Only you and ThumpNation ride organizers see these details. Other riders never do.
+    before_booking_heading: Add your emergency details first
+    before_booking: Before requesting a place, add your blood group and an emergency contact who will answer calls during the ride. It takes a minute.
+    add_now: Add emergency details
+    signup_note: Before your first ride, we'll ask for your blood group and an emergency contact.
+  activerecord:
+    attributes:
+      user:
+        medical_consent: Consent
+        blood_group: Blood group
+        allergies: Allergies
+        medical_conditions: Conditions and medicines
+        emergency_contact_relation: Relationship
+    errors:
+      models:
+        user:
+          attributes:
+            medical_consent:
+              required_for_medical: 'is needed to save medical details: tick the box'
+            emergency_contact_phone:
+              own_number: must be someone else's number, not yours
+        ride_request:
+          emergency_details_missing: Add your blood group and emergency contact in your profile before requesting a place.

@@ -1,0 +1,37 @@
+# Emergency and medical details (generated)
+fr:
+  medical:
+    heading: Urgence et informations médicales
+    intro: Nécessaires avant de rouler. En cas de problème pendant une balade, le chef de groupe s'en sert pour t'obtenir vite la bonne aide.
+    contact_heading: Contact d'urgence
+    contact_hint: 'Quelqu''un qui répondra au téléphone pendant ta balade : pas quelqu''un qui roule avec toi, et pas ton propre numéro.'
+    relation: Lien
+    health_heading: Santé
+    allergies: Allergies (facultatif)
+    allergies_placeholder: p. ex. Pénicilline, piqûres d'abeille, arachides
+    conditions: Maladies et traitements réguliers (facultatif)
+    conditions_placeholder: p. ex. Asthme, utilise un inhalateur. Diabète, prend de l'insuline.
+    consent: J'accepte que ThumpNation et les organisateurs de mes balades utilisent mon groupe sanguin et mes informations médicales uniquement pour m'aider en cas d'urgence pendant une balade. Je peux les modifier ou les supprimer ici à tout moment.
+    who_sees: Seuls toi et les organisateurs ThumpNation voient ces informations. Les autres motards jamais.
+    before_booking_heading: Ajoute d'abord tes informations d'urgence
+    before_booking: Avant de demander une place, ajoute ton groupe sanguin et un contact d'urgence joignable pendant la balade. Ça prend une minute.
+    add_now: Ajouter mes informations d'urgence
+    signup_note: Avant ta première balade, nous te demanderons ton groupe sanguin et un contact d'urgence.
+  activerecord:
+    attributes:
+      user:
+        medical_consent: Consentement
+        blood_group: Groupe sanguin
+        allergies: Allergies
+        medical_conditions: Maladies et traitements
+        emergency_contact_relation: Lien
+    errors:
+      models:
+        user:
+          attributes:
+            medical_consent:
+              required_for_medical: 'est nécessaire pour enregistrer les informations médicales : coche la case'
+            emergency_contact_phone:
+              own_number: doit être le numéro de quelqu'un d'autre, pas le tien
+        ride_request:
+          emergency_details_missing: Ajoute ton groupe sanguin et un contact d'urgence dans ton profil avant de demander une place.

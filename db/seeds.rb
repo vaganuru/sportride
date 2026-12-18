@@ -31,7 +31,9 @@ RideRequest.suppressing_turbo_broadcasts do
       [ "Robin Testrider", "robin@sportride.test", "beginner", "Naked" ]
     ].map do |name, email, level, bike|
       User.create!(name: name, email_address: email, password: password,
-                   experience_level: level, preferred_bike_type: bike, consent: true)
+                   experience_level: level, preferred_bike_type: bike, consent: true,
+                   blood_group: "O+", medical_consent: true, emergency_contact_name: "Sample Contact",
+                   emergency_contact_relation: "Sibling", emergency_contact_phone: "+919800000000")
     end
 
     bikes = [

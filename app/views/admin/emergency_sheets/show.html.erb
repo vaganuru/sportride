@@ -1,0 +1,79 @@
+<% content_for :title, "Emergency sheet · #{@ride.title}" %>
+<div class="print:hidden"><%= render "admin/nav" %></div>
+
+<div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <%= link_to "← Ride day", admin_ride_check_ins_path(@ride), class: "text-sm text-gray-600 hover:text-gray-900 print:hidden" %>
+    <h1 class="text-3xl font-extrabold">Emergency sheet: <%= @ride.title %></h1>
+    <p class="text-gray-600"><%= ride_time(@ride.starts_at) %> · <%= @ride.origin %> → <%= @ride.destination %> · <%= @ride_requests.size %> confirmed riders</p>
+  </div>
+  <button type="button" class="btn-primary print:hidden" data-controller="print" data-action="print#print">Print</button>
+</div>
+
+<p class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-900">
+  Confidential medical details, shared by riders for emergencies only. Give one copy to the ride leader and one to the
+  support vehicle, and destroy the paper after the ride.
+</p>
+
+<% if @ride_requests.any? %>
+  <div class="overflow-x-auto rounded-xl bg-white ring-1 ring-gray-200">
+    <table class="min-w-full divide-y divide-gray-200 text-sm">
+      <thead class="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-500">
+        <tr>
+          <th class="px-3 py-2">Rider</th>
+          <th class="px-3 py-2">Blood group</th>
+          <th class="px-3 py-2">Allergies, conditions, medicines</th>
+          <th class="px-3 py-2">Emergency contact</th>
+          <th class="px-3 py-2">Insurance</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100 align-top">
+        <% @ride_requests.each do |ride_request| %>
+          <% rider = ride_request.user %>
+          <tr class="break-inside-avoid">
+            <td class="px-3 py-2">
+              <p class="font-semibold"><%= rider.name %></p>
+              <p class="text-xs text-gray-600"><%= rider.phone.presence || "no phone" %> · <%= ride_request.rental? ? "Rental: #{ride_request.rental_bike&.label}" : (rider.bike_model.presence || "own bike") %></p>
+            </td>
+            <td class="px-3 py-2 text-lg font-extrabold <%= 'text-red-700' if rider.blood_group.blank? %>">
+              <%= rider.blood_group.presence ? (rider.blood_group == "unknown" ? "?" : rider.blood_group) : "missing" %>
+            </td>
+            <td class="px-3 py-2">
+              <% if rider.allergies.present? %><p><strong>Allergies:</strong> <%= rider.allergies %></p><% end %>
+              <% if rider.medical_conditions.present? %><p class="whitespace-pre-line"><%= rider.medical_conditions %></p><% end %>
+              <% if rider.allergies.blank? && rider.medical_conditions.blank? %><span class="text-gray-500">None given</span><% end %>
+            </td>
+            <td class="px-3 py-2">
+              <% if rider.emergency_contact_phone.present? %>
+                <p class="font-semibold"><%= rider.emergency_contact_name %><% if rider.emergency_contact_relation.present? %> (<%= rider.emergency_contact_relation %>)<% end %></p>
+                <p><%= phone_to rider.emergency_contact_phone, rider.emergency_contact_phone, class: "underline" %></p>
+              <% else %>
+                <span class="font-semibold text-red-700">missing</span>
+              <% end %>
+            </td>
+            <td class="px-3 py-2">
+              <% if ride_request.insurance_ready? %>
+                <%= @ride.insurance_included? ? "Group cover, nominee:" : "Own policy:" %> <%= ride_request.insurance_summary %>
+              <% else %>
+                <span class="text-amber-700">not added</span>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p class="card text-gray-600">No confirmed riders yet.</p>
+<% end %>
+
+<% if @help.any? %>
+  <section class="mt-6 break-inside-avoid">
+    <h2 class="text-lg font-bold">Medical help near the route</h2>
+    <ul class="mt-2 space-y-1 text-sm">
+      <% @help.each do |partner, km| %>
+        <li><strong><%= partner.name %></strong>, <%= partner.place %> · about <%= km.round %> km from the route<% if partner.hours.present? %> · <%= partner.hours %><% end %><% if partner.phone.present? %> · <%= partner.phone %><% end %></li>
+      <% end %>
+    </ul>
+  </section>
+<% end %>

@@ -94,6 +94,12 @@
       </div>
     <% elsif !@ride.bookable? %>
       <div class="card text-gray-700"><%= t("rides.show.not_open") %></div>
+    <% elsif authenticated? && !Current.user.emergency_ready? %>
+      <div class="card ring-2 ring-red-200">
+        <h2 class="font-bold"><%= t("medical.before_booking_heading") %></h2>
+        <p class="mt-2 text-sm text-gray-700"><%= t("medical.before_booking") %></p>
+        <%= link_to t("medical.add_now"), edit_profile_path(return_to: ride_path(@ride), anchor: "emergency"), class: "btn-primary mt-4" %>
+      </div>
     <% elsif authenticated? %>
       <%= tag.div class: "card", data: {
             controller: "react",

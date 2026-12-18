@@ -1,0 +1,37 @@
+# Emergency and medical details (generated)
+de:
+  medical:
+    heading: Notfall- und Gesundheitsangaben
+    intro: Vor der Tour nötig. Passiert unterwegs etwas, bekommst du damit schnell die richtige Hilfe.
+    contact_heading: Notfallkontakt
+    contact_hint: 'Jemand, der während deiner Tour ans Telefon geht: nicht jemand, der mitfährt, und nicht deine eigene Nummer.'
+    relation: Beziehung
+    health_heading: Gesundheit
+    allergies: Allergien (optional)
+    allergies_placeholder: z. B. Penicillin, Bienenstiche, Erdnüsse
+    conditions: Erkrankungen und regelmäßige Medikamente (optional)
+    conditions_placeholder: z. B. Asthma, nutzt ein Spray. Diabetes, spritzt Insulin.
+    consent: Ich bin einverstanden, dass ThumpNation und meine Tour-Organisatoren meine Blutgruppe und Gesundheitsangaben nur nutzen, um mir in einem Notfall auf einer Tour zu helfen. Ich kann sie hier jederzeit ändern oder löschen.
+    who_sees: Nur du und die ThumpNation-Organisatoren sehen diese Angaben. Andere Fahrer nie.
+    before_booking_heading: Zuerst Notfallangaben ergänzen
+    before_booking: Bevor du einen Platz anfragst, trag deine Blutgruppe und einen Notfallkontakt ein, der während der Tour erreichbar ist. Dauert eine Minute.
+    add_now: Notfallangaben ergänzen
+    signup_note: Vor deiner ersten Tour fragen wir nach deiner Blutgruppe und einem Notfallkontakt.
+  activerecord:
+    attributes:
+      user:
+        medical_consent: Einverständnis
+        blood_group: Blutgruppe
+        allergies: Allergien
+        medical_conditions: Erkrankungen und Medikamente
+        emergency_contact_relation: Beziehung
+    errors:
+      models:
+        user:
+          attributes:
+            medical_consent:
+              required_for_medical: 'ist nötig, um Gesundheitsangaben zu speichern: bitte ankreuzen'
+            emergency_contact_phone:
+              own_number: muss die Nummer einer anderen Person sein, nicht deine
+        ride_request:
+          emergency_details_missing: Trag in deinem Profil Blutgruppe und Notfallkontakt ein, bevor du einen Platz anfragst.

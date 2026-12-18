@@ -1,0 +1,37 @@
+# Emergency and medical details (generated)
+mr:
+  medical:
+    heading: आपत्कालीन आणि वैद्यकीय माहिती
+    intro: राइडपूर्वी आवश्यक. राइडवर काही झाल्यास राइड लीडर याच्या आधारे तुम्हाला लवकर योग्य मदत मिळवून देतात.
+    contact_heading: आपत्कालीन संपर्क
+    contact_hint: 'तुम्ही राइड करत असताना फोन उचलणारी व्यक्ती: तुमच्यासोबत राइड करणारी नाही, आणि तुमचा स्वतःचा नंबर नाही.'
+    relation: नाते
+    health_heading: वैद्यकीय
+    allergies: ॲलर्जी (ऐच्छिक)
+    allergies_placeholder: उदा. पेनिसिलिन, मधमाशीचा डंख, शेंगदाणे
+    conditions: आजार आणि नियमित औषधे (ऐच्छिक)
+    conditions_placeholder: उदा. दमा, इनहेलर वापरतात. मधुमेह, इन्सुलिन घेतात.
+    consent: राइडवर आपत्कालीन परिस्थितीत मला मदत करण्यासाठीच ThumpNation आणि माझे राइड आयोजक माझा रक्तगट आणि वैद्यकीय माहिती वापरतील याला मी संमती देतो/देते. मी ही माहिती इथे कधीही बदलू किंवा काढू शकतो/शकते.
+    who_sees: ही माहिती फक्त तुम्ही आणि ThumpNation राइड आयोजक पाहतात. इतर रायडर्स कधीच पाहत नाहीत.
+    before_booking_heading: आधी तुमची आपत्कालीन माहिती जोडा
+    before_booking: जागेची विनंती करण्यापूर्वी तुमचा रक्तगट आणि राइडदरम्यान फोन उचलणारा आपत्कालीन संपर्क जोडा. एक मिनिट लागेल.
+    add_now: आपत्कालीन माहिती जोडा
+    signup_note: तुमच्या पहिल्या राइडपूर्वी आम्ही तुमचा रक्तगट आणि एक आपत्कालीन संपर्क विचारू.
+  activerecord:
+    attributes:
+      user:
+        medical_consent: संमती
+        blood_group: रक्तगट
+        allergies: ॲलर्जी
+        medical_conditions: आजार आणि औषधे
+        emergency_contact_relation: नाते
+    errors:
+      models:
+        user:
+          attributes:
+            medical_consent:
+              required_for_medical: 'वैद्यकीय माहिती सेव्ह करण्यासाठी आवश्यक: बॉक्सवर टिक करा'
+            emergency_contact_phone:
+              own_number: दुसऱ्या कोणाचा नंबर असावा, तुमचा नाही
+        ride_request:
+          emergency_details_missing: जागेची विनंती करण्यापूर्वी तुमच्या प्रोफाइलमध्ये रक्तगट आणि आपत्कालीन संपर्क जोडा.

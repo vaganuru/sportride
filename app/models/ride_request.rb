@@ -44,6 +44,7 @@ class RideRequest < ApplicationRecord
   validate :gear_items_are_gear
   validate :ride_is_bookable, on: :create
   validate :crew_only_for_private_rides, on: :create
+  validate :rider_has_emergency_details, on: :create
   validate :stock_is_available, on: :create
 
   before_validation :clear_rental_bike_for_own_bike
@@ -279,6 +280,10 @@ class RideRequest < ApplicationRecord
 
     def ride_postponed_after_booking?
       ride.postponed_at.present? && requested_at.present? && requested_at < ride.postponed_at
+    end
+
+    def rider_has_emergency_details
+      errors.add(:base, :emergency_details_missing) if user && !user.emergency_ready?
     end
 
     def crew_only_for_private_rides

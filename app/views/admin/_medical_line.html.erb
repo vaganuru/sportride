@@ -1,0 +1,8 @@
+<%# Blood group and medical notes for organizers. locals: rider %>
+<p class="text-sm">
+  🩸 Blood group: <strong><%= rider.blood_group.presence ? (rider.blood_group == "unknown" ? "not known" : rider.blood_group) : "not given" %></strong>
+  <% if rider.allergies.present? %> · <span class="font-medium text-red-700">Allergies: <%= rider.allergies %></span><% end %>
+</p>
+<% if rider.medical_conditions.present? %>
+  <p class="text-sm text-red-800">⚕️ <%= rider.medical_conditions %></p>
+<% end %>

@@ -1,0 +1,37 @@
+# Emergency and medical details (generated)
+es:
+  medical:
+    heading: Datos de emergencia y médicos
+    intro: Necesarios antes de rodar. Si pasa algo en una ruta, el líder los usa para conseguirte rápido la ayuda adecuada.
+    contact_heading: Contacto de emergencia
+    contact_hint: 'Alguien que conteste al teléfono mientras ruedas: no alguien que vaya contigo, ni tu propio número.'
+    relation: Relación
+    health_heading: Salud
+    allergies: Alergias (opcional)
+    allergies_placeholder: p. ej. Penicilina, picaduras de abeja, cacahuetes
+    conditions: Enfermedades y medicación habitual (opcional)
+    conditions_placeholder: p. ej. Asma, usa inhalador. Diabetes, se pone insulina.
+    consent: Acepto que ThumpNation y los organizadores de mis rutas usen mi grupo sanguíneo y mis datos médicos solo para ayudarme en una emergencia durante una ruta. Puedo cambiarlos o borrarlos aquí cuando quiera.
+    who_sees: Solo tú y los organizadores de ThumpNation veis estos datos. Los demás moteros nunca.
+    before_booking_heading: Añade primero tus datos de emergencia
+    before_booking: Antes de pedir plaza, añade tu grupo sanguíneo y un contacto de emergencia que conteste durante la ruta. Te lleva un minuto.
+    add_now: Añadir datos de emergencia
+    signup_note: Antes de tu primera ruta te pediremos tu grupo sanguíneo y un contacto de emergencia.
+  activerecord:
+    attributes:
+      user:
+        medical_consent: Consentimiento
+        blood_group: Grupo sanguíneo
+        allergies: Alergias
+        medical_conditions: Enfermedades y medicación
+        emergency_contact_relation: Relación
+    errors:
+      models:
+        user:
+          attributes:
+            medical_consent:
+              required_for_medical: 'es necesario para guardar datos médicos: marca la casilla'
+            emergency_contact_phone:
+              own_number: debe ser el número de otra persona, no el tuyo
+        ride_request:
+          emergency_details_missing: Añade tu grupo sanguíneo y un contacto de emergencia en tu perfil antes de pedir plaza.
