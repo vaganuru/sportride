@@ -1,20 +1,46 @@
 <% content_for :title, "#{t('rides.index.title')} · ThumpNation" %>
-<% filters = { season: @season, region: @region, lat: @near&.first, lng: @near&.last }.compact %>
+<% filters = { season: @season, region: @region, lat: @near&.first, lng: @near&.last,
+                acc: (@near_accuracy if @near), place: (@near_place if @near) }.compact %>
 
 <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
   <div>
     <h1 class="text-3xl font-extrabold tracking-tight"><%= t("rides.index.heading") %></h1>
     <p class="mt-1 text-gray-600"><%= t("rides.index.intro") %></p>
   </div>
-  <div data-controller="nearby" class="flex flex-col items-end gap-1">
+  <div data-controller="nearby" class="flex w-full max-w-sm flex-col items-stretch gap-2 sm:w-auto sm:items-end"
+       data-nearby-place-value="<%= @near_place %>"
+       data-nearby-located-value="<%= @near.present? %>"
+       data-nearby-finding-text-value="<%= t('nearby.finding') %>"
+       data-nearby-blocked-text-value="<%= t('nearby.blocked') %>"
+       data-nearby-unavailable-text-value="<%= t('nearby.unavailable') %>"
+       data-nearby-unsupported-text-value="<%= t('nearby.unsupported') %>"
+       data-nearby-not-found-text-value="<%= t('nearby.not_found') %>">
     <% if @near %>
-      <%= link_to t("rides.index.clear_location"), rides_path(filters.except(:lat, :lng)), class: "btn-secondary text-sm" %>
+      <p class="text-sm font-semibold text-gray-900 sm:text-right" role="status">
+        📍 <%= t("nearby.sorted_from") %>
+        <span data-nearby-target="place"><%= @near_place || t("nearby.your_location") %></span>
+      </p>
+      <% if @near_accuracy %>
+        <p class="text-xs text-gray-600 sm:text-right"><%= t("nearby.accuracy", distance: rough_distance(@near_accuracy)) %></p>
+        <% if @near_accuracy > 3000 %>
+          <p class="rounded-md bg-amber-50 px-2 py-1 text-xs text-amber-900 sm:text-right"><%= t("nearby.rough") %></p>
+        <% end %>
+      <% end %>
+      <%= link_to t("rides.index.clear_location"), rides_path(filters.except(:lat, :lng, :acc, :place)), class: "btn-secondary self-start text-sm sm:self-end" %>
     <% else %>
-      <button type="button" class="btn-primary text-sm" data-action="nearby#locate" data-nearby-target="button">
+      <button type="button" class="btn-primary text-sm sm:self-end" data-action="nearby#locate" data-nearby-target="button">
         📍 <%= t("rides.index.near_me") %>
       </button>
+      <span class="text-xs text-gray-500 sm:text-right"><%= t("rides.index.location_note") %></span>
     <% end %>
-    <span class="text-xs text-gray-500" data-nearby-target="status"><%= t("rides.index.location_note") %></span>
+    <form class="flex gap-2" data-action="submit->nearby#search" role="search">
+      <label for="near-place" class="sr-only"><%= @near ? t("nearby.wrong_place") : t("nearby.or_type") %></label>
+      <input id="near-place" type="search" autocomplete="address-level2" maxlength="80" data-nearby-target="query"
+             placeholder="<%= @near ? t('nearby.wrong_place') : t('nearby.or_type') %>"
+             class="input !mt-0 min-w-0 flex-1 text-sm sm:w-60">
+      <button type="submit" class="btn-secondary text-sm"><%= t("nearby.search") %></button>
+    </form>
+    <p class="text-xs font-medium text-red-700 sm:text-right" data-nearby-target="status" role="alert"></p>
   </div>
 </div>
 
@@ -31,7 +57,8 @@
 </div>
 
 <div class="mb-8">
-  <%= render "shared/map", rides: @rides, css: "h-72 sm:h-96", label: t("rides.index.map_label") %>
+  <%= render "shared/map", rides: @rides, css: "h-72 sm:h-96", label: t("rides.index.map_label"),
+           you: @near, you_label: t("nearby.you_are_here") %>
 </div>
 
 <% if @rides.any? %>

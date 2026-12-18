@@ -1,0 +1,16 @@
+# Rides near me (location sorting)
+de:
+  nearby:
+    finding: Dein Standort wird ermittelt…
+    blocked: Der Standort ist für diese Seite blockiert. Erlaube ihn in den Website-Einstellungen deines Browsers oder gib unten einen Ort ein.
+    unavailable: Dein Standort war nicht verfügbar. Gib stattdessen unten einen Ort oder eine PLZ ein.
+    unsupported: Dein Browser kann keinen Standort teilen. Gib stattdessen unten einen Ort oder eine PLZ ein.
+    not_found: Diesen Ort haben wir nicht gefunden. Versuch einen Ort in der Nähe oder eine PLZ.
+    sorted_from: Sortiert nach Entfernung von
+    your_location: deinem Standort
+    accuracy: Genau auf etwa %{distance}
+    rough: Dein Gerät hat nur einen ungefähren Standort geliefert. Für ein besseres Ergebnis gib deinen Ort oder deine PLZ ein.
+    wrong_place: Falscher Ort? Ort oder PLZ eingeben
+    or_type: Oder Ort oder PLZ eingeben
+    search: Suchen
+    you_are_here: Du bist hier

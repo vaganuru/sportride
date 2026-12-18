@@ -1,0 +1,16 @@
+# Rides near me (location sorting)
+es:
+  nearby:
+    finding: Buscando tu ubicación…
+    blocked: La ubicación está bloqueada para este sitio. Permítela en los ajustes del navegador o escribe una ciudad abajo.
+    unavailable: No se pudo obtener tu ubicación. Escribe una ciudad o código postal abajo.
+    unsupported: Tu navegador no puede compartir la ubicación. Escribe una ciudad o código postal abajo.
+    not_found: No encontramos ese lugar. Prueba con una ciudad cercana o un código postal.
+    sorted_from: Ordenadas por distancia desde
+    your_location: tu ubicación
+    accuracy: Precisión de unos %{distance}
+    rough: Tu dispositivo solo dio una ubicación aproximada. Para un mejor resultado, escribe tu ciudad o código postal.
+    wrong_place: ¿Lugar equivocado? Escribe ciudad o código postal
+    or_type: O escribe una ciudad o código postal
+    search: Buscar
+    you_are_here: Estás aquí

@@ -1,0 +1,16 @@
+# Rides near me (location sorting)
+it:
+  nearby:
+    finding: Ricerca della tua posizione…
+    blocked: La posizione è bloccata per questo sito. Consentila nelle impostazioni del browser o inserisci una città qui sotto.
+    unavailable: Posizione non disponibile. Inserisci invece una città o un CAP qui sotto.
+    unsupported: Il tuo browser non può condividere la posizione. Inserisci invece una città o un CAP qui sotto.
+    not_found: Non abbiamo trovato quel luogo. Prova una città vicina o un CAP.
+    sorted_from: Ordinati per distanza da
+    your_location: la tua posizione
+    accuracy: Precisione circa %{distance}
+    rough: Il dispositivo ha fornito solo una posizione approssimativa. Per un risultato migliore inserisci città o CAP.
+    wrong_place: Luogo sbagliato? Inserisci città o CAP
+    or_type: Oppure inserisci città o CAP
+    search: Cerca
+    you_are_here: Sei qui

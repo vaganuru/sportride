@@ -5,7 +5,7 @@ import { L, COLORS, createMap, pointMarker, ridePopup } from "../maps/leaflet_se
 //   rides:  [{ id, title, url, when, price, status, start:[lat,lng], finish:[lat,lng]|null, route:[[lat,lng],...] }]
 //   detail: true → one ride: draw start, finish and route line; false → start markers for many rides.
 export default class extends Controller {
-  static values = { rides: Array, detail: Boolean }
+  static values = { rides: Array, detail: Boolean, you: Array, youLabel: String }
 
   connect() {
     this.map = createMap(this.element)
@@ -29,6 +29,14 @@ export default class extends Controller {
         bounds.extend(ride.finish)
       }
     })
+
+    // "You are here": the point the ride list is sorted from.
+    if (this.youValue.length === 2) {
+      L.circleMarker(this.youValue, { radius: 9, color: "#FFFFFF", weight: 3, fillColor: "#2563EB", fillOpacity: 1 })
+        .addTo(this.map)
+        .bindTooltip(this.youLabelValue || "You are here", { permanent: true, direction: "top", offset: [0, -8] })
+      bounds.extend(this.youValue)
+    }
 
     if (bounds.isValid()) this.map.fitBounds(bounds, { padding: [30, 30], maxZoom: 10 })
     // Leaflet measures its container on creation; re-measure after layout settles.

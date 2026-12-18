@@ -1,0 +1,16 @@
+# Rides near me (location sorting)
+en:
+  nearby:
+    finding: Finding your location…
+    blocked: Location is blocked for this site. Allow it in your browser's site settings, or enter a town below.
+    unavailable: Couldn't get your location. Enter a town or PIN code below instead.
+    unsupported: Your browser can't share a location. Enter a town or PIN code below instead.
+    not_found: We couldn't find that place. Try a nearby town or a PIN code.
+    sorted_from: Sorted by distance from
+    your_location: your location
+    accuracy: Accurate to about %{distance}
+    rough: Your device only gave a rough location. For a better result, enter your town or PIN code.
+    wrong_place: Wrong place? Enter a town or PIN code
+    or_type: Or enter a town or PIN code
+    search: Search
+    you_are_here: You are here

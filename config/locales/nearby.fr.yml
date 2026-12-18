@@ -1,0 +1,16 @@
+# Rides near me (location sorting)
+fr:
+  nearby:
+    finding: Recherche de ta position…
+    blocked: La localisation est bloquée pour ce site. Autorise-la dans les réglages du navigateur, ou saisis une ville ci-dessous.
+    unavailable: Position indisponible. Saisis plutôt une ville ou un code postal ci-dessous.
+    unsupported: Ton navigateur ne peut pas partager ta position. Saisis plutôt une ville ou un code postal ci-dessous.
+    not_found: Lieu introuvable. Essaie une ville proche ou un code postal.
+    sorted_from: Triées par distance depuis
+    your_location: ta position
+    accuracy: Précision d'environ %{distance}
+    rough: Ton appareil n'a donné qu'une position approximative. Pour un meilleur résultat, saisis ta ville ou ton code postal.
+    wrong_place: Mauvais lieu ? Saisis une ville ou un code postal
+    or_type: Ou saisis une ville ou un code postal
+    search: Rechercher
+    you_are_here: Tu es ici

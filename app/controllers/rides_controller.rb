@@ -5,6 +5,11 @@ class RidesController < ApplicationController
     @season = params[:season].presence_in(Ride.seasons.keys)
     @region = params[:region].presence_in(Ride.regions.keys)
     @near = near_point
+    if @near
+      # How precise the browser's fix was (metres), or the place the rider typed. Display only, never stored.
+      @near_accuracy = Integer(params[:acc], exception: false)&.clamp(1, 1_000_000)
+      @near_place = params[:place].to_s.squish.first(80).presence
+    end
 
     rides = Ride.published.upcoming
     rides = rides.where(season: @season) if @season

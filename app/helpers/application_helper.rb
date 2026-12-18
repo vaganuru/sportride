@@ -75,6 +75,11 @@ module ApplicationHelper
     "#{request.path}?#{query.to_query}"
   end
 
+  # "300 m" / "4 km" for the near-me accuracy line.
+  def rough_distance(metres)
+    metres < 1000 ? "#{(metres / 50.0).round * 50} m" : "#{number_with_delimiter((metres / 1000.0).round)} km"
+  end
+
   def stars(rating)
     full = rating.to_f.round
     tag.span("★" * full + "☆" * (5 - full), class: "tracking-tight text-amber-500",

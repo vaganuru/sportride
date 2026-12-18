@@ -1,11 +1,14 @@
-<%# Leaflet + OpenStreetMap. locals: rides (Array), detail (Boolean: one ride with its route), css (height classes) %>
+<%# Leaflet + OpenStreetMap. locals: rides (Array), detail (Boolean: one ride with its route), css (height classes),
+    you ([lat, lng] of the rider, optional) and you_label %>
 <% data = ride_map_data(rides, admin: local_assigns.fetch(:admin, false)) %>
 <% if data.any? %>
   <%= tag.div class: "relative z-0 overflow-hidden rounded-xl ring-1 ring-gray-200 #{local_assigns.fetch(:css, 'h-80')}",
               role: "region", aria: { label: local_assigns.fetch(:label, "Map of rides") },
               data: { controller: "map",
                       map_rides_value: data.to_json,
-                      map_detail_value: local_assigns.fetch(:detail, false) } do %>
+                      map_detail_value: local_assigns.fetch(:detail, false),
+                      map_you_value: local_assigns[:you].to_a.to_json,
+                      map_you_label_value: local_assigns.fetch(:you_label, "") } do %>
     <div class="skeleton h-full w-full rounded-none" aria-hidden="true"></div>
     <span class="sr-only">Loading map</span>
   <% end %>
