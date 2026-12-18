@@ -15,6 +15,21 @@ class RideRequest < ApplicationRecord
   belongs_to :rental_bike, class_name: "RentalItem", optional: true, inverse_of: :bike_requests
   has_many :gear_requests, dependent: :destroy
   has_many :gear_items, through: :gear_requests, source: :rental_item
+  has_one_attached :insurance_policy
+
+  POLICY_TYPES = %w[application/pdf image/jpeg image/png image/webp].freeze
+  MAX_POLICY_BYTES = 5.megabytes
+  # Set when the rider fills in the insurance step on My rides.
+  attribute :insurance_step, :boolean, default: false
+  attribute :own_policy_covers_riding, :boolean, default: false
+  with_options if: :insurance_step? do
+    validates :insurance_nominee_name, :insurance_nominee_relation, presence: true, if: -> { ride.insurance_included? }
+    validates :own_insurer, :own_policy_number, presence: true, unless: -> { ride.insurance_included? }
+    validates :own_policy_covers_riding, acceptance: { accept: true }, unless: -> { ride.insurance_included? }
+  end
+  validates :insurance_nominee_name, :own_insurer, length: { maximum: 80 }
+  validates :insurance_nominee_relation, :own_policy_number, length: { maximum: 60 }
+  validate :insurance_policy_is_a_document
 
   enum :status, {
     pending: "pending", confirmed: "confirmed", waitlisted: "waitlisted",
@@ -64,6 +79,32 @@ class RideRequest < ApplicationRecord
   def can_share_story?
     confirmed? && ride.starts_at&.past? && !ride.cancelled? &&
       !Review.exists?(user_id: user_id, ride_id: ride_id)
+  end
+
+  # Insurance: riders on a ride with included group cover name a nominee; on other rides they
+  # add their own policy (insurer, number, and optionally a copy) before ride day.
+  def insurance_needed?
+    has_attribute?(:insurance_confirmed_at) && status.in?(%w[pending confirmed]) && ride.starts_at&.future?
+  end
+
+  def insurance_ready?
+    insurance_confirmed_at.present?
+  end
+
+  def save_insurance(attrs)
+    assign_attributes(attrs.merge(insurance_step: true))
+    self.insurance_confirmed_at = Time.current
+    save
+  end
+
+  def insurance_summary
+    return unless insurance_ready?
+
+    if ride.insurance_included?
+      "#{insurance_nominee_name} (#{insurance_nominee_relation})"
+    else
+      [ own_insurer, own_policy_number ].compact.join(" · ")
+    end
   end
 
   def checked_in?
@@ -237,6 +278,13 @@ class RideRequest < ApplicationRecord
 
     def ride_postponed_after_booking?
       ride.postponed_at.present? && requested_at.present? && requested_at < ride.postponed_at
+    end
+
+    def insurance_policy_is_a_document
+      return unless insurance_policy.attached?
+
+      errors.add(:insurance_policy, :wrong_type) unless insurance_policy.content_type.in?(POLICY_TYPES)
+      errors.add(:insurance_policy, :too_big) if insurance_policy.byte_size.to_i > MAX_POLICY_BYTES
     end
 
     def clear_rental_bike_for_own_bike

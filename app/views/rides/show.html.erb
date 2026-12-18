@@ -63,13 +63,16 @@
     <p class="mt-2 whitespace-pre-line text-gray-700"><%= @ride.route_description.presence || t("rides.show.route_soon") %></p>
     <% if @ride.mapped? %>
       <div class="mt-4">
-        <%= render "shared/map", rides: [ @ride ], detail: true, css: "h-80", label: t("rides.show.map_label", title: @ride.title) %>
+        <%= render "shared/map", rides: [ @ride ], detail: true, css: "h-80", label: t("rides.show.map_label", title: @ride.title),
+                   services: (@ride.stops_by_day.values.flatten.map(&:partner) + @ride.help_along_route.map(&:first)).uniq %>
       </div>
       <p class="mt-2 text-xs text-gray-500">
         <% if @ride.route_km %><%= t("rides.show.route_km", km: number_with_delimiter(@ride.route_km)) %><% end %>
         <%= t("rides.show.map_legend") %>
       </p>
     <% end %>
+
+    <%= render "rides/services", ride: @ride %>
 
     <div class="mt-8 rounded-lg bg-gray-50 p-4 text-sm text-gray-700">
       <p class="font-semibold"><%= t("rides.show.before_heading") %></p>

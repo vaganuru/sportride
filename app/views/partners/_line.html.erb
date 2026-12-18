@@ -1,0 +1,17 @@
+<%# One partner in a list. locals: partner, note (optional) %>
+<li class="flex gap-3 rounded-lg border border-gray-200 bg-white p-3">
+  <span class="mt-1 inline-block h-3 w-3 flex-none rounded-full <%= partner_dot(partner.kind) %>" aria-hidden="true"></span>
+  <div class="min-w-0 text-sm">
+    <p>
+      <span class="font-semibold"><%= partner.name %></span>
+      <span class="text-gray-500">· <%= t("services.kinds.#{partner.kind}") %> · <%= partner.place %></span>
+    </p>
+    <% if local_assigns[:note].present? %><p class="text-saffron-dark"><%= note %></p><% end %>
+    <% if partner.description.present? %><p class="text-gray-700"><%= partner.description %></p><% end %>
+    <p class="text-xs text-gray-500">
+      <%= [ partner.price_note.presence, partner.hours.presence ].compact.join(" · ") %>
+      <% if partner.phone.present? %> · <%= link_to partner.phone, "tel:#{partner.phone}", class: "underline" %><% end %>
+      <% if partner.point %> · <%= link_to t("services.directions"), "https://www.openstreetmap.org/?mlat=#{partner.lat}&mlon=#{partner.lng}#map=14/#{partner.lat}/#{partner.lng}", target: "_blank", rel: "noopener", class: "underline" %><% end %>
+    </p>
+  </div>
+</li>

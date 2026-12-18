@@ -1,0 +1,125 @@
+# Ride services, partners and insurance (generated)
+hi:
+  services:
+    nav: सेवाएँ
+    title: राइड सेवाएँ
+    intro: ThumpNation राइडर्स के लिए ठहरने की जगहें, खाने के ठिकाने, मैकेनिक, किराये की दुकानें, पेट्रोल पंप और मेडिकल मदद। डेमो के लिए नमूना डेटा।
+    filter: प्रकार के हिसाब से देखें
+    all: सभी (%{n})
+    map_label: राइड सेवाओं का नक्शा
+    empty: अभी कोई सेवा सूचीबद्ध नहीं।
+    join_cta: अपना व्यवसाय जोड़ें
+    browse_all: सभी राइड सेवाएँ देखें
+    directions: नक्शा
+    applied: धन्यवाद! आपका व्यवसाय सूचीबद्ध करने से पहले हम जानकारी जाँचकर आपको कॉल करेंगे।
+    too_many: यहाँ से बहुत सारे आवेदन आए हैं। कुछ मिनट बाद फिर कोशिश करें।
+    how:
+      heading: पार्टनर बनना कैसे काम करता है
+      step1: 'अपने व्यवसाय के बारे में बताएँ: राइडर्स को क्या देते हैं, कहाँ, और आपसे कैसे संपर्क करें।'
+      step2: ThumpNation आयोजक जानकारी जाँचकर आपको कॉल करेंगे।
+      step3: मंज़ूरी के बाद आप यहाँ दिखेंगे और आपके रास्ते से गुज़रने वाली राइड्स में जोड़े जाएँगे।
+    kinds:
+      stay: ठहरने की जगह
+      food: खाने का ठिकाना
+      mechanic: मैकेनिक
+      rental: बाइक किराया
+      fuel: पेट्रोल
+      medical: मेडिकल मदद
+      insurer: बीमा
+    kinds_plural:
+      stay: ठहरने की जगहें
+      food: खाने के ठिकाने
+      mechanic: मैकेनिक
+      rental: बाइक किराया
+      fuel: पेट्रोल
+      medical: मेडिकल मदद
+      insurer: बीमा
+    on_ride:
+      heading: इस राइड की सेवाएँ
+      day: दिन %{n}
+      help_heading: रास्ते में मदद
+      help_intro: रास्ते से %{km} किमी के भीतर मैकेनिक, पेट्रोल और मेडिकल मदद।
+      km_from_route: रास्ते से लगभग %{km} किमी
+      none_yet: आयोजक ने अभी इस राइड के लिए सेवाएँ नहीं जोड़ीं।
+    insurance:
+      included_heading: ग्रुप दुर्घटना बीमा शामिल
+      up_to: हर राइडर के लिए %{amount} तक
+      by: "%{insurer} द्वारा"
+      bring_own_heading: अपना बीमा साथ लाएँ
+      bring_own_intro: 'इस राइड में बीमा शामिल नहीं है। आपकी पॉलिसी में कम से कम यह होना चाहिए:'
+      included_next: बुकिंग के बाद मेरी राइड्स में नॉमिनी का नाम दें।
+      bring_own_next: बुकिंग के बाद राइड से पहले मेरी राइड्स में अपनी पॉलिसी जोड़ें।
+    join:
+      title: अपना व्यवसाय जोड़ें
+      intro: राइडिंग रूट पर होमस्टे, ढाबा, वर्कशॉप, किराये की दुकान या पेट्रोल पंप चलाते हैं? ThumpNation राइडर्स आपको यहाँ पाएँगे।
+      kind: आप राइडर्स को क्या देते हैं?
+      insurer_note: 'बीमा कंपनियाँ: कृपया सीधे ThumpNation टीम से संपर्क करें।'
+      name: व्यवसाय का नाम
+      city: कस्बा या शहर
+      state: राज्य
+      description: राइडर्स को क्या मिलता है
+      description_placeholder: जैसे 8 कमरे, गर्म पानी, डिनर, ढकी बाइक पार्किंग
+      price_note: कीमत
+      price_placeholder: जैसे ₹2,000/रात से
+      hours: खुलने का समय
+      contact_heading: हम आपसे कैसे संपर्क करें
+      contact_name: आपका नाम
+      phone: मोबाइल नंबर
+      email: ईमेल
+      website: वेबसाइट (वैकल्पिक)
+      contact_note: मोबाइल नंबर या ईमेल दें। मंज़ूरी के बाद ही राइडर्स आपकी संपर्क जानकारी देखेंगे।
+      submit: आवेदन भेजें
+  insurance:
+    title: बीमा
+    ready: बीमा जानकारी जोड़ दी गई
+    todo_included: अपने ग्रुप दुर्घटना बीमा के लिए नॉमिनी का नाम दें
+    todo_own: राइड से पहले अपनी बीमा पॉलिसी जोड़ें
+    add: बीमा जानकारी जोड़ें
+    change: बदलें
+    saved: आपकी बीमा जानकारी सेव हो गई।
+    missing: अभी नहीं जोड़ी गई
+    nominee_intro: इस राइड पर आपके साथ कुछ होने पर भुगतान आपके नॉमिनी को मिलेगा।
+    nominee_name: नॉमिनी का पूरा नाम
+    nominee_relation: आपसे रिश्ता
+    relation_placeholder: जैसे माँ, पति/पत्नी
+    own_insurer: बीमा कंपनी
+    own_policy_number: पॉलिसी नंबर
+    policy_copy: आपकी पॉलिसी की कॉपी (वैकल्पिक)
+    policy_copy_hint: PDF या फ़ोटो, 5 MB से कम।
+    policy_on_file: एक कॉपी पहले से मौजूद है।
+    own_confirm: मेरी पॉलिसी मोटरसाइकिल चलाने को कवर करती है और इस राइड की तारीखों के लिए व्यक्तिगत दुर्घटना बीमा शामिल है।
+    who_sees: ये जानकारी सिर्फ़ आप और राइड आयोजक देख सकते हैं।
+    save: बीमा जानकारी सेव करें
+    back: मेरी राइड्स पर वापस
+  notifications:
+    kinds:
+      partner_applied:
+        title: 'नया पार्टनर आवेदन: %{name}'
+        body: "%{place} से %{name} सूचीबद्ध होना चाहता है। एडमिन → पार्टनर्स में जाँचकर मंज़ूरी दें।"
+  activerecord:
+    attributes:
+      partner:
+        kind: प्रकार
+        name: व्यवसाय का नाम
+        city: कस्बा या शहर
+        phone: मोबाइल नंबर
+        email: ईमेल
+        website: वेबसाइट
+      ride_request:
+        insurance_nominee_name: नॉमिनी का नाम
+        insurance_nominee_relation: रिश्ता
+        own_insurer: बीमा कंपनी
+        own_policy_number: पॉलिसी नंबर
+        own_policy_covers_riding: पुष्टि
+        insurance_policy: पॉलिसी की कॉपी
+    errors:
+      models:
+        partner:
+          contact_missing: कृपया मोबाइल नंबर या ईमेल दें।
+        ride_request:
+          attributes:
+            insurance_policy:
+              wrong_type: PDF, JPEG, PNG या WebP फ़ाइल होनी चाहिए
+              too_big: 5 MB से कम होनी चाहिए
+            own_policy_covers_riding:
+              accepted: 'पर टिक करना ज़रूरी है: आपकी पॉलिसी में मोटरसाइकिल चलाना कवर होना चाहिए'

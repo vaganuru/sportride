@@ -68,7 +68,8 @@ module Admin
         params.expect(ride: %i[title origin destination starts_at season route_description
                                capacity price status region currency inclusions cover_photo
                                exclusions itinerary payment_link payment_upi_id cancellation_policy_id
-                               origin_lat origin_lng destination_lat destination_lng route_points_json])
+                               origin_lat origin_lng destination_lat destination_lng route_points_json
+                               insurance_mode insurer_id insurance_sum_insured insurance_covers])
       end
   end
 end

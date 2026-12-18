@@ -59,6 +59,22 @@ module ApplicationHelper
     l(time, format: :ride)
   end
 
+  PARTNER_DOTS = { "stay" => "bg-violet-600", "food" => "bg-orange-500", "mechanic" => "bg-blue-600",
+                   "rental" => "bg-teal-600", "fuel" => "bg-gray-700", "medical" => "bg-red-600",
+                   "insurer" => "bg-green-700" }.freeze
+
+  def partner_dot(kind)
+    PARTNER_DOTS.fetch(kind.to_s, "bg-gray-400")
+  end
+
+  # Map markers for partners (public facts only).
+  def partner_map_data(partners)
+    partners.select(&:point).map do |partner|
+      { name: partner.name, kind: partner.kind, label: t("services.kinds.#{partner.kind}"), point: partner.point,
+        place: partner.place }
+    end
+  end
+
   def crew_days(count)
     count.to_i == 1 ? t("crew.day_one") : t("crew.days", n: count)
   end

@@ -4,8 +4,14 @@ import { L, COLORS, createMap, pointMarker, ridePopup } from "../maps/leaflet_se
 // Read-only map of rides.
 //   rides:  [{ id, title, url, when, price, status, start:[lat,lng], finish:[lat,lng]|null, route:[[lat,lng],...] }]
 //   detail: true → one ride: draw start, finish and route line; false → start markers for many rides.
+// Same colours as the dots next to each service in the page lists.
+const SERVICE_COLORS = {
+  stay: "#7C3AED", food: "#F97316", mechanic: "#2563EB", rental: "#0D9488",
+  fuel: "#374151", medical: "#DC2626", insurer: "#15803D"
+}
+
 export default class extends Controller {
-  static values = { rides: Array, detail: Boolean, you: Array, youLabel: String }
+  static values = { rides: Array, detail: Boolean, you: Array, youLabel: String, services: Array }
 
   connect() {
     this.map = createMap(this.element)
@@ -28,6 +34,14 @@ export default class extends Controller {
         pointMarker(ride.finish, COLORS.finish).addTo(this.map).bindTooltip("Finish")
         bounds.extend(ride.finish)
       }
+    })
+
+    // Ride services: stays, food, mechanics, rentals, fuel, medical help.
+    this.servicesValue.forEach((service) => {
+      L.circleMarker(service.point, { radius: 6, color: "#FFFFFF", weight: 2, fillColor: SERVICE_COLORS[service.kind] || "#6B7280", fillOpacity: 1 })
+        .addTo(this.map)
+        .bindTooltip(`${service.name} · ${service.label}`)
+      bounds.extend(service.point)
     })
 
     // "You are here": the point the ride list is sorted from.

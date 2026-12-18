@@ -24,6 +24,11 @@ module Notifier
             name: enquiry.name, size: enquiry.group_size
   end
 
+  def partner_applied(organizer, partner)
+    deliver organizer, :partner_applied, url: routes.admin_partners_path(status: "applied"),
+            name: partner.name, place: partner.place
+  end
+
   def crew_joined(lead, member)
     enquiry = member.group_enquiry
     deliver lead, :crew_joined, url: routes.crew_path(enquiry.crew_token),

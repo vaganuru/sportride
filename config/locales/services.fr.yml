@@ -1,0 +1,125 @@
+# Ride services, partners and insurance (generated)
+fr:
+  services:
+    nav: Services
+    title: Services de balade
+    intro: Hébergements, haltes repas, mécaniciens, loueurs, carburant et aide médicale pour les motards ThumpNation. Données d'exemple pour la démo.
+    filter: Filtrer par type
+    all: Tous (%{n})
+    map_label: Carte des services
+    empty: Aucun service pour l'instant.
+    join_cta: Inscrire mon établissement
+    browse_all: Voir tous les services
+    directions: Carte
+    applied: Merci ! Nous vérifions vos informations et vous appelons avant de publier votre établissement.
+    too_many: Trop de demandes depuis ici. Réessayez dans quelques minutes.
+    how:
+      heading: Comment devenir partenaire
+      step1: 'Présentez votre établissement : ce que vous offrez aux motards, où, et comment vous joindre.'
+      step2: Un organisateur ThumpNation vérifie les informations et vous appelle.
+      step3: Une fois validé, vous apparaissez ici et êtes ajouté aux balades qui passent chez vous.
+    kinds:
+      stay: Hébergement
+      food: Halte repas
+      mechanic: Mécanicien
+      rental: Location de moto
+      fuel: Carburant
+      medical: Aide médicale
+      insurer: Assurance
+    kinds_plural:
+      stay: Hébergements
+      food: Haltes repas
+      mechanic: Mécaniciens
+      rental: Locations de moto
+      fuel: Carburant
+      medical: Aide médicale
+      insurer: Assurance
+    on_ride:
+      heading: Services de cette balade
+      day: Jour %{n}
+      help_heading: Aide le long du parcours
+      help_intro: Mécaniciens, carburant et aide médicale à moins de %{km} km du parcours.
+      km_from_route: À environ %{km} km du parcours
+      none_yet: L'organisateur n'a pas encore ajouté de services pour cette balade.
+    insurance:
+      included_heading: Assurance accident de groupe incluse
+      up_to: jusqu'à %{amount} par motard
+      by: Proposée par %{insurer}
+      bring_own_heading: Apportez votre propre assurance
+      bring_own_intro: 'Cette balade n''inclut pas d''assurance. Votre contrat doit couvrir au minimum :'
+      included_next: Après la réservation, indiquez un bénéficiaire dans Mes balades.
+      bring_own_next: Après la réservation, ajoutez votre contrat dans Mes balades avant le jour J.
+    join:
+      title: Inscrire mon établissement
+      intro: Vous tenez une chambre d'hôtes, un restaurant, un garage, une location ou une station-service sur un itinéraire moto ? Les motards ThumpNation vous trouveront ici.
+      kind: Que proposez-vous aux motards ?
+      insurer_note: 'Assureurs : merci de contacter directement l''équipe ThumpNation.'
+      name: Nom de l'établissement
+      city: Ville ou village
+      state: État ou région
+      description: Ce que les motards y trouvent
+      description_placeholder: p. ex. 8 chambres, eau chaude, dîner, parking moto couvert
+      price_note: Prix
+      price_placeholder: p. ex. à partir de ₹2 000 la nuit
+      hours: Horaires d'ouverture
+      contact_heading: Comment vous joindre
+      contact_name: Votre nom
+      phone: Numéro de portable
+      email: E-mail
+      website: Site web (facultatif)
+      contact_note: Indiquez un portable ou un e-mail. Les motards ne voient vos coordonnées qu'après validation.
+      submit: Envoyer la demande
+  insurance:
+    title: Assurance
+    ready: Informations d'assurance ajoutées
+    todo_included: Indiquez un bénéficiaire pour l'assurance accident de groupe
+    todo_own: Ajoutez votre contrat d'assurance avant le jour J
+    add: Ajouter mes informations d'assurance
+    change: Modifier
+    saved: Vos informations d'assurance sont enregistrées.
+    missing: Pas encore ajoutées
+    nominee_intro: Votre bénéficiaire reçoit l'indemnité s'il vous arrive quelque chose pendant cette balade.
+    nominee_name: Nom complet du bénéficiaire
+    nominee_relation: Lien avec vous
+    relation_placeholder: p. ex. Mère, Conjoint
+    own_insurer: Compagnie d'assurance
+    own_policy_number: Numéro de contrat
+    policy_copy: Copie de votre contrat (facultatif)
+    policy_copy_hint: PDF ou photo, moins de 5 Mo.
+    policy_on_file: Une copie est déjà enregistrée.
+    own_confirm: Mon contrat couvre la conduite d'une moto et inclut une assurance individuelle accident pour les dates de cette balade.
+    who_sees: Seuls vous et les organisateurs de la balade voyez ces informations.
+    save: Enregistrer mes informations d'assurance
+    back: Retour à Mes balades
+  notifications:
+    kinds:
+      partner_applied:
+        title: 'Nouvelle demande de partenaire : %{name}'
+        body: "%{name} à %{place} souhaite être référencé. Vérifiez et validez dans Admin → Partenaires."
+  activerecord:
+    attributes:
+      partner:
+        kind: Type
+        name: Nom de l'établissement
+        city: Ville ou village
+        phone: Numéro de portable
+        email: E-mail
+        website: Site web
+      ride_request:
+        insurance_nominee_name: Nom du bénéficiaire
+        insurance_nominee_relation: Lien
+        own_insurer: Compagnie d'assurance
+        own_policy_number: Numéro de contrat
+        own_policy_covers_riding: Confirmation
+        insurance_policy: Copie du contrat
+    errors:
+      models:
+        partner:
+          contact_missing: Indiquez un portable ou un e-mail.
+        ride_request:
+          attributes:
+            insurance_policy:
+              wrong_type: doit être un fichier PDF, JPEG, PNG ou WebP
+              too_big: doit faire moins de 5 Mo
+            own_policy_covers_riding:
+              accepted: 'doit être cochée : votre contrat doit couvrir la conduite d''une moto'

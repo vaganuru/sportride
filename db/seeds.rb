@@ -1,3 +1,4 @@
+require_relative "demo_services"
 # DEMONSTRATION DATA — FICTIONAL SAMPLE DATA ONLY.
 # Every rider, ride, route, price and inventory number below is invented.
 # No real booking, rental stock or insurance arrangement is represented.
@@ -65,6 +66,7 @@ RideRequest.suppressing_turbo_broadcasts do
                  **DemoRides::EUROPE.fetch("Autumn Preview (draft)"))
 
     DemoRides.india_attributes(year).each { |attrs| Ride.create!(attrs) }
+    DemoServices.create!
 
     # Sample requests to show every status in the demo.
     alex, sam, robin = riders

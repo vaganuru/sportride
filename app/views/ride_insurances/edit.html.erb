@@ -1,0 +1,69 @@
+<% ride = @ride_request.ride %>
+<% content_for :title, "#{t('insurance.title')} · ThumpNation" %>
+
+<div class="mx-auto max-w-2xl font-display">
+  <p class="text-sm font-semibold text-saffron-dark"><%= ride.title %> · <%= ride_time(ride.starts_at) %></p>
+  <h1 class="mt-1 text-4xl font-extrabold leading-none [font-stretch:75%]"><%= t("insurance.title") %></h1>
+
+  <div class="mt-4 rounded-lg p-4 text-sm <%= ride.insurance_included? ? 'bg-green-50 text-green-900' : 'bg-amber-50 text-amber-900' %>">
+    <% if ride.insurance_included? %>
+      <p class="font-semibold">
+        <%= t("services.insurance.included_heading") %><% if ride.insurance_sum_insured %>: <%= t("services.insurance.up_to", amount: money(ride.insurance_sum_insured_cents, ride.currency)) %><% end %>
+      </p>
+      <% if ride.insurer %><p class="mt-1"><%= t("services.insurance.by", insurer: ride.insurer.name) %></p><% end %>
+    <% else %>
+      <p class="font-semibold"><%= t("services.insurance.bring_own_heading") %></p>
+      <p class="mt-1"><%= t("services.insurance.bring_own_intro") %></p>
+    <% end %>
+    <% if ride.insurance_cover_items.any? %>
+      <ul class="mt-2 list-disc space-y-0.5 pl-5"><% ride.insurance_cover_items.each do |item| %><li><%= item %></li><% end %></ul>
+    <% end %>
+  </div>
+
+  <%= form_with model: @ride_request, url: ride_request_insurance_path(@ride_request), method: :patch, class: "card mt-6 space-y-4" do |form| %>
+    <%= render "shared/errors", record: @ride_request %>
+    <% if ride.insurance_included? %>
+      <p class="text-sm text-gray-700"><%= t("insurance.nominee_intro") %></p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <%= form.label :insurance_nominee_name, t("insurance.nominee_name"), class: "label" %>
+          <%= form.text_field :insurance_nominee_name, required: true, maxlength: 80, class: "input" %>
+        </div>
+        <div>
+          <%= form.label :insurance_nominee_relation, t("insurance.nominee_relation"), class: "label" %>
+          <%= form.text_field :insurance_nominee_relation, required: true, maxlength: 60, placeholder: t("insurance.relation_placeholder"), class: "input" %>
+        </div>
+      </div>
+    <% else %>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <%= form.label :own_insurer, t("insurance.own_insurer"), class: "label" %>
+          <%= form.text_field :own_insurer, required: true, maxlength: 80, class: "input" %>
+        </div>
+        <div>
+          <%= form.label :own_policy_number, t("insurance.own_policy_number"), class: "label" %>
+          <%= form.text_field :own_policy_number, required: true, maxlength: 60, class: "input" %>
+        </div>
+      </div>
+      <div>
+        <%= form.label :insurance_policy, t("insurance.policy_copy"), class: "label" %>
+        <%= form.file_field :insurance_policy, accept: RideRequest::POLICY_TYPES.join(","), class: "input" %>
+        <p class="mt-1 text-xs text-gray-500">
+          <%= t("insurance.policy_copy_hint") %>
+          <% if @ride_request.insurance_policy.attached? && @ride_request.insurance_policy.persisted? %>
+            <%= t("insurance.policy_on_file") %>
+          <% end %>
+        </p>
+      </div>
+      <label class="flex items-start gap-2 text-sm">
+        <%= form.check_box :own_policy_covers_riding, class: "mt-0.5 rounded border-gray-300 text-brand-600" %>
+        <%= t("insurance.own_confirm") %>
+      </label>
+    <% end %>
+    <p class="text-xs text-gray-500"><%= t("insurance.who_sees") %></p>
+    <div class="flex flex-wrap gap-3">
+      <%= form.button t("insurance.save"), class: "btn-primary" %>
+      <%= link_to t("insurance.back"), ride_requests_path, class: "btn-secondary" %>
+    </div>
+  <% end %>
+</div>

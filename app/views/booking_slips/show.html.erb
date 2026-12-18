@@ -44,8 +44,28 @@
       <% if rr.payment_reference.present? %>
         <dt class="text-gray-500"><%= t("bookings.slip.reference") %></dt><dd class="font-mono"><%= rr.payment_reference %></dd>
       <% end %>
+      <dt class="text-gray-500"><%= t("insurance.title") %></dt>
+      <dd class="font-semibold">
+        <%= @ride.insurance_included? ? t("services.insurance.included_heading") : t("services.insurance.bring_own_heading") %>
+        <% if rr.insurance_ready? %><span class="block font-normal text-gray-600"><%= rr.insurance_summary %></span>
+        <% else %><span class="block font-normal text-amber-700"><%= t("insurance.missing") %></span><% end %>
+      </dd>
     </dl>
   </section>
+
+  <% stops = @ride.stops_by_day %>
+  <% if stops.any? %>
+    <section class="mt-8 break-inside-avoid">
+      <h2 class="text-lg font-bold"><%= t("services.on_ride.heading") %></h2>
+      <ul class="mt-2 space-y-1 text-sm">
+        <% stops.sort.each do |day, day_stops| %>
+          <% day_stops.each do |stop| %>
+            <li><strong><%= t("services.on_ride.day", n: day) %></strong> · <%= t("services.kinds.#{stop.partner.kind}") %>: <%= stop.partner.name %>, <%= stop.partner.city %><% if stop.note.present? %> · <%= stop.note %><% end %></li>
+          <% end %>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
 
   <% if @ride.postponed_from %>
     <p class="mt-6 rounded-lg bg-amber-50 p-3 text-sm text-amber-900"><%= t("bookings.postponed_note", from: ride_time(@ride.postponed_from)) %></p>

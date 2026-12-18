@@ -1,0 +1,54 @@
+<%# Ride services: insurance, day-by-day stops and help along the route. locals: ride %>
+<% stops = ride.stops_by_day %>
+<% help = ride.help_along_route %>
+<section id="services" class="mt-8 scroll-mt-6" aria-labelledby="services-heading">
+  <h2 id="services-heading" class="font-bold"><%= t("services.on_ride.heading") %></h2>
+
+  <div class="mt-3 rounded-lg p-4 text-sm <%= ride.insurance_included? ? 'bg-green-50 text-green-900' : 'bg-amber-50 text-amber-900' %>">
+    <% if ride.insurance_included? %>
+      <p class="font-semibold">
+        <%= t("services.insurance.included_heading") %><% if ride.insurance_sum_insured %>: <%= t("services.insurance.up_to", amount: money(ride.insurance_sum_insured_cents, ride.currency)) %><% end %>
+      </p>
+      <% if ride.insurer %><p class="mt-1"><%= t("services.insurance.by", insurer: ride.insurer.name) %></p><% end %>
+    <% else %>
+      <p class="font-semibold"><%= t("services.insurance.bring_own_heading") %></p>
+      <p class="mt-1"><%= t("services.insurance.bring_own_intro") %></p>
+    <% end %>
+    <% if ride.insurance_cover_items.any? %>
+      <ul class="mt-2 list-disc space-y-0.5 pl-5">
+        <% ride.insurance_cover_items.each do |item| %><li><%= item %></li><% end %>
+      </ul>
+    <% end %>
+    <p class="mt-2 text-xs"><%= ride.insurance_included? ? t("services.insurance.included_next") : t("services.insurance.bring_own_next") %></p>
+  </div>
+
+  <% if stops.any? %>
+    <ol class="mt-4 space-y-4">
+      <% stops.sort.each do |day, day_stops| %>
+        <li>
+          <p class="text-sm font-bold text-saffron-dark"><%= t("services.on_ride.day", n: day) %></p>
+          <ul class="mt-1 space-y-2">
+            <% day_stops.each do |stop| %>
+              <%= render "partners/line", partner: stop.partner, note: stop.note %>
+            <% end %>
+          </ul>
+        </li>
+      <% end %>
+    </ol>
+  <% end %>
+
+  <% if help.any? %>
+    <h3 class="mt-6 font-semibold"><%= t("services.on_ride.help_heading") %></h3>
+    <p class="text-sm text-gray-600"><%= t("services.on_ride.help_intro", km: Partner::NEAR_ROUTE_KM) %></p>
+    <ul class="mt-2 space-y-2">
+      <% help.each do |partner, km| %>
+        <%= render "partners/line", partner: partner, note: t("services.on_ride.km_from_route", km: km.round) %>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <% if stops.empty? && help.empty? %>
+    <p class="mt-3 text-sm text-gray-600"><%= t("services.on_ride.none_yet") %></p>
+  <% end %>
+  <p class="mt-3 text-sm"><%= link_to t("services.browse_all"), partners_path, class: "font-semibold text-brand-700 underline" %></p>
+</section>

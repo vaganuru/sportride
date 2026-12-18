@@ -37,6 +37,8 @@
             <%= render "shared/logo" %>
           <% end %>
           <%= nav_link t("nav.rides"), rides_path %>
+          <%= nav_link t("services.nav"), partners_path %>
+          <%= nav_link t("stories.title"), stories_path %>
           <%= nav_link t("nav.responsibilities"), responsibilities_path %>
           <% if authenticated? %>
             <%= nav_link t("nav.my_rides"), ride_requests_path %>

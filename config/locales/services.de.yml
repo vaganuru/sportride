@@ -1,0 +1,125 @@
+# Ride services, partners and insurance (generated)
+de:
+  services:
+    nav: Services
+    title: Tour-Services
+    intro: Unterkünfte, Essensstopps, Werkstätten, Motorradverleihe, Tankstellen und medizinische Hilfe für ThumpNation-Fahrer. Beispieldaten für die Demo.
+    filter: Nach Art filtern
+    all: Alle (%{n})
+    map_label: Karte der Tour-Services
+    empty: Noch keine Services eingetragen.
+    join_cta: Betrieb eintragen
+    browse_all: Alle Tour-Services ansehen
+    directions: Karte
+    applied: Danke! Wir prüfen deine Angaben und rufen dich an, bevor dein Betrieb erscheint.
+    too_many: Zu viele Anfragen von hier. Bitte versuche es in ein paar Minuten noch einmal.
+    how:
+      heading: So funktioniert die Partnerschaft
+      step1: 'Erzähl uns von deinem Betrieb: was du Fahrern bietest, wo, und wie wir dich erreichen.'
+      step2: Ein ThumpNation-Organisator prüft die Angaben und ruft dich an.
+      step3: Nach der Freigabe erscheinst du hier und wirst Touren hinzugefügt, die bei dir vorbeikommen.
+    kinds:
+      stay: Unterkunft
+      food: Essensstopp
+      mechanic: Werkstatt
+      rental: Motorradverleih
+      fuel: Tankstelle
+      medical: Medizinische Hilfe
+      insurer: Versicherung
+    kinds_plural:
+      stay: Unterkünfte
+      food: Essensstopps
+      mechanic: Werkstätten
+      rental: Motorradverleihe
+      fuel: Tankstellen
+      medical: Medizinische Hilfe
+      insurer: Versicherung
+    on_ride:
+      heading: Services auf dieser Tour
+      day: Tag %{n}
+      help_heading: Hilfe entlang der Strecke
+      help_intro: Werkstätten, Tankstellen und medizinische Hilfe bis %{km} km von der Strecke.
+      km_from_route: Etwa %{km} km von der Strecke
+      none_yet: Der Organisator hat für diese Tour noch keine Services eingetragen.
+    insurance:
+      included_heading: Gruppen-Unfallversicherung inklusive
+      up_to: bis %{amount} pro Fahrer
+      by: 'Anbieter: %{insurer}'
+      bring_own_heading: Eigene Versicherung mitbringen
+      bring_own_intro: 'Diese Tour enthält keine Versicherung. Deine Police braucht mindestens:'
+      included_next: Nach der Buchung trägst du unter „Meine Touren“ eine begünstigte Person ein.
+      bring_own_next: Nach der Buchung trägst du vor dem Tourtag unter „Meine Touren“ deine Police ein.
+    join:
+      title: Betrieb eintragen
+      intro: Du betreibst eine Pension, ein Restaurant, eine Werkstatt, einen Verleih oder eine Tankstelle an einer Motorradstrecke? Hier finden dich ThumpNation-Fahrer.
+      kind: Was bietest du Fahrern?
+      insurer_note: 'Versicherungen: Bitte wendet euch direkt an das ThumpNation-Team.'
+      name: Name des Betriebs
+      city: Ort oder Stadt
+      state: Bundesland
+      description: Was Fahrer bekommen
+      description_placeholder: z. B. 8 Zimmer, warmes Wasser, Abendessen, überdachte Motorradstellplätze
+      price_note: Preis
+      price_placeholder: z. B. ab ₹2.000 pro Nacht
+      hours: Öffnungszeiten
+      contact_heading: So erreichen wir dich
+      contact_name: Dein Name
+      phone: Handynummer
+      email: E-Mail
+      website: Website (optional)
+      contact_note: Gib eine Handynummer oder E-Mail an. Fahrer sehen deine Kontaktdaten erst nach der Freigabe.
+      submit: Anfrage senden
+  insurance:
+    title: Versicherung
+    ready: Versicherungsangaben eingetragen
+    todo_included: Trage eine begünstigte Person für die Gruppen-Unfallversicherung ein
+    todo_own: Trage vor dem Tourtag deine Versicherungspolice ein
+    add: Versicherungsangaben eintragen
+    change: Ändern
+    saved: Deine Versicherungsangaben sind gespeichert.
+    missing: Noch nicht eingetragen
+    nominee_intro: Die begünstigte Person erhält die Leistung, falls dir auf dieser Tour etwas zustößt.
+    nominee_name: Vollständiger Name der begünstigten Person
+    nominee_relation: Beziehung zu dir
+    relation_placeholder: z. B. Mutter, Ehepartner
+    own_insurer: Versicherungsgesellschaft
+    own_policy_number: Policennummer
+    policy_copy: Kopie deiner Police (optional)
+    policy_copy_hint: PDF oder Foto, unter 5 MB.
+    policy_on_file: Eine Kopie liegt bereits vor.
+    own_confirm: Meine Police deckt Motorradfahren ab und enthält eine Unfallversicherung für die Tage dieser Tour.
+    who_sees: Nur du und die Tour-Organisatoren sehen diese Angaben.
+    save: Versicherungsangaben speichern
+    back: Zurück zu Meine Touren
+  notifications:
+    kinds:
+      partner_applied:
+        title: 'Neue Partneranfrage: %{name}'
+        body: "%{name} in %{place} möchte eingetragen werden. Prüfen und freigeben unter Admin → Partner."
+  activerecord:
+    attributes:
+      partner:
+        kind: Art
+        name: Name des Betriebs
+        city: Ort oder Stadt
+        phone: Handynummer
+        email: E-Mail
+        website: Website
+      ride_request:
+        insurance_nominee_name: Name der begünstigten Person
+        insurance_nominee_relation: Beziehung
+        own_insurer: Versicherungsgesellschaft
+        own_policy_number: Policennummer
+        own_policy_covers_riding: Bestätigung
+        insurance_policy: Kopie der Police
+    errors:
+      models:
+        partner:
+          contact_missing: Bitte gib eine Handynummer oder E-Mail an.
+        ride_request:
+          attributes:
+            insurance_policy:
+              wrong_type: muss eine PDF-, JPEG-, PNG- oder WebP-Datei sein
+              too_big: muss kleiner als 5 MB sein
+            own_policy_covers_riding:
+              accepted: 'muss angehakt sein: deine Police muss Motorradfahren abdecken'

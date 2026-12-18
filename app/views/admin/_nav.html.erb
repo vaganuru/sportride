@@ -6,7 +6,8 @@
        [ "Group enquiries", admin_group_enquiries_path, %w[group_enquiries] ],
        [ "Cancellation policies", admin_cancellation_policies_path, %w[cancellation_policies] ],
        [ "Users", admin_users_path, %w[users] ],
-       [ "Rental stock", admin_rental_items_path, %w[rental_items] ] ].each do |label, path, sections| %>
+       [ "Rental stock", admin_rental_items_path, %w[rental_items] ],
+       [ "Partners#{" (#{Partner.applied.count} new)" if Partner.applied.exists?}", admin_partners_path, %w[partners] ] ].each do |label, path, sections| %>
     <%= link_to label, path,
           class: [ "rounded-lg px-3 py-1.5 text-sm font-medium",
                    sections.include?(section) ? "bg-gray-900 text-white" : "text-gray-700 hover:bg-gray-100" ],

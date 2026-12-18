@@ -1,0 +1,125 @@
+# Ride services, partners and insurance (generated)
+mr:
+  services:
+    nav: सेवा
+    title: राइड सेवा
+    intro: ThumpNation रायडर्ससाठी राहण्याची ठिकाणे, जेवणाचे थांबे, मेकॅनिक, भाड्याची दुकाने, इंधन आणि वैद्यकीय मदत. डेमोसाठी नमुना डेटा.
+    filter: प्रकारानुसार पहा
+    all: सर्व (%{n})
+    map_label: राइड सेवांचा नकाशा
+    empty: अजून कोणतीही सेवा सूचीत नाही.
+    join_cta: तुमचा व्यवसाय जोडा
+    browse_all: सर्व राइड सेवा पहा
+    directions: नकाशा
+    applied: धन्यवाद! तुमचा व्यवसाय सूचीत टाकण्यापूर्वी आम्ही माहिती तपासून तुम्हाला कॉल करू.
+    too_many: इथून खूप अर्ज आले आहेत. काही मिनिटांनी पुन्हा प्रयत्न करा.
+    how:
+      heading: भागीदारी कशी चालते
+      step1: 'तुमच्या व्यवसायाबद्दल सांगा: रायडर्सना काय देता, कुठे, आणि तुमच्याशी संपर्क कसा करायचा.'
+      step2: ThumpNation आयोजक माहिती तपासून तुम्हाला कॉल करतील.
+      step3: मंजुरीनंतर तुम्ही इथे दिसाल आणि तुमच्या वाटेवरून जाणाऱ्या राइड्समध्ये जोडले जाल.
+    kinds:
+      stay: राहण्याचे ठिकाण
+      food: जेवणाचा थांबा
+      mechanic: मेकॅनिक
+      rental: बाइक भाडे
+      fuel: इंधन
+      medical: वैद्यकीय मदत
+      insurer: विमा
+    kinds_plural:
+      stay: राहण्याची ठिकाणे
+      food: जेवणाचे थांबे
+      mechanic: मेकॅनिक
+      rental: बाइक भाडे
+      fuel: इंधन
+      medical: वैद्यकीय मदत
+      insurer: विमा
+    on_ride:
+      heading: या राइडच्या सेवा
+      day: दिवस %{n}
+      help_heading: वाटेत मदत
+      help_intro: मार्गापासून %{km} किमीच्या आत मेकॅनिक, इंधन आणि वैद्यकीय मदत.
+      km_from_route: मार्गापासून सुमारे %{km} किमी
+      none_yet: आयोजकांनी अजून या राइडसाठी सेवा जोडलेल्या नाहीत.
+    insurance:
+      included_heading: ग्रुप अपघात विमा समाविष्ट
+      up_to: प्रति रायडर %{amount} पर्यंत
+      by: "%{insurer} कडून"
+      bring_own_heading: तुमचा स्वतःचा विमा आणा
+      bring_own_intro: 'या राइडमध्ये विमा समाविष्ट नाही. तुमच्या पॉलिसीत किमान हे असावे:'
+      included_next: बुकिंगनंतर माझ्या राइड्समध्ये नॉमिनीचे नाव द्या.
+      bring_own_next: बुकिंगनंतर राइडच्या दिवसापूर्वी माझ्या राइड्समध्ये तुमची पॉलिसी जोडा.
+    join:
+      title: तुमचा व्यवसाय जोडा
+      intro: रायडिंग मार्गावर होमस्टे, ढाबा, वर्कशॉप, भाड्याचे दुकान किंवा पेट्रोल पंप चालवता? ThumpNation रायडर्स तुम्हाला इथे शोधतील.
+      kind: तुम्ही रायडर्सना काय देता?
+      insurer_note: 'विमा कंपन्या: कृपया थेट ThumpNation टीमशी संपर्क करा.'
+      name: व्यवसायाचे नाव
+      city: गाव किंवा शहर
+      state: राज्य
+      description: रायडर्सना काय मिळते
+      description_placeholder: उदा. 8 खोल्या, गरम पाणी, जेवण, झाकलेली बाइक पार्किंग
+      price_note: किंमत
+      price_placeholder: उदा. प्रति रात्र ₹2,000 पासून
+      hours: उघडण्याची वेळ
+      contact_heading: आम्ही तुमच्याशी संपर्क कसा करावा
+      contact_name: तुमचे नाव
+      phone: मोबाइल नंबर
+      email: ईमेल
+      website: वेबसाइट (ऐच्छिक)
+      contact_note: मोबाइल नंबर किंवा ईमेल द्या. मंजुरीनंतरच रायडर्स तुमची संपर्क माहिती पाहतील.
+      submit: अर्ज पाठवा
+  insurance:
+    title: विमा
+    ready: विमा माहिती जोडली
+    todo_included: तुमच्या ग्रुप अपघात विम्यासाठी नॉमिनीचे नाव द्या
+    todo_own: राइडच्या दिवसापूर्वी तुमची विमा पॉलिसी जोडा
+    add: विमा माहिती जोडा
+    change: बदला
+    saved: तुमची विमा माहिती सेव्ह झाली.
+    missing: अजून जोडलेली नाही
+    nominee_intro: या राइडवर तुम्हाला काही झाल्यास रक्कम तुमच्या नॉमिनीला मिळेल.
+    nominee_name: नॉमिनीचे पूर्ण नाव
+    nominee_relation: तुमच्याशी नाते
+    relation_placeholder: उदा. आई, जोडीदार
+    own_insurer: विमा कंपनी
+    own_policy_number: पॉलिसी नंबर
+    policy_copy: तुमच्या पॉलिसीची प्रत (ऐच्छिक)
+    policy_copy_hint: PDF किंवा फोटो, 5 MB पेक्षा कमी.
+    policy_on_file: एक प्रत आधीच आहे.
+    own_confirm: माझ्या पॉलिसीत मोटरसायकल चालवणे कव्हर आहे आणि या राइडच्या तारखांसाठी वैयक्तिक अपघात विमा आहे.
+    who_sees: ही माहिती फक्त तुम्ही आणि राइड आयोजक पाहू शकतात.
+    save: विमा माहिती सेव्ह करा
+    back: माझ्या राइड्सवर परत
+  notifications:
+    kinds:
+      partner_applied:
+        title: 'नवीन भागीदार अर्ज: %{name}'
+        body: "%{place} मधील %{name} सूचीत येऊ इच्छिते. ॲडमिन → पार्टनर्समध्ये तपासून मंजुरी द्या."
+  activerecord:
+    attributes:
+      partner:
+        kind: प्रकार
+        name: व्यवसायाचे नाव
+        city: गाव किंवा शहर
+        phone: मोबाइल नंबर
+        email: ईमेल
+        website: वेबसाइट
+      ride_request:
+        insurance_nominee_name: नॉमिनीचे नाव
+        insurance_nominee_relation: नाते
+        own_insurer: विमा कंपनी
+        own_policy_number: पॉलिसी नंबर
+        own_policy_covers_riding: पुष्टी
+        insurance_policy: पॉलिसीची प्रत
+    errors:
+      models:
+        partner:
+          contact_missing: कृपया मोबाइल नंबर किंवा ईमेल द्या.
+        ride_request:
+          attributes:
+            insurance_policy:
+              wrong_type: PDF, JPEG, PNG किंवा WebP फाइल असावी
+              too_big: 5 MB पेक्षा कमी असावी
+            own_policy_covers_riding:
+              accepted: 'वर टिक करणे आवश्यक: तुमच्या पॉलिसीत मोटरसायकल चालवणे कव्हर असावे'

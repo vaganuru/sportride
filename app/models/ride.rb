@@ -5,6 +5,17 @@ class Ride < ApplicationRecord
   has_many :reviews, dependent: :destroy
   has_one_attached :cover_photo
   belongs_to :cancellation_policy, optional: true
+  has_many :ride_stops, -> { in_order }, dependent: :destroy, inverse_of: :ride
+  has_many :partners, through: :ride_stops
+  belongs_to :insurer, class_name: "Partner", optional: true, inverse_of: :insured_rides
+
+  INSURANCE_MODES = %w[included bring_own].freeze
+  with_options if: -> { has_attribute?(:insurance_mode) } do
+    validates :insurance_mode, inclusion: { in: INSURANCE_MODES }
+    validates :insurance_sum_insured_cents, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+    validates :insurance_covers, length: { maximum: 2000 }
+    validate :insurer_is_an_insurer
+  end
 
   COVER_TYPES = %w[image/jpeg image/png image/webp].freeze
   # (Guarded so older data migrations, which run before these columns exist, still work.)
@@ -88,6 +99,29 @@ class Ride < ApplicationRecord
   def inclusion_items = lines_of(inclusions)
   def exclusion_items = lines_of(exclusions)
   def itinerary_items = lines_of(itinerary)
+  def insurance_cover_items = lines_of(insurance_covers)
+
+  # Admin form works in whole rupees/euros.
+  def insurance_sum_insured
+    insurance_sum_insured_cents && insurance_sum_insured_cents / 100
+  end
+
+  def insurance_sum_insured=(value)
+    self.insurance_sum_insured_cents = value.present? ? (value.to_s.delete(",").to_d * 100).to_i : nil
+  end
+
+  def insurance_included?
+    has_attribute?(:insurance_mode) && insurance_mode == "included"
+  end
+
+  # Stops grouped by day: { 1 => [stop, …], 2 => […] }
+  def stops_by_day
+    ride_stops.includes(:partner).select { |stop| stop.partner.approved? }.group_by(&:day)
+  end
+
+  def help_along_route
+    Partner.help_near(self, exclude: ride_stops.map(&:partner_id))
+  end
 
   # Rides have a start time; the itinerary (one line per day) tells us how long they last.
   def ends_at
@@ -181,6 +215,10 @@ class Ride < ApplicationRecord
   end
 
   private
+    def insurer_is_an_insurer
+      errors.add(:insurer, "must be an approved insurer partner") if insurer && !(insurer.kind == "insurer" && insurer.approved?)
+    end
+
     def cover_photo_is_a_small_image
       return unless cover_photo.attached?
 

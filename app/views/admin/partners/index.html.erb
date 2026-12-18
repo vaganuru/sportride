@@ -1,0 +1,57 @@
+<% content_for :title, "Partners · Admin" %>
+<%= render "admin/nav" %>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-3xl font-extrabold">Partners</h1>
+    <p class="text-gray-600">Stays, food stops, mechanics, rental shops, fuel, medical help and insurers. Businesses apply on the services page; approved ones show to riders.</p>
+  </div>
+  <%= link_to "Add partner", new_admin_partner_path, class: "btn-primary" %>
+</div>
+
+<nav class="mb-4 flex flex-wrap gap-2 text-sm" aria-label="Filter partners">
+  <%= link_to "All (#{@counts.values.sum})", admin_partners_path, class: @status ? "btn-secondary !py-1" : "btn-primary !py-1" %>
+  <% Partner::STATUSES.each do |status| %>
+    <%= link_to "#{status.humanize} (#{@counts[status].to_i})", admin_partners_path(status: status),
+          class: @status == status ? "btn-primary !py-1" : "btn-secondary !py-1" %>
+  <% end %>
+</nav>
+
+<div class="overflow-x-auto rounded-xl bg-white shadow-sm ring-1 ring-gray-200">
+  <table class="min-w-full divide-y divide-gray-200 text-sm">
+    <thead class="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-500">
+      <tr>
+        <th class="px-4 py-3">Type</th>
+        <th class="px-4 py-3">Business</th>
+        <th class="px-4 py-3">Place</th>
+        <th class="px-4 py-3">Contact</th>
+        <th class="px-4 py-3">Status</th>
+        <th class="px-4 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      <% @partners.each do |partner| %>
+        <tr class="<%= 'bg-amber-50' if partner.status == 'applied' %>">
+          <td class="px-4 py-3"><%= partner.kind.humanize %></td>
+          <td class="px-4 py-3">
+            <p class="font-semibold"><%= partner.name %><% if partner.demo %> <span class="badge bg-gray-100 text-gray-600">sample</span><% end %></p>
+            <% if partner.description.present? %><p class="max-w-md text-xs text-gray-600"><%= partner.description.truncate(140) %></p><% end %>
+          </td>
+          <td class="px-4 py-3"><%= partner.place %><% unless partner.point %><br><span class="text-xs text-amber-700">No map point</span><% end %></td>
+          <td class="px-4 py-3 text-xs"><%= [ partner.contact_name, partner.phone, partner.email ].compact_blank.join(" · ") %></td>
+          <td class="px-4 py-3"><%= partner.status.humanize %></td>
+          <td class="whitespace-nowrap px-4 py-3 text-right">
+            <% unless partner.approved? %>
+              <%= button_to "Approve", approve_admin_partner_path(partner), method: :patch, class: "font-semibold text-green-700", form_class: "inline" %>
+            <% end %>
+            <% if partner.status == "applied" %>
+              <%= button_to "Reject", reject_admin_partner_path(partner), method: :patch, class: "ml-2 font-semibold text-red-700", form_class: "inline" %>
+            <% end %>
+            <%= link_to "Edit", edit_admin_partner_path(partner), class: "ml-2 font-semibold text-brand-600" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <% if @partners.empty? %><p class="p-4 text-sm text-gray-500">No partners here yet.</p><% end %>
+</div>

@@ -146,6 +146,34 @@
     <%= form.hidden_field :route_points_json, value: ride.route_points_json, data: { map_picker_target: "route" } %>
   </fieldset>
 
+  <fieldset class="card space-y-4">
+    <legend class="px-1 text-lg font-bold">Insurance</legend>
+    <p class="text-sm text-gray-600">
+      Either the ride includes group accident cover from an insurer partner (riders then name a nominee after booking),
+      or riders bring their own cover and add their policy on My rides before ride day.
+    </p>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <%= form.label :insurance_mode, "Cover", class: "label" %>
+        <%= form.select :insurance_mode, [ [ "Group accident cover included", "included" ], [ "Riders bring their own", "bring_own" ] ], {}, class: "input" %>
+      </div>
+      <div>
+        <%= form.label :insurer_id, "Insurer partner (for included cover)", class: "label" %>
+        <%= form.select :insurer_id, Partner.approved.where(kind: "insurer").order(:name).map { |p| [ p.name, p.id ] },
+              { include_blank: "—" }, class: "input" %>
+      </div>
+      <div>
+        <%= form.label :insurance_sum_insured, "Sum insured per rider (#{ride.currency})", class: "label" %>
+        <%= form.number_field :insurance_sum_insured, min: 1, step: 1, class: "input" %>
+      </div>
+    </div>
+    <div>
+      <%= form.label :insurance_covers, "What's covered / minimum cover riders need (one per line)", class: "label" %>
+      <%= form.text_area :insurance_covers, rows: 4, maxlength: 2000, class: "input",
+            placeholder: "e.g. Accidental death: ₹5,00,000" %>
+    </div>
+  </fieldset>
+
   <div class="flex items-center gap-3">
     <%= form.button "Save ride", class: "btn-primary" %>
     <%= link_to "Cancel", admin_rides_path, class: "btn-secondary" %>

@@ -1,0 +1,125 @@
+# Ride services, partners and insurance (generated)
+en:
+  services:
+    nav: Services
+    title: Ride services
+    intro: Places to stay, food stops, mechanics, rental shops, fuel and medical help for ThumpNation riders. Sample data for the demo.
+    filter: Filter by type
+    all: All (%{n})
+    map_label: Map of ride services
+    empty: No services listed yet.
+    join_cta: List your business
+    browse_all: See all ride services
+    directions: Map
+    applied: Thanks! We'll check your details and call you before your business is listed.
+    too_many: Too many applications from here. Please try again in a few minutes.
+    how:
+      heading: How partnering works
+      step1: 'Tell us about your business: what you offer riders, where, and how to reach you.'
+      step2: A ThumpNation organizer checks the details and calls you.
+      step3: Once approved, you're listed here and added to rides that pass your way.
+    kinds:
+      stay: Stay
+      food: Food stop
+      mechanic: Mechanic
+      rental: Bike rental
+      fuel: Fuel
+      medical: Medical help
+      insurer: Insurance
+    kinds_plural:
+      stay: Stays
+      food: Food stops
+      mechanic: Mechanics
+      rental: Bike rentals
+      fuel: Fuel
+      medical: Medical help
+      insurer: Insurance
+    on_ride:
+      heading: Services on this ride
+      day: Day %{n}
+      help_heading: Help along the route
+      help_intro: Mechanics, fuel and medical help within %{km} km of the route.
+      km_from_route: About %{km} km from the route
+      none_yet: The organizer hasn't added services for this ride yet.
+    insurance:
+      included_heading: Group accident cover included
+      up_to: up to %{amount} per rider
+      by: Provided by %{insurer}
+      bring_own_heading: Bring your own insurance
+      bring_own_intro: 'This ride doesn''t include insurance. Your policy needs at least:'
+      included_next: After booking, name a nominee on My rides.
+      bring_own_next: After booking, add your policy on My rides before ride day.
+    join:
+      title: List your business
+      intro: Run a homestay, dhaba, workshop, rental shop or fuel stop on a riding route? Riders on ThumpNation rides will find you here.
+      kind: What do you offer riders?
+      insurer_note: 'Insurance companies: please contact the ThumpNation team directly.'
+      name: Business name
+      city: Town or city
+      state: State
+      description: What riders get
+      description_placeholder: e.g. 8 rooms, hot water, dinner, covered bike parking
+      price_note: Price
+      price_placeholder: e.g. From ₹2,000/night
+      hours: Opening hours
+      contact_heading: How we reach you
+      contact_name: Your name
+      phone: Mobile number
+      email: Email
+      website: Website (optional)
+      contact_note: Give a mobile number or an email. Riders only see your contact details after you're approved.
+      submit: Send application
+  insurance:
+    title: Insurance
+    ready: Insurance details added
+    todo_included: Name a nominee for your group accident cover
+    todo_own: Add your insurance policy before ride day
+    add: Add insurance details
+    change: Change
+    saved: Your insurance details are saved.
+    missing: Not added yet
+    nominee_intro: Your nominee receives the payout if something happens to you on this ride.
+    nominee_name: Nominee's full name
+    nominee_relation: Relationship to you
+    relation_placeholder: e.g. Mother, Spouse
+    own_insurer: Insurance company
+    own_policy_number: Policy number
+    policy_copy: Copy of your policy (optional)
+    policy_copy_hint: PDF or photo, under 5 MB.
+    policy_on_file: A copy is already on file.
+    own_confirm: My policy covers riding a motorcycle and includes personal accident cover for the dates of this ride.
+    who_sees: Only you and the ride organizers see these details.
+    save: Save insurance details
+    back: Back to My rides
+  notifications:
+    kinds:
+      partner_applied:
+        title: 'New partner application: %{name}'
+        body: "%{name} in %{place} wants to be listed. Check and approve it in Admin → Partners."
+  activerecord:
+    attributes:
+      partner:
+        kind: Type
+        name: Business name
+        city: Town or city
+        phone: Mobile number
+        email: Email
+        website: Website
+      ride_request:
+        insurance_nominee_name: Nominee's name
+        insurance_nominee_relation: Relationship
+        own_insurer: Insurance company
+        own_policy_number: Policy number
+        own_policy_covers_riding: Confirmation
+        insurance_policy: Policy copy
+    errors:
+      models:
+        partner:
+          contact_missing: Please give a mobile number or an email.
+        ride_request:
+          attributes:
+            insurance_policy:
+              wrong_type: must be a PDF, JPEG, PNG or WebP file
+              too_big: must be under 5 MB
+            own_policy_covers_riding:
+              accepted: 'must be ticked: your policy must cover motorcycle riding'

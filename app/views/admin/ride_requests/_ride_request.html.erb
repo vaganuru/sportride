@@ -39,6 +39,17 @@
     <% if ride_request.notes.present? %>
       <p class="mt-1 text-sm italic text-gray-600">“<%= ride_request.notes %>”</p>
     <% end %>
+    <% if ride_request.status.in?(%w[pending confirmed]) %>
+      <p class="mt-1 text-sm">
+        Insurance:
+        <% if ride_request.insurance_ready? %>
+          <span class="font-semibold text-green-800"><%= ride_request.ride.insurance_included? ? "nominee" : "own policy" %>: <%= ride_request.insurance_summary %></span>
+          <% if ride_request.insurance_policy.attached? %>· <%= link_to "policy copy", rails_blob_path(ride_request.insurance_policy, disposition: "inline"), target: "_blank", rel: "noopener", class: "underline" %><% end %>
+        <% else %>
+          <span class="font-semibold text-amber-700">not added yet</span>
+        <% end %>
+      </p>
+    <% end %>
   </div>
 
   <div class="flex flex-col items-end gap-2">

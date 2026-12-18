@@ -1,0 +1,125 @@
+# Ride services, partners and insurance (generated)
+es:
+  services:
+    nav: Servicios
+    title: Servicios de ruta
+    intro: Alojamientos, paradas para comer, mecánicos, alquiler de motos, gasolineras y ayuda médica para los moteros de ThumpNation. Datos de ejemplo para la demo.
+    filter: Filtrar por tipo
+    all: Todos (%{n})
+    map_label: Mapa de servicios
+    empty: Aún no hay servicios.
+    join_cta: Añadir mi negocio
+    browse_all: Ver todos los servicios
+    directions: Mapa
+    applied: "¡Gracias! Revisaremos tus datos y te llamaremos antes de publicar tu negocio."
+    too_many: Demasiadas solicitudes desde aquí. Inténtalo de nuevo en unos minutos.
+    how:
+      heading: Cómo funciona ser socio
+      step1: 'Cuéntanos sobre tu negocio: qué ofreces a los moteros, dónde y cómo contactarte.'
+      step2: Un organizador de ThumpNation revisa los datos y te llama.
+      step3: Tras la aprobación apareces aquí y te añadimos a las rutas que pasan por tu zona.
+    kinds:
+      stay: Alojamiento
+      food: Parada para comer
+      mechanic: Mecánico
+      rental: Alquiler de motos
+      fuel: Gasolinera
+      medical: Ayuda médica
+      insurer: Seguro
+    kinds_plural:
+      stay: Alojamientos
+      food: Paradas para comer
+      mechanic: Mecánicos
+      rental: Alquiler de motos
+      fuel: Gasolineras
+      medical: Ayuda médica
+      insurer: Seguros
+    on_ride:
+      heading: Servicios de esta ruta
+      day: Día %{n}
+      help_heading: Ayuda en el camino
+      help_intro: Mecánicos, gasolineras y ayuda médica a menos de %{km} km de la ruta.
+      km_from_route: A unos %{km} km de la ruta
+      none_yet: El organizador aún no ha añadido servicios a esta ruta.
+    insurance:
+      included_heading: Seguro de accidentes de grupo incluido
+      up_to: hasta %{amount} por motero
+      by: Ofrecido por %{insurer}
+      bring_own_heading: Trae tu propio seguro
+      bring_own_intro: 'Esta ruta no incluye seguro. Tu póliza debe cubrir al menos:'
+      included_next: Después de reservar, indica un beneficiario en Mis rutas.
+      bring_own_next: Después de reservar, añade tu póliza en Mis rutas antes del día de la ruta.
+    join:
+      title: Añadir mi negocio
+      intro: "¿Llevas una casa rural, un bar de carretera, un taller, un alquiler o una gasolinera en una ruta motera? Los moteros de ThumpNation te encontrarán aquí."
+      kind: "¿Qué ofreces a los moteros?"
+      insurer_note: 'Aseguradoras: contactad directamente con el equipo de ThumpNation.'
+      name: Nombre del negocio
+      city: Pueblo o ciudad
+      state: Estado o región
+      description: Qué encuentran los moteros
+      description_placeholder: p. ej. 8 habitaciones, agua caliente, cena, parking cubierto para motos
+      price_note: Precio
+      price_placeholder: p. ej. desde ₹2.000 la noche
+      hours: Horario
+      contact_heading: Cómo contactarte
+      contact_name: Tu nombre
+      phone: Móvil
+      email: Correo electrónico
+      website: Web (opcional)
+      contact_note: Indica un móvil o un correo. Los moteros solo ven tus datos de contacto tras la aprobación.
+      submit: Enviar solicitud
+  insurance:
+    title: Seguro
+    ready: Datos del seguro añadidos
+    todo_included: Indica un beneficiario para el seguro de accidentes de grupo
+    todo_own: Añade tu póliza antes del día de la ruta
+    add: Añadir datos del seguro
+    change: Cambiar
+    saved: Tus datos del seguro se han guardado.
+    missing: Aún no añadidos
+    nominee_intro: Tu beneficiario recibe la indemnización si te pasa algo en esta ruta.
+    nominee_name: Nombre completo del beneficiario
+    nominee_relation: Relación contigo
+    relation_placeholder: p. ej. Madre, Pareja
+    own_insurer: Compañía de seguros
+    own_policy_number: Número de póliza
+    policy_copy: Copia de tu póliza (opcional)
+    policy_copy_hint: PDF o foto, de menos de 5 MB.
+    policy_on_file: Ya hay una copia guardada.
+    own_confirm: Mi póliza cubre conducir una moto e incluye seguro de accidentes para las fechas de esta ruta.
+    who_sees: Solo tú y los organizadores de la ruta veis estos datos.
+    save: Guardar datos del seguro
+    back: Volver a Mis rutas
+  notifications:
+    kinds:
+      partner_applied:
+        title: 'Nueva solicitud de socio: %{name}'
+        body: "%{name} en %{place} quiere aparecer en la lista. Revísalo y apruébalo en Admin → Socios."
+  activerecord:
+    attributes:
+      partner:
+        kind: Tipo
+        name: Nombre del negocio
+        city: Pueblo o ciudad
+        phone: Móvil
+        email: Correo electrónico
+        website: Web
+      ride_request:
+        insurance_nominee_name: Nombre del beneficiario
+        insurance_nominee_relation: Relación
+        own_insurer: Compañía de seguros
+        own_policy_number: Número de póliza
+        own_policy_covers_riding: Confirmación
+        insurance_policy: Copia de la póliza
+    errors:
+      models:
+        partner:
+          contact_missing: Indica un móvil o un correo electrónico.
+        ride_request:
+          attributes:
+            insurance_policy:
+              wrong_type: debe ser un archivo PDF, JPEG, PNG o WebP
+              too_big: debe pesar menos de 5 MB
+            own_policy_covers_riding:
+              accepted: 'debe estar marcada: tu póliza debe cubrir conducir una moto'

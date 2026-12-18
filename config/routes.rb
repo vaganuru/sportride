@@ -11,7 +11,10 @@ Rails.application.routes.draw do
   end
   resources :ride_requests, only: %i[index destroy], path: "my-rides" do # destroy = cancel
     get :cancel, on: :member # refund preview before cancelling
+    resource :insurance, only: %i[edit update], controller: "ride_insurances"
   end
+  # Ride services: stays, food, mechanics, rentals, fuel, medical help, insurers.
+  resources :partners, only: %i[index new create], path: "services"
   # One-page booking slip; the token link is what goes to WhatsApp (works without signing in).
   get "slip/:token", to: "booking_slips#show", as: :booking_slip
   get "responsibilities", to: "pages#responsibilities"
@@ -48,6 +51,13 @@ Rails.application.routes.draw do
     resources :reminders, only: :create
     resources :group_enquiries, only: %i[index update]
     resources :rental_items, except: :show
+    resources :partners, except: :show do
+      member do
+        patch :approve
+        patch :reject
+      end
+    end
+    resources :ride_stops, only: %i[create destroy]
     resources :users, only: %i[index show update] do
       member do
         patch :suspend

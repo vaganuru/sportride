@@ -1,0 +1,73 @@
+<%= form_with model: [ :admin, partner ], class: "card space-y-4" do |form| %>
+  <%= render "shared/errors", record: partner %>
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div>
+      <%= form.label :kind, "Type", class: "label" %>
+      <%= form.select :kind, Partner::KINDS.map { |k| [ k.humanize, k ] }, {}, class: "input" %>
+    </div>
+    <div class="sm:col-span-2">
+      <%= form.label :name, "Business name", class: "label" %>
+      <%= form.text_field :name, required: true, maxlength: 100, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :city, "Town or city", class: "label" %>
+      <%= form.text_field :city, required: true, maxlength: 80, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :state, "State", class: "label" %>
+      <%= form.text_field :state, maxlength: 80, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :region, class: "label" %>
+      <%= form.select :region, Ride.regions.keys.map { |r| [ r.humanize, r ] }, {}, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :lat, "Latitude", class: "label" %>
+      <%= form.number_field :lat, step: "any", min: -90, max: 90, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :lng, "Longitude", class: "label" %>
+      <%= form.number_field :lng, step: "any", min: -180, max: 180, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :status, class: "label" %>
+      <%= form.select :status, Partner::STATUSES.map { |s| [ s.humanize, s ] }, {}, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :contact_name, "Contact person", class: "label" %>
+      <%= form.text_field :contact_name, maxlength: 80, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :phone, "Mobile (+91…)", class: "label" %>
+      <%= form.telephone_field :phone, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :email, class: "label" %>
+      <%= form.email_field :email, class: "input" %>
+    </div>
+    <div>
+      <%= form.label :website, class: "label" %>
+      <%= form.url_field :website, placeholder: "https://", class: "input" %>
+    </div>
+    <div>
+      <%= form.label :price_note, "Price note", class: "label" %>
+      <%= form.text_field :price_note, maxlength: 120, placeholder: "From ₹2,500/night", class: "input" %>
+    </div>
+    <div>
+      <%= form.label :hours, "Opening hours", class: "label" %>
+      <%= form.text_field :hours, maxlength: 120, placeholder: "08:00–20:00", class: "input" %>
+    </div>
+  </div>
+  <div>
+    <%= form.label :description, "What riders get", class: "label" %>
+    <%= form.text_area :description, rows: 3, maxlength: 1000, class: "input" %>
+  </div>
+  <div class="flex gap-3">
+    <%= form.button "Save partner", class: "btn-primary" %>
+    <%= link_to "Cancel", admin_partners_path, class: "btn-secondary" %>
+  </div>
+<% end %>
+<% if partner.persisted? %>
+  <%= button_to "Remove partner", admin_partner_path(partner), method: :delete, class: "btn-danger mt-6",
+        form: { data: { turbo_confirm: "Remove #{partner.name}? It is also taken off every ride." } } %>
+<% end %>

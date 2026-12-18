@@ -7,6 +7,50 @@
 </div>
 <%= render "form", ride: @ride %>
 
+<section id="services" class="card mt-10 scroll-mt-6" aria-labelledby="ride-services">
+  <div class="flex flex-wrap items-baseline justify-between gap-3">
+    <h2 id="ride-services" class="text-xl font-bold">Services on this ride</h2>
+    <%= link_to "Manage partners", admin_partners_path, class: "text-sm font-semibold text-brand-600 underline" %>
+  </div>
+  <p class="mt-1 text-sm text-gray-600">Stays, food stops, rental pickups and other partners riders use, day by day. Mechanics, fuel and medical help within <%= Partner::NEAR_ROUTE_KM %> km of the route are shown to riders automatically.</p>
+
+  <% stops = @ride.ride_stops.includes(:partner) %>
+  <% if stops.any? %>
+    <ul class="mt-4 divide-y divide-gray-100 text-sm">
+      <% stops.each do |stop| %>
+        <li class="flex flex-wrap items-center justify-between gap-3 py-2">
+          <span><strong>Day <%= stop.day %></strong> · <%= stop.partner.kind.humanize %> · <%= stop.partner.name %>, <%= stop.partner.city %><% if stop.note.present? %> · <span class="text-gray-600"><%= stop.note %></span><% end %></span>
+          <%= button_to "Remove", admin_ride_stop_path(stop), method: :delete, class: "text-sm font-semibold text-red-700 hover:underline" %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="mt-4 text-sm text-gray-500">No services added yet.</p>
+  <% end %>
+
+  <% options = Partner.approved.where(region: @ride.region).where.not(kind: "insurer").by_kind %>
+  <% if options.any? %>
+    <%= form_with model: RideStop.new(ride: @ride), url: admin_ride_stops_path, class: "mt-4 grid gap-3 sm:grid-cols-[1fr_6rem_1fr_auto] sm:items-end" do |f| %>
+      <%= f.hidden_field :ride_id %>
+      <div>
+        <%= f.label :partner_id, "Partner", class: "label" %>
+        <%= f.select :partner_id, options.group_by(&:kind).map { |kind, list| [ kind.humanize, list.map { |p| [ "#{p.name} · #{p.city}", p.id ] } ] }.then { |g| grouped_options_for_select(g) }, {}, class: "input" %>
+      </div>
+      <div>
+        <%= f.label :day, "Day", class: "label" %>
+        <%= f.number_field :day, min: 1, max: 30, value: 1, class: "input" %>
+      </div>
+      <div>
+        <%= f.label :note, "Note for riders", class: "label" %>
+        <%= f.text_field :note, maxlength: 200, placeholder: "e.g. Night 1, or Lunch", class: "input" %>
+      </div>
+      <%= f.button "Add", class: "btn-secondary" %>
+    <% end %>
+  <% else %>
+    <p class="mt-4 text-sm text-gray-500">No approved partners in this region yet. <%= link_to "Add one", new_admin_partner_path, class: "underline" %>.</p>
+  <% end %>
+</section>
+
 <% if @ride.persisted? && !@ride.cancelled? %>
   <section class="mt-10 grid gap-6 lg:grid-cols-2" aria-labelledby="ride-changes">
     <h2 id="ride-changes" class="sr-only">Postpone or cancel this ride</h2>

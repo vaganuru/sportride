@@ -1,0 +1,125 @@
+# Ride services, partners and insurance (generated)
+it:
+  services:
+    nav: Servizi
+    title: Servizi per i giri
+    intro: Alloggi, soste per mangiare, meccanici, noleggi, benzinai e assistenza medica per i motociclisti ThumpNation. Dati di esempio per la demo.
+    filter: Filtra per tipo
+    all: Tutti (%{n})
+    map_label: Mappa dei servizi
+    empty: Nessun servizio ancora presente.
+    join_cta: Inserisci la tua attività
+    browse_all: Vedi tutti i servizi
+    directions: Mappa
+    applied: Grazie! Controlliamo i dati e ti chiamiamo prima di pubblicare la tua attività.
+    too_many: Troppe richieste da qui. Riprova tra qualche minuto.
+    how:
+      heading: Come funziona la collaborazione
+      step1: 'Raccontaci la tua attività: cosa offri ai motociclisti, dove e come contattarti.'
+      step2: Un organizzatore ThumpNation controlla i dati e ti chiama.
+      step3: Dopo l'approvazione compari qui e vieni aggiunto ai giri che passano da te.
+    kinds:
+      stay: Alloggio
+      food: Sosta per mangiare
+      mechanic: Meccanico
+      rental: Noleggio moto
+      fuel: Carburante
+      medical: Assistenza medica
+      insurer: Assicurazione
+    kinds_plural:
+      stay: Alloggi
+      food: Soste per mangiare
+      mechanic: Meccanici
+      rental: Noleggi moto
+      fuel: Carburante
+      medical: Assistenza medica
+      insurer: Assicurazione
+    on_ride:
+      heading: Servizi di questo giro
+      day: Giorno %{n}
+      help_heading: Aiuto lungo il percorso
+      help_intro: Meccanici, benzinai e assistenza medica entro %{km} km dal percorso.
+      km_from_route: Circa %{km} km dal percorso
+      none_yet: L'organizzatore non ha ancora aggiunto servizi per questo giro.
+    insurance:
+      included_heading: Assicurazione infortuni di gruppo inclusa
+      up_to: fino a %{amount} a persona
+      by: Fornita da %{insurer}
+      bring_own_heading: Porta la tua assicurazione
+      bring_own_intro: 'Questo giro non include l''assicurazione. La tua polizza deve coprire almeno:'
+      included_next: Dopo la prenotazione, indica un beneficiario in I miei giri.
+      bring_own_next: Dopo la prenotazione, aggiungi la tua polizza in I miei giri prima del giorno del giro.
+    join:
+      title: Inserisci la tua attività
+      intro: Gestisci un B&B, una trattoria, un'officina, un noleggio o un distributore lungo un percorso motociclistico? I motociclisti ThumpNation ti troveranno qui.
+      kind: Cosa offri ai motociclisti?
+      insurer_note: 'Compagnie assicurative: contattate direttamente il team ThumpNation.'
+      name: Nome dell'attività
+      city: Paese o città
+      state: Stato
+      description: Cosa trovano i motociclisti
+      description_placeholder: es. 8 camere, acqua calda, cena, parcheggio moto coperto
+      price_note: Prezzo
+      price_placeholder: es. da ₹2.000 a notte
+      hours: Orari di apertura
+      contact_heading: Come contattarti
+      contact_name: Il tuo nome
+      phone: Cellulare
+      email: Email
+      website: Sito web (facoltativo)
+      contact_note: Indica un cellulare o un'email. I motociclisti vedono i tuoi contatti solo dopo l'approvazione.
+      submit: Invia richiesta
+  insurance:
+    title: Assicurazione
+    ready: Dati assicurativi inseriti
+    todo_included: Indica un beneficiario per l'assicurazione infortuni di gruppo
+    todo_own: Aggiungi la tua polizza prima del giorno del giro
+    add: Inserisci i dati assicurativi
+    change: Modifica
+    saved: I tuoi dati assicurativi sono stati salvati.
+    missing: Non ancora inseriti
+    nominee_intro: Il beneficiario riceve l'indennizzo se ti succede qualcosa durante questo giro.
+    nominee_name: Nome completo del beneficiario
+    nominee_relation: Rapporto con te
+    relation_placeholder: es. Madre, Coniuge
+    own_insurer: Compagnia assicurativa
+    own_policy_number: Numero di polizza
+    policy_copy: Copia della polizza (facoltativa)
+    policy_copy_hint: PDF o foto, meno di 5 MB.
+    policy_on_file: Una copia è già presente.
+    own_confirm: La mia polizza copre la guida della moto e include l'assicurazione infortuni per le date di questo giro.
+    who_sees: Solo tu e gli organizzatori del giro vedete questi dati.
+    save: Salva i dati assicurativi
+    back: Torna a I miei giri
+  notifications:
+    kinds:
+      partner_applied:
+        title: 'Nuova richiesta di partner: %{name}'
+        body: "%{name} a %{place} vuole essere inserito. Controlla e approva in Admin → Partner."
+  activerecord:
+    attributes:
+      partner:
+        kind: Tipo
+        name: Nome dell'attività
+        city: Paese o città
+        phone: Cellulare
+        email: Email
+        website: Sito web
+      ride_request:
+        insurance_nominee_name: Nome del beneficiario
+        insurance_nominee_relation: Rapporto
+        own_insurer: Compagnia assicurativa
+        own_policy_number: Numero di polizza
+        own_policy_covers_riding: Conferma
+        insurance_policy: Copia della polizza
+    errors:
+      models:
+        partner:
+          contact_missing: Indica un cellulare o un'email.
+        ride_request:
+          attributes:
+            insurance_policy:
+              wrong_type: deve essere un file PDF, JPEG, PNG o WebP
+              too_big: deve essere inferiore a 5 MB
+            own_policy_covers_riding:
+              accepted: 'va spuntata: la tua polizza deve coprire la guida della moto'

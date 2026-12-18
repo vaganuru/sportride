@@ -1,0 +1,4 @@
+<% content_for :title, "Edit partner · Admin" %>
+<%= render "admin/nav" %>
+<h1 class="mb-6 text-3xl font-extrabold">Edit “<%= @partner.name %>”</h1>
+<%= render "form", partner: @partner %>
