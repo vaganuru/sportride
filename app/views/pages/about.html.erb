@@ -1,0 +1,67 @@
+<% content_for :title, "#{t('about.title')} · ThumpNation" %>
+
+<div class="mx-auto max-w-4xl font-display">
+  <section class="relative overflow-hidden rounded-2xl bg-ink px-6 py-10 text-white sm:px-10 sm:py-12">
+    <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full" viewBox="0 0 800 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 70 L90 38 L160 60 L250 20 L340 56 L420 34 L520 66 L610 40 L700 68 L800 46 L800 110 L0 110 Z" fill="#ffffff" fill-opacity="0.04"/>
+      <path d="M0 92 L120 64 L230 86 L340 58 L460 84 L580 70 L700 90 L800 76 L800 110 L0 110 Z" fill="#ffffff" fill-opacity="0.06"/>
+    </svg>
+    <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center">
+      <img src="/logo-shield-192.png" alt="ThumpNation, Biker's Virtual Club" width="84" height="96" class="h-24 w-auto shrink-0">
+      <div>
+        <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-5xl"><%= t("about.title") %></h1>
+        <p class="mt-4 max-w-2xl text-lg text-gray-200"><%= t("about.lead") %></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.problem_heading") %></h2>
+    <p class="mt-3 max-w-3xl text-lg text-gray-700"><%= t("about.problem") %></p>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.today_heading") %></h2>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+      <% { rides: "🏍️", map: "🗺️", seat: "🔑", crew: "👥", safety: "🩺", stories: "📸" }.each do |key, icon| %>
+        <li class="card flex items-start gap-3">
+          <span class="text-2xl leading-none" aria-hidden="true"><%= icon %></span>
+          <span class="text-gray-800"><%= t("about.f_#{key}") %></span>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.who_heading") %></h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      <% %w[solo clubs teams private].each do |key| %>
+        <li class="rounded-full border border-saffron/40 bg-saffron-light px-4 py-2 font-semibold text-ink"><%= t("about.who_#{key}") %></li>
+      <% end %>
+    </ul>
+    <p class="mt-3 max-w-3xl text-gray-700"><%= t("about.who_text") %></p>
+  </section>
+
+  <div class="mt-10 grid gap-4 sm:grid-cols-2">
+    <section class="card">
+      <h2 class="text-xl font-extrabold [font-stretch:85%]"><%= t("about.free_heading") %></h2>
+      <p class="mt-2 text-gray-700"><%= t("about.free_text") %></p>
+    </section>
+    <section class="card">
+      <h2 class="text-xl font-extrabold [font-stretch:85%]"><%= t("about.next_heading") %></h2>
+      <p class="mt-2 text-gray-700"><%= t("about.next_text") %></p>
+    </section>
+  </div>
+
+  <section class="mt-10 rounded-2xl border-2 border-saffron px-6 py-8 text-center">
+    <p class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.tagline") %></p>
+    <div class="mt-5 flex flex-wrap justify-center gap-3">
+      <%= link_to t("about.cta_rides"), rides_path, class: "btn-primary" %>
+      <% unless authenticated? %>
+        <%= link_to t("about.cta_join"), new_registration_path, class: "btn-secondary" %>
+      <% end %>
+      <%= link_to t("about.cta_private"), new_group_enquiry_path, class: "btn-secondary" %>
+    </div>
+    <p class="mt-5 text-sm"><%= link_to t("contact.title"), contact_path, class: "font-semibold text-saffron-dark underline" %></p>
+  </section>
+</div>

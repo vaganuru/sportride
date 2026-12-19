@@ -1,0 +1,23 @@
+# Contact, privacy and terms (generated)
+it:
+  contact:
+    title: Contattaci
+    intro: Domande su un giro, una prenotazione o su come organizzare un viaggio con il tuo gruppo? Scrivici qui.
+    whatsapp_heading: WhatsApp
+    whatsapp_text: Il modo più rapido per raggiungerci, prima o durante un giro.
+    email_heading: Email
+    phone_heading: Telefono
+    booking_tip: 'Ci scrivi per una prenotazione? Indica il numero di prenotazione, ad esempio #000123, così la troviamo subito.'
+    none: Email e telefono compariranno qui a breve. Nel frattempo, le FAQ rispondono alla maggior parte delle domande.
+    faq_heading: Risposte rapide
+    faq_text: 'Pagamenti, cancellazioni, moto a noleggio, assicurazione e cosa portare: la maggior parte delle risposte è nelle FAQ.'
+    groups_heading: Motoclub, team aziendali e gruppi privati
+    groups_text: Dicci date, percorso e numero di persone, e organizzeremo il giro su misura per il tuo gruppo.
+    partners_heading: Gestisci un alloggio, un ristorante, un'officina o un noleggio?
+    partners_text: Inserisci la tua attività lungo i nostri percorsi, così i motociclisti possono trovarti.
+    partners_link: Candidati come partner
+  legal:
+    privacy: Privacy
+    terms: Condizioni d'uso
+    english_only: Questa pagina è in inglese.
+    updated: 'Ultimo aggiornamento: %{date}'

@@ -1,0 +1,52 @@
+<% content_for :title, "#{t('contact.title')} · ThumpNation" %>
+
+<div class="mx-auto max-w-3xl font-display">
+  <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("contact.title") %></h1>
+  <p class="mt-3 text-lg text-gray-600"><%= t("contact.intro") %></p>
+
+  <% whatsapp = support_whatsapp_url %>
+  <% if whatsapp || support_email || support_phone %>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2">
+      <% if whatsapp %>
+        <section class="card">
+          <h2 class="text-lg font-bold"><%= t("contact.whatsapp_heading") %></h2>
+          <p class="mt-1 text-gray-700"><%= t("contact.whatsapp_text") %></p>
+          <a href="<%= whatsapp %>" target="_blank" rel="noopener" class="btn-primary mt-3 inline-flex"><%= t("help.whatsapp") %></a>
+        </section>
+      <% end %>
+      <% if support_email %>
+        <section class="card">
+          <h2 class="text-lg font-bold"><%= t("contact.email_heading") %></h2>
+          <p class="mt-1"><%= mail_to support_email, support_email, class: "font-semibold text-saffron-dark underline break-all" %></p>
+        </section>
+      <% end %>
+      <% if support_phone %>
+        <section class="card">
+          <h2 class="text-lg font-bold"><%= t("contact.phone_heading") %></h2>
+          <p class="mt-1"><a href="tel:<%= support_phone.gsub(/[^\d+]/, "") %>" class="font-semibold text-saffron-dark underline"><%= support_phone %></a></p>
+        </section>
+      <% end %>
+    </div>
+    <p class="mt-3 text-sm text-gray-600"><%= t("contact.booking_tip") %></p>
+  <% else %>
+    <p class="card mt-6 text-gray-700"><%= t("contact.none") %></p>
+  <% end %>
+
+  <div class="mt-8 space-y-3">
+    <section class="card">
+      <h2 class="text-lg font-bold"><%= t("contact.faq_heading") %></h2>
+      <p class="mt-1 text-gray-700"><%= t("contact.faq_text") %></p>
+      <%= link_to t("help.faq_link"), help_path, class: "mt-2 inline-block font-semibold text-saffron-dark underline" %>
+    </section>
+    <section class="card">
+      <h2 class="text-lg font-bold"><%= t("contact.groups_heading") %></h2>
+      <p class="mt-1 text-gray-700"><%= t("contact.groups_text") %></p>
+      <%= link_to t("about.cta_private"), new_group_enquiry_path, class: "mt-2 inline-block font-semibold text-saffron-dark underline" %>
+    </section>
+    <section class="card">
+      <h2 class="text-lg font-bold"><%= t("contact.partners_heading") %></h2>
+      <p class="mt-1 text-gray-700"><%= t("contact.partners_text") %></p>
+      <%= link_to t("contact.partners_link"), new_partner_path, class: "mt-2 inline-block font-semibold text-saffron-dark underline" %>
+    </section>
+  </div>
+</div>

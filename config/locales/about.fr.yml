@@ -1,0 +1,29 @@
+# About page (generated)
+fr:
+  about:
+    title: À propos de ThumpNation
+    nav: À propos
+    lead: ThumpNation est une plateforme de voyage à moto pour les motards qui veulent explorer l'Inde ensemble, sans avoir à tout organiser eux-mêmes.
+    problem_heading: Pourquoi nous l'avons créée
+    problem: 'Organiser une sortie en groupe, c''est souvent une dizaine de discussions WhatsApp, des suppositions sur les hébergements et les stations-service, et aucun plan si une moto tombe en panne en montagne. ThumpNation réunit tout au même endroit : itinéraires choisis, coordination du groupe, hébergements et assistance mécanique. Les motards passent leur temps sur la route, pas dans le chat de groupe.'
+    today_heading: Ce que vous pouvez faire dès aujourd'hui
+    f_rides: Rejoindre des sorties en groupe organisées, de l'escapade du week-end à l'expédition Manali–Leh
+    f_map: Voir tout l'itinéraire sur une carte, avec hébergements, repas, carburant et mécaniciens en chemin
+    f_seat: Demander une place avec votre propre moto ou une moto de location
+    f_crew: 'Organiser une sortie privée avec votre équipe : voter pour les dates, discuter et transformer le projet en sortie'
+    f_safety: Enregistrer une seule fois votre groupe sanguin et votre contact d'urgence, pour que les responsables sachent qui appeler
+    f_stories: Partager photos et récits après chaque sortie
+    who_heading: Avec qui nous roulons
+    who_solo: Motards en solo
+    who_clubs: Clubs de moto
+    who_teams: Équipes d'entreprise
+    who_private: Groupes privés
+    who_text: Chaque voyage est pensé pour ceux qui le font, de l'escapade du week-end à l'expédition au long cours.
+    free_heading: L'adhésion est gratuite, à vie
+    free_text: 'L''application fonctionne en 10 langues : anglais, hindi, télougou, tamoul, kannada, marathi, allemand, italien, français et espagnol.'
+    next_heading: La suite
+    next_text: Une aide aux permis pour les itinéraires réglementés comme le Ladakh et le Spiti, et davantage d'hébergements et d'ateliers partenaires dans toute l'Inde.
+    tagline: Roulez plus. Planifiez moins. Roulez avec ThumpNation.
+    cta_rides: Voir les sorties
+    cta_join: Rejoindre gratuitement
+    cta_private: Organiser une sortie privée

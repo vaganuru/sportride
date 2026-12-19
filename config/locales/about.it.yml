@@ -1,0 +1,29 @@
+# About page (generated)
+it:
+  about:
+    title: Chi è ThumpNation
+    nav: Chi siamo
+    lead: ThumpNation è una piattaforma di mototurismo per chi vuole esplorare l'India insieme, senza la fatica di organizzare tutto da solo.
+    problem_heading: Perché l'abbiamo creata
+    problem: 'Organizzare un giro di gruppo di solito significa una dozzina di chat WhatsApp, tentativi a vuoto su alloggi e distributori e nessun piano se una moto si guasta in montagna. ThumpNation riunisce tutto in un unico posto: percorsi selezionati, coordinamento del gruppo, alloggi e assistenza meccanica. I motociclisti passano il tempo in strada, non nella chat di gruppo.'
+    today_heading: Cosa puoi fare oggi
+    f_rides: Partecipare a giri di gruppo organizzati, dalle gite del weekend alle spedizioni Manali–Leh
+    f_map: Vedere tutto il percorso sulla mappa, con alloggi, cibo, carburante e meccanici lungo la strada
+    f_seat: Richiedere un posto con la tua moto o una moto a noleggio
+    f_crew: 'Organizzare un giro privato con il tuo gruppo: votare le date, chattare e trasformare il piano in un giro'
+    f_safety: Salvare una volta sola gruppo sanguigno e contatto di emergenza, così i capogita sanno chi chiamare
+    f_stories: Condividere foto e racconti dopo ogni giro
+    who_heading: Con chi viaggiamo
+    who_solo: Motociclisti singoli
+    who_clubs: Motoclub
+    who_teams: Team aziendali
+    who_private: Gruppi privati
+    who_text: Ogni viaggio è pensato su misura per chi lo percorre, dalla gita del weekend alla spedizione a lunga distanza.
+    free_heading: L'iscrizione è gratuita, a vita
+    free_text: 'L''app funziona in 10 lingue: inglese, hindi, telugu, tamil, kannada, marathi, tedesco, italiano, francese e spagnolo.'
+    next_heading: Cosa arriva dopo
+    next_text: Assistenza per i permessi sui percorsi riservati come Ladakh e Spiti, e più alloggi e officine partner in tutta l'India.
+    tagline: Guida di più. Pianifica di meno. Viaggia con ThumpNation.
+    cta_rides: Scopri i giri
+    cta_join: Iscriviti gratis
+    cta_private: Organizza un giro privato

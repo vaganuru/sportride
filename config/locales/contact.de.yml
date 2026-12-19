@@ -1,0 +1,23 @@
+# Contact, privacy and terms (generated)
+de:
+  contact:
+    title: Kontakt
+    intro: Fragen zu einer Fahrt, einer Buchung oder zur Planung einer Tour mit deiner Gruppe? Hier erreichst du uns.
+    whatsapp_heading: WhatsApp
+    whatsapp_text: Der schnellste Weg zu uns, vor oder während einer Fahrt.
+    email_heading: E-Mail
+    phone_heading: Telefon
+    booking_tip: 'Du schreibst wegen einer Buchung? Gib deine Buchungsnummer an, zum Beispiel #000123, damit wir sie schnell finden.'
+    none: E-Mail und Telefonnummer erscheinen hier bald. Bis dahin beantworten die FAQ die meisten Fragen.
+    faq_heading: Schnelle Antworten
+    faq_text: 'Zahlung, Stornierung, Mietmotorräder, Versicherung und was du mitnehmen solltest: Die meisten Fragen beantworten die FAQ.'
+    groups_heading: Clubs, Firmenteams und private Gruppen
+    groups_text: Nenn uns Termine, Route und Gruppengröße, und wir planen die Fahrt rund um deine Crew.
+    partners_heading: Du betreibst eine Unterkunft, ein Restaurant, eine Werkstatt oder einen Verleih?
+    partners_text: Trag dein Geschäft entlang unserer Routen ein, damit Fahrer dich finden.
+    partners_link: Als Partner bewerben
+  legal:
+    privacy: Datenschutz
+    terms: Nutzungsbedingungen
+    english_only: Diese Seite ist auf Englisch.
+    updated: 'Zuletzt aktualisiert: %{date}'

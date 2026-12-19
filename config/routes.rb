@@ -19,6 +19,10 @@ Rails.application.routes.draw do
   get "slip/:token", to: "booking_slips#show", as: :booking_slip
   get "responsibilities", to: "pages#responsibilities"
   get "help", to: "pages#help", as: :help
+  get "about", to: "pages#about", as: :about
+  get "contact", to: "pages#contact", as: :contact
+  get "privacy", to: "pages#privacy", as: :privacy
+  get "terms", to: "pages#terms", as: :terms
   get "offline", to: "pages#offline"
   resource :profile, only: %i[edit update]
   resources :notifications, only: %i[index show] do

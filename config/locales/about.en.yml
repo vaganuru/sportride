@@ -1,0 +1,29 @@
+# About page (generated)
+en:
+  about:
+    title: About ThumpNation
+    nav: About
+    lead: ThumpNation is a motorcycle touring platform for riders who want to explore India together, without the hassle of planning it all themselves.
+    problem_heading: Why we built it
+    problem: 'Planning a group ride usually means a dozen WhatsApp threads, guesswork about stays and fuel stops, and no plan if a bike breaks down in the hills. ThumpNation brings it all into one place: curated routes, group coordination, stays and mechanical support. Riders spend their time on the road, not in the group chat.'
+    today_heading: What you can do today
+    f_rides: Join organised group rides, from weekend getaways to Manali–Leh expeditions
+    f_map: See the full route on a map, with stays, food, fuel and mechanics along the way
+    f_seat: Request a seat with your own bike or a rental
+    f_crew: 'Plan a private ride with your crew: vote on dates, chat, and turn the plan into a ride'
+    f_safety: Save your blood group and emergency contact once, so ride leads know who to call
+    f_stories: Share photos and stories after every ride
+    who_heading: Who we ride with
+    who_solo: Solo riders
+    who_clubs: Riding clubs
+    who_teams: Corporate teams
+    who_private: Private groups
+    who_text: Each journey is planned around the people riding it, from a weekend getaway to a long-distance expedition.
+    free_heading: Membership is free, for lifetime
+    free_text: 'The app works in 10 languages: English, Hindi, Telugu, Tamil, Kannada, Marathi, German, Italian, French and Spanish.'
+    next_heading: What's next
+    next_text: Permit assistance for restricted routes like Ladakh and Spiti, and more partner stays and workshops across India.
+    tagline: Ride More. Plan Less. Ride with ThumpNation.
+    cta_rides: Browse rides
+    cta_join: Join free
+    cta_private: Plan a private ride

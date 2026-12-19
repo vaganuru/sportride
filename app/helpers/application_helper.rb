@@ -99,6 +99,15 @@ module ApplicationHelper
     "https://wa.me/#{digits}?text=#{ERB::Util.url_encode(text)}"
   end
 
+  # Contact page details, set on Render as SUPPORT_EMAIL and SUPPORT_PHONE. Hidden until set.
+  def support_email
+    ENV["SUPPORT_EMAIL"].to_s.strip.presence
+  end
+
+  def support_phone
+    ENV["SUPPORT_PHONE"].to_s.strip.presence
+  end
+
   def crew_days(count)
     count.to_i == 1 ? t("crew.day_one") : t("crew.days", n: count)
   end

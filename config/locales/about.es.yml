@@ -1,0 +1,29 @@
+# About page (generated)
+es:
+  about:
+    title: Sobre ThumpNation
+    nav: Sobre nosotros
+    lead: ThumpNation es una plataforma de viajes en moto para quienes quieren recorrer la India juntos, sin el lío de organizarlo todo ellos mismos.
+    problem_heading: Por qué lo creamos
+    problem: 'Planificar una ruta en grupo suele significar una docena de chats de WhatsApp, adivinar alojamientos y gasolineras, y ningún plan si una moto se avería en la montaña. ThumpNation lo reúne todo en un solo lugar: rutas seleccionadas, coordinación del grupo, alojamiento y asistencia mecánica. Los moteros pasan su tiempo en la carretera, no en el chat del grupo.'
+    today_heading: Lo que puedes hacer hoy
+    f_rides: Unirte a rutas en grupo organizadas, desde escapadas de fin de semana hasta expediciones Manali–Leh
+    f_map: Ver toda la ruta en un mapa, con alojamientos, comida, gasolina y mecánicos por el camino
+    f_seat: Solicitar una plaza con tu propia moto o una de alquiler
+    f_crew: 'Planificar una ruta privada con tu grupo: votar fechas, chatear y convertir el plan en una ruta'
+    f_safety: Guardar una sola vez tu grupo sanguíneo y tu contacto de emergencia, para que los guías sepan a quién llamar
+    f_stories: Compartir fotos e historias después de cada ruta
+    who_heading: Con quién rodamos
+    who_solo: Moteros en solitario
+    who_clubs: Clubes moteros
+    who_teams: Equipos de empresa
+    who_private: Grupos privados
+    who_text: Cada viaje se planifica en torno a quienes lo recorren, desde una escapada de fin de semana hasta una expedición de larga distancia.
+    free_heading: La membresía es gratuita, de por vida
+    free_text: 'La app funciona en 10 idiomas: inglés, hindi, telugu, tamil, canarés, maratí, alemán, italiano, francés y español.'
+    next_heading: Lo que viene
+    next_text: Ayuda con los permisos para rutas restringidas como Ladakh y Spiti, y más alojamientos y talleres asociados en toda la India.
+    tagline: Rueda más. Planifica menos. Rueda con ThumpNation.
+    cta_rides: Ver rutas
+    cta_join: Únete gratis
+    cta_private: Planifica una ruta privada

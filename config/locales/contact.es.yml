@@ -1,0 +1,23 @@
+# Contact, privacy and terms (generated)
+es:
+  contact:
+    title: Contacto
+    intro: "¿Preguntas sobre una ruta, una reserva o cómo planificar un viaje con tu grupo? Escríbenos aquí."
+    whatsapp_heading: WhatsApp
+    whatsapp_text: La forma más rápida de contactarnos, antes o durante una ruta.
+    email_heading: Correo electrónico
+    phone_heading: Teléfono
+    booking_tip: "¿Escribes por una reserva? Incluye tu número de reserva, por ejemplo #000123, para que la encontremos rápido."
+    none: El correo y el teléfono aparecerán aquí pronto. Mientras tanto, las preguntas frecuentes responden a casi todo.
+    faq_heading: Respuestas rápidas
+    faq_text: 'Pagos, cancelaciones, motos de alquiler, seguro y qué llevar: casi todo está respondido en las preguntas frecuentes.'
+    groups_heading: Clubes, equipos de empresa y grupos privados
+    groups_text: Cuéntanos tus fechas, la ruta y el tamaño del grupo, y planificaremos la ruta en torno a tu grupo.
+    partners_heading: "¿Tienes un alojamiento, restaurante, taller o alquiler?"
+    partners_text: Añade tu negocio a lo largo de nuestras rutas para que los moteros te encuentren.
+    partners_link: Solicitar ser socio
+  legal:
+    privacy: Privacidad
+    terms: Condiciones de uso
+    english_only: Esta página está en inglés.
+    updated: 'Última actualización: %{date}'

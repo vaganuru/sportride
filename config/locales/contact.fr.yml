@@ -1,0 +1,23 @@
+# Contact, privacy and terms (generated)
+fr:
+  contact:
+    title: Nous contacter
+    intro: Une question sur une sortie, une réservation ou l'organisation d'un voyage avec votre groupe ? Contactez-nous ici.
+    whatsapp_heading: WhatsApp
+    whatsapp_text: Le moyen le plus rapide de nous joindre, avant ou pendant une sortie.
+    email_heading: E-mail
+    phone_heading: Téléphone
+    booking_tip: 'Vous écrivez au sujet d''une réservation ? Indiquez votre numéro de réservation, par exemple #000123, pour que nous la retrouvions vite.'
+    none: L'e-mail et le téléphone apparaîtront bientôt ici. En attendant, la FAQ répond à la plupart des questions.
+    faq_heading: Réponses rapides
+    faq_text: 'Paiements, annulations, motos de location, assurance et quoi emporter : la FAQ répond à la plupart des questions.'
+    groups_heading: Clubs, équipes d'entreprise et groupes privés
+    groups_text: Indiquez-nous vos dates, votre itinéraire et la taille du groupe, et nous organiserons la sortie autour de votre équipe.
+    partners_heading: Vous gérez un hébergement, un restaurant, un atelier ou une location ?
+    partners_text: Inscrivez votre établissement le long de nos itinéraires pour que les motards vous trouvent.
+    partners_link: Devenir partenaire
+  legal:
+    privacy: Confidentialité
+    terms: Conditions d'utilisation
+    english_only: Cette page est en anglais.
+    updated: 'Dernière mise à jour : %{date}'

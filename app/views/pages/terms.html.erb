@@ -1,0 +1,50 @@
+<% content_for :title, "#{t('legal.terms')} · ThumpNation" %>
+
+<article class="legal mx-auto max-w-3xl font-display">
+  <%= render "pages/legal_header", title: "Terms of use" %>
+
+  <h2>Membership</h2>
+  <p>Membership is free, for lifetime. You need an account to request a seat, plan a private ride or share a story. Keep your password private, and keep your profile details true and up to date.</p>
+
+  <h2>Requesting a seat</h2>
+  <ul>
+    <li>A ride request is not a booking until the organiser confirms it. Seats are confirmed in the order requests arrive.</li>
+    <li>Before you request a seat, you must save an emergency contact on your profile.</li>
+    <li>Rental bikes and gear are limited and allocated by the organiser.</li>
+  </ul>
+
+  <h2>Payment</h2>
+  <p>You pay only after the organiser confirms your seat. You get a payment link or UPI ID and have 24 hours to pay. If you don't pay in time, the seat goes to the next rider on the waitlist. Payments are made to the organiser through the payment provider, not through this website.</p>
+
+  <h2>Cancellations, changes and refunds</h2>
+  <ul>
+    <li>Each ride shows its own cancellation table. The earlier you cancel, the more you get back.</li>
+    <li>If the organiser cancels a ride, you get a full refund.</li>
+    <li>If the organiser postpones a ride, you can keep your seat or cancel with a full refund.</li>
+    <li>The organiser may change or stop a ride for weather, road closures or safety.</li>
+  </ul>
+
+  <h2>Riding safely</h2>
+  <ul>
+    <li>You must hold a valid driving licence for the motorcycle you ride, and wear a helmet.</li>
+    <li>If you bring your own bike, you are responsible for its documents, insurance and roadworthiness.</li>
+    <li>Follow the ride leader's briefing, traffic laws and any permit rules for the route.</li>
+    <li>Motorcycle touring carries real risks, including high altitude, weather and road conditions. Ride within your limits and tell the organiser about anything that affects your safety.</li>
+  </ul>
+  <p>See <%= link_to "who is responsible for what", responsibilities_path %> for how duties are shared between organisers and riders.</p>
+
+  <h2>Insurance and services</h2>
+  <p>Insurance is included only when a ride says so, and is provided by the named insurer under its own policy terms. Stays, restaurants, workshops and rentals listed in the app are run by independent businesses, not by ThumpNation.</p>
+
+  <h2>What you share</h2>
+  <p>You own the photos, reviews and stories you post. By posting them, you allow ThumpNation to show them in the app. Don't post anything that is unlawful, offensive, misleading, or that shows other people without their permission. We may remove content or close accounts that break these terms.</p>
+
+  <h2>Liability</h2>
+  <p>We work to keep the app accurate and available, but we can't promise it will always be error-free. Nothing in these terms limits rights you have under consumer law.</p>
+
+  <h2>Privacy</h2>
+  <p>How we handle your data is explained in our <%= link_to "privacy policy", privacy_path %>.</p>
+
+  <h2>Changes and contact</h2>
+  <p>We may update these terms; the date at the top shows the latest version. Questions? <%= link_to "Contact us", contact_path %>.</p>
+</article>
