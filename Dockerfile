@@ -62,7 +62,7 @@ USER 1000:1000
 
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
-# Cloudflare's Container class forwards traffic to this port (defaultPort in cloudflare/src/index.ts).
+# The web server listens on 8080 (Render routes traffic to PORT).
 ENV PORT=8080
 EXPOSE 8080
 CMD ["./bin/rails", "server", "-b", "0.0.0.0", "-p", "8080"]

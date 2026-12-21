@@ -101,8 +101,6 @@ releases seats not paid within 24 hours (and offers them to the waitlist), sends
 invites, and keeps the free Render service awake. Every job is safe to repeat. GitHub pauses scheduled workflows
 after 60 days without repository activity; any commit restarts them.
 
-A Cloudflare Containers setup also exists in `cloudflare/` (needs the Workers Paid plan); it isn't in use.
-
 ## Tests and checks
 
 ```bash
