@@ -7,4 +7,8 @@
     <% BikeCatalog::MODELS.each do |model| %><option value="<%= model %>"></option><% end %>
   </datalist>
   <p id="bike-model-hint" class="mt-1 text-xs text-gray-500"><%= t("bike.hint") %></p>
+  <label class="mt-2 flex items-start gap-2 text-sm text-gray-700">
+    <%= form.check_box :bike_not_listed, class: "mt-0.5 rounded border-gray-300" %>
+    <span><%= t("bike.not_listed") %></span>
+  </label>
 </div>

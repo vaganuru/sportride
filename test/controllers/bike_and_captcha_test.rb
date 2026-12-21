@@ -23,10 +23,25 @@ class BikeAndCaptchaTest < ActionDispatch::IntegrationTest
     assert_match "a bike we recognise", response.body
   end
 
+  test "what do you ride: more makes are recognised, and any bike can be saved as typed" do
+    sign_up("mahindra mojo 300")
+    assert_equal "Mahindra Mojo 300", User.order(:created_at).last.bike_model
+
+    assert_no_difference("User.count") { sign_up("Lohia Oma Star") }
+    assert_response :unprocessable_entity
+
+    post registration_path, params: { user: { name: "Ravi Kumar", email_address: "ravi.other@example.com",
+                                              password: "password123", password_confirmation: "password123",
+                                              experience_level: "beginner", bike_model: "Lohia Oma Star",
+                                              bike_not_listed: "1", consent: "1" } }
+    assert_equal "Lohia Oma Star", User.find_by(email_address: "ravi.other@example.com").bike_model
+  end
+
   test "sign-up shows the free membership and bike suggestions" do
     get new_registration_path
     assert_match "Membership is free, for life", response.body
     assert_select "datalist#bike-models option[value='Royal Enfield Classic 350']"
+    assert_select "input[type=checkbox][name='user[bike_not_listed]']"
     assert_select "[data-controller=captcha]", count: 0 # no Turnstile keys in tests
   end
 

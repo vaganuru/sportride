@@ -27,6 +27,8 @@ class CrewMember < ApplicationRecord
   validates :emergency_name, length: { maximum: 80 }
   validates :emergency_phone, format: { with: User::PHONE_FORMAT }, allow_blank: true
   validate :emergency_contact_is_someone_else
+  # "My bike isn't in the list": save the bike as typed instead of rejecting an unknown make.
+  attribute :bike_not_listed, :boolean, default: false
   validate :bike_model_is_recognised
 
   before_validation :tidy_bike_model
@@ -59,7 +61,7 @@ class CrewMember < ApplicationRecord
       return if bike_model.blank?
 
       normalized = BikeCatalog.normalize(bike_model)
-      @bike_model_unknown = normalized.nil?
+      @bike_model_unknown = normalized.nil? && !(bike_not_listed && BikeCatalog.acceptable_as_typed?(bike_model))
       self.bike_model = normalized if normalized
     end
 

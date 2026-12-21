@@ -16,7 +16,13 @@ module BikeCatalog
     "Triumph" => [ "triumph" ], "Ducati" => [ "ducati" ], "Jawa" => [ "jawa" ], "Yezdi" => [ "yezdi" ],
     "Benelli" => [ "benelli" ], "Husqvarna" => [ "husqvarna", "husky" ], "Aprilia" => [ "aprilia" ],
     "Moto Guzzi" => [ "moto guzzi", "guzzi" ], "Indian" => [ "indian" ], "CFMoto" => [ "cfmoto", "cf moto" ],
-    "Ultraviolette" => [ "ultraviolette" ], "Revolt" => [ "revolt" ], "Keeway" => [ "keeway" ]
+    "Ultraviolette" => [ "ultraviolette" ], "Revolt" => [ "revolt" ], "Keeway" => [ "keeway" ],
+    "Mahindra" => [ "mahindra" ], "Ather" => [ "ather" ], "Ola Electric" => [ "ola electric", "ola" ],
+    "Vida" => [ "vida" ], "Vespa" => [ "vespa" ], "Piaggio" => [ "piaggio" ], "Kinetic" => [ "kinetic" ],
+    "BSA" => [ "bsa" ], "MV Agusta" => [ "mv agusta" ], "Zontes" => [ "zontes" ], "QJ Motor" => [ "qj motor" ],
+    "Hyosung" => [ "hyosung" ], "Norton" => [ "norton" ], "Brixton" => [ "brixton" ], "Okinawa" => [ "okinawa" ],
+    "Simple Energy" => [ "simple energy" ], "Tork" => [ "tork" ], "Matter" => [ "matter" ],
+    "Rajdoot" => [ "rajdoot" ], "LML" => [ "lml" ], "Lambretta" => [ "lambretta" ], "Kymco" => [ "kymco" ]
   }.freeze
 
   # Popular models, used for suggestions and for model-only input ("Himalayan").
@@ -37,7 +43,9 @@ module BikeCatalog
     "Harley-Davidson X440", "Harley-Davidson Nightster", "Harley-Davidson Pan America",
     "Triumph Speed 400", "Triumph Scrambler 400 X", "Triumph Tiger 900",
     "Ducati Scrambler", "Ducati Multistrada V2", "Jawa 42", "Jawa Perak", "Yezdi Adventure", "Yezdi Scrambler",
-    "Benelli TRK 502", "Husqvarna Svartpilen 401", "Aprilia RS 457"
+    "Benelli TRK 502", "Husqvarna Svartpilen 401", "Aprilia RS 457",
+    "Mahindra Mojo 300", "Yezdi Roadster", "BSA Gold Star 650", "Bajaj Chetak", "TVS iQube", "TVS Jupiter",
+    "Honda Activa 6G", "Suzuki Access 125", "Ather 450X", "Ola S1 Pro", "Vespa VXL 150"
   ].freeze
 
   ALIASES = MAKES.flat_map { |make, aliases| aliases.map { |a| [ a, make ] } }
@@ -65,6 +73,14 @@ module BikeCatalog
     # A model name without the make, e.g. "Himalayan" or "390 Duke", when exactly one model matches.
     matches = MODELS.select { |model| model.downcase.end_with?(" #{lower}") || model.downcase.include?(" #{lower} ") }
     matches.one? ? matches.first : nil
+  end
+
+  # For "My bike isn't in the list": keep what the rider typed, as long as it looks like a bike name
+  # (letters, maybe numbers, 3–60 characters) and isn't a make on its own.
+  def acceptable_as_typed?(input)
+    text = input.to_s.squish
+    text.length.between?(3, 60) && text.match?(/[[:alpha:]]/) && text.match?(/\A[[:alnum:] .'\-\/+]+\z/) &&
+      ALIASES.none? { |alias_, _| text.casecmp?(alias_) }
   end
 
   private

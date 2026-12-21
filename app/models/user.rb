@@ -44,6 +44,8 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 }, allow_nil: true
   validates :experience_level, inclusion: { in: EXPERIENCE_LEVELS }
   validates :preferred_bike_type, inclusion: { in: BIKE_TYPES }, allow_blank: true
+  # "My bike isn't in the list": save the bike as typed instead of rejecting an unknown make.
+  attribute :bike_not_listed, :boolean, default: false
   validate :bike_model_is_recognised
   before_validation :tidy_bike_model
   validates :phone_channel, inclusion: { in: PHONE_CHANNELS }
@@ -123,7 +125,10 @@ class User < ApplicationRecord
       return unless has_attribute?(:bike_model)
 
       self.bike_model = bike_model.to_s.squish.presence
-      @bike_model_unknown = bike_model.present? && (normalized = BikeCatalog.normalize(bike_model)).nil?
+      return @bike_model_unknown = false if bike_model.blank?
+
+      normalized = BikeCatalog.normalize(bike_model)
+      @bike_model_unknown = normalized.nil? && !(bike_not_listed && BikeCatalog.acceptable_as_typed?(bike_model))
       self.bike_model = normalized if normalized
     end
 

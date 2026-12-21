@@ -27,6 +27,6 @@ class RegistrationsController < ApplicationController
     # Minimal data only (see charter: avoid over-collecting personal data).
     def registration_params
       params.expect(user: %i[name email_address password password_confirmation
-                             experience_level bike_model consent])
+                             experience_level bike_model bike_not_listed consent])
     end
 end
