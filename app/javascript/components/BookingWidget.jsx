@@ -191,7 +191,8 @@ export default function BookingWidget({ availabilityUrl, formAction, csrfToken, 
         </span>
       </label>
 
-      <button type="submit" className="btn-primary w-full" disabled={!canSubmit}>
+      <button type="submit" className="btn-primary w-full" disabled={!canSubmit}
+              data-tip={full ? text.waitlistTip : text.requestTip}>
         {full ? "Join the waitlist" : "Send request"}
       </button>
     </form>

@@ -1,0 +1,15 @@
+# Button tips (generated)
+it:
+  tips:
+    save_offline: Tieni questo giro sul telefono, così si apre anche senza rete
+    save_offline_info_title: Cosa fa "Salva offline"?
+    save_offline_info: Salva questo giro sul tuo telefono, così vedi punto d'incontro, data, percorso e tappe anche dove non c'è rete, per esempio verso Leh o Spiti.
+    save_offline_how: Toccalo una volta quando hai internet, per esempio a casa o in hotel. Poi apri ThumpNation sullo stesso telefono e il giro si carica lo stesso.
+    save_offline_limits: Viene salvata solo questa pagina, solo su questo telefono. Prenotazione, pagamento e chat richiedono internet, e la mappa offline potrebbe non caricarsi.
+    emergency: Gruppo sanguigno e contatto di emergenza si salvano una volta sola. Poi puoi chiedere un posto in qualsiasi giro.
+    join: Gratis a vita. Paghi solo i giri a cui partecipi.
+    sign_in: Sei già iscritto? Accedi per chiedere un posto.
+    request: Invia la richiesta all'organizzatore. Non paghi nulla finché il posto non è confermato.
+    waitlist: Il giro è al completo. Entra in lista d'attesa e avrai il prossimo posto libero.
+    whatsapp: Apre WhatsApp con un messaggio per il team ThumpNation
+    faq: Risposte su pagamenti, cancellazioni, moto a noleggio e altro

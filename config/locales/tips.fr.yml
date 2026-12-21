@@ -1,0 +1,15 @@
+# Button tips (generated)
+fr:
+  tips:
+    save_offline: Garde cette sortie sur ton téléphone pour l'ouvrir même sans réseau
+    save_offline_info_title: À quoi sert « Enregistrer hors ligne » ?
+    save_offline_info: 'La sortie est enregistrée sur ton téléphone : tu vois le point de rendez-vous, la date, l''itinéraire et les arrêts même sans réseau, par exemple en route vers Leh ou le Spiti.'
+    save_offline_how: Appuie une fois quand tu as Internet, par exemple chez toi ou à l'hôtel. Ensuite, ouvre ThumpNation sur le même téléphone et la sortie s'affiche quand même.
+    save_offline_limits: Seule cette page est enregistrée, et seulement sur ce téléphone. Réservation, paiement et discussion nécessitent Internet, et la carte peut ne pas s'afficher hors ligne.
+    emergency: Ton groupe sanguin et ton contact d'urgence sont enregistrés une seule fois. Ensuite, tu peux demander une place sur n'importe quelle sortie.
+    join: Gratuit à vie. Tu ne paies que les sorties auxquelles tu participes.
+    sign_in: Déjà membre ? Connecte-toi pour demander une place.
+    request: Envoie ta demande à l'organisateur. Rien à payer tant que ta place n'est pas confirmée.
+    waitlist: La sortie est complète. Inscris-toi sur la liste d'attente pour obtenir la prochaine place libre.
+    whatsapp: Ouvre WhatsApp avec un message pour l'équipe ThumpNation
+    faq: Réponses sur les paiements, annulations, motos de location et plus

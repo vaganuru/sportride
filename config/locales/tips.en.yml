@@ -1,0 +1,15 @@
+# Button tips (generated)
+en:
+  tips:
+    save_offline: Keep this ride on your phone so it opens without mobile signal
+    save_offline_info_title: What does "Save for offline" do?
+    save_offline_info: It stores this ride on your phone, so you can still see the meeting point, date, route and stops where there's no mobile signal, like on the way to Leh or Spiti.
+    save_offline_how: Tap it once while you have internet, for example at home or at the hotel. Later, open ThumpNation on the same phone and this ride still loads.
+    save_offline_limits: Only this ride page is saved, on this phone. Booking, payment and chat need internet, and the map may not load offline.
+    emergency: Your blood group and emergency contact are saved once. After that, you can request seats on any ride.
+    join: Free for lifetime. You only pay for the rides you join.
+    sign_in: Already a member? Sign in to request a seat.
+    request: Sends your request to the organiser. Nothing to pay until your seat is confirmed.
+    waitlist: The ride is full. Join the waitlist and you'll get the next free seat.
+    whatsapp: Opens WhatsApp with a message to the ThumpNation team
+    faq: Answers about payments, cancellations, rentals and more

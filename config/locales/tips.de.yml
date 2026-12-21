@@ -1,0 +1,15 @@
+# Button tips (generated)
+de:
+  tips:
+    save_offline: Speichert diese Fahrt auf deinem Handy, damit sie auch ohne Netz öffnet
+    save_offline_info_title: Was macht „Offline speichern“?
+    save_offline_info: Die Fahrt wird auf deinem Handy gespeichert. So siehst du Treffpunkt, Datum, Route und Stopps auch dort, wo es kein Netz gibt, etwa auf dem Weg nach Leh oder Spiti.
+    save_offline_how: Tippe einmal darauf, solange du Internet hast, zum Beispiel zu Hause oder im Hotel. Später öffnest du ThumpNation auf demselben Handy, und die Fahrt lädt trotzdem.
+    save_offline_limits: Gespeichert wird nur diese Fahrtseite, nur auf diesem Handy. Buchung, Zahlung und Chat brauchen Internet, und die Karte lädt offline eventuell nicht.
+    emergency: Blutgruppe und Notfallkontakt speicherst du einmal. Danach kannst du für jede Fahrt einen Platz anfragen.
+    join: Lebenslang kostenlos. Du zahlst nur für die Fahrten, bei denen du mitfährst.
+    sign_in: Schon Mitglied? Melde dich an, um einen Platz anzufragen.
+    request: Schickt deine Anfrage an den Organisator. Bezahlt wird erst, wenn dein Platz bestätigt ist.
+    waitlist: Die Fahrt ist voll. Trag dich auf die Warteliste ein und bekomm den nächsten freien Platz.
+    whatsapp: Öffnet WhatsApp mit einer Nachricht an das ThumpNation-Team
+    faq: Antworten zu Zahlung, Stornierung, Mietmotorrädern und mehr

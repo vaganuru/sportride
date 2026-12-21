@@ -98,6 +98,18 @@ body { background-color: #F3EFE7; }
 .leaflet-control-layers { border-radius: 10px !important; font: 600 12px Inter, system-ui, sans-serif; }
 @media (prefers-reduced-motion: reduce) { .tn-route-flow { animation: none; } }
 
+
+/* Hover/keyboard tips on buttons: data-tip="…". */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translate(-50%, 4px);
+  width: max-content; max-width: 240px; padding: 6px 9px; border-radius: 8px; background: #17202B; color: #fff;
+  font: 500 12px/1.35 Inter, system-ui, sans-serif; text-align: center; white-space: normal; pointer-events: none;
+  opacity: 0; transition: opacity .15s, transform .15s; z-index: 50; box-shadow: 0 4px 12px rgba(23,32,43,.25);
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: none) { [data-tip]::after { display: none; } }
+
 @layer components {
   /* ---- Buttons: lift on hover, press on click, spinner while the request runs ---- */
   .btn {

@@ -12,13 +12,26 @@
     <h1 class="mt-3 text-3xl font-extrabold"><%= @ride.title %></h1>
     <div class="mt-1 flex flex-wrap items-center justify-between gap-3">
       <p class="text-lg text-gray-700"><%= @ride.origin %> → <%= @ride.destination %></p>
-      <button type="button" class="btn-secondary text-sm" data-controller="save-offline"
-              data-action="save-offline#save"
-              data-save-offline-saved-text-value="<%= t('rides.show.saved_offline') %>"
-              data-save-offline-failed-text-value="<%= t('rides.show.save_failed') %>">
-        ⤓ <%= t("rides.show.save_offline") %>
-      </button>
+      <div class="text-right">
+        <button type="button" class="btn-secondary text-sm" data-controller="save-offline"
+                data-action="save-offline#save" data-tip="<%= t('tips.save_offline') %>"
+                data-save-offline-saved-text-value="<%= t('rides.show.saved_offline') %>"
+                data-save-offline-failed-text-value="<%= t('rides.show.save_failed') %>">
+          ⤓ <%= t("rides.show.save_offline") %>
+        </button>
+      </div>
     </div>
+    <details class="group mt-2 rounded-lg bg-gray-50 text-sm text-gray-700 open:ring-1 open:ring-gray-200">
+      <summary class="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 font-semibold text-gray-600 hover:text-ink [&::-webkit-details-marker]:hidden">
+        <span class="flex h-5 w-5 items-center justify-center rounded-full bg-ink text-xs font-bold text-white" aria-hidden="true">i</span>
+        <%= t("tips.save_offline_info_title") %>
+      </summary>
+      <div class="space-y-1.5 px-3 pb-3">
+        <p><%= t("tips.save_offline_info") %></p>
+        <p><%= t("tips.save_offline_how") %></p>
+        <p class="text-xs text-gray-500"><%= t("tips.save_offline_limits") %></p>
+      </div>
+    </details>
 
     <dl class="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
       <div><dt class="text-gray-500"><%= t("rides.show.date_time") %></dt><dd class="font-semibold"><%= ride_time(@ride.starts_at) %></dd></div>
@@ -99,7 +112,7 @@
       <div class="card ring-2 ring-red-200">
         <h2 class="font-bold"><%= t("medical.before_booking_heading") %></h2>
         <p class="mt-2 text-sm text-gray-700"><%= t("medical.before_booking") %></p>
-        <%= link_to t("medical.add_now"), edit_profile_path(return_to: ride_path(@ride), anchor: "emergency"), class: "btn-primary mt-4" %>
+        <%= link_to t("medical.add_now"), edit_profile_path(return_to: ride_path(@ride), anchor: "emergency"), class: "btn-primary mt-4", data: { tip: t("tips.emergency") } %>
       </div>
     <% elsif authenticated? %>
       <%= tag.div class: "card", data: {
@@ -113,6 +126,8 @@
               responsibilitiesUrl: responsibilities_path,
               policyUrl: "#cancellation-policy",
               text: {
+                requestTip: t("tips.request"),
+                waitlistTip: t("tips.waitlist"),
                 payNote: t("bookings.widget.pay_note"),
                 agreeBefore: t("bookings.widget.agree_before"),
                 policy: t("bookings.widget.policy_link"),
@@ -135,8 +150,8 @@
         <p class="mt-2 text-sm text-gray-600"><%= t("rides.show.join_body") %></p>
         <p class="mt-1 text-sm font-semibold text-green-800"><%= t("membership.free") %></p>
         <div class="mt-4 flex gap-2">
-          <%= link_to t("nav.join"), new_registration_path, class: "btn-primary" %>
-          <%= link_to t("nav.sign_in"), new_session_path, class: "btn-secondary" %>
+          <%= link_to t("nav.join"), new_registration_path, class: "btn-primary", data: { tip: t("tips.join") } %>
+          <%= link_to t("nav.sign_in"), new_session_path, class: "btn-secondary", data: { tip: t("tips.sign_in") } %>
         </div>
       </div>
     <% end %>

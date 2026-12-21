@@ -1,0 +1,15 @@
+# Button tips (generated)
+es:
+  tips:
+    save_offline: Guarda esta ruta en tu móvil para abrirla sin cobertura
+    save_offline_info_title: ¿Qué hace "Guardar sin conexión"?
+    save_offline_info: Guarda esta ruta en tu móvil, así ves el punto de encuentro, la fecha, el recorrido y las paradas aunque no haya cobertura, por ejemplo camino de Leh o Spiti.
+    save_offline_how: Púlsalo una vez cuando tengas internet, por ejemplo en casa o en el hotel. Después abre ThumpNation en el mismo móvil y la ruta se cargará igualmente.
+    save_offline_limits: Solo se guarda esta página, y solo en este móvil. La reserva, el pago y el chat necesitan internet, y el mapa puede no cargarse sin conexión.
+    emergency: Tu grupo sanguíneo y tu contacto de emergencia se guardan una sola vez. Después puedes pedir plaza en cualquier ruta.
+    join: Gratis de por vida. Solo pagas las rutas a las que te apuntas.
+    sign_in: "¿Ya eres miembro? Inicia sesión para pedir plaza."
+    request: Envía tu solicitud al organizador. No pagas nada hasta que se confirme tu plaza.
+    waitlist: La ruta está completa. Apúntate a la lista de espera y tendrás la próxima plaza libre.
+    whatsapp: Abre WhatsApp con un mensaje para el equipo de ThumpNation
+    faq: Respuestas sobre pagos, cancelaciones, motos de alquiler y más
