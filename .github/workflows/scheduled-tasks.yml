@@ -1,0 +1,18 @@
+name: Scheduled tasks
+
+# Every 10 minutes: release unpaid seats after the 24-hour hold, send ride reminders
+# and story invites. The call also keeps the free Render app awake, so pages load fast.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run due tasks on ThumpNation
+        run: |
+          curl -fsS --retry 3 --retry-delay 20 --max-time 90 \
+            -X POST https://sportride.onrender.com/scheduled-tasks

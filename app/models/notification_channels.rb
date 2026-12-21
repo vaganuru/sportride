@@ -32,6 +32,19 @@ module NotificationChannels
       ENV[channel == "whatsapp" ? "TWILIO_WHATSAPP_FROM" : "TWILIO_SMS_FROM"].present?
   end
 
+  # Account emails (such as the sign-up confirmation) that are not in-app notifications.
+  def send_raw_email(to:, subject:, text:, html:)
+    unless email_configured?
+      log "email not configured; would email #{to}: #{subject}"
+      return false
+    end
+
+    post_json "https://api.resend.com/emails",
+              { from: ENV.fetch("MAIL_FROM", "ThumpNation <onboarding@resend.dev>"),
+                to: [ to ], subject: subject, text: text, html: html },
+              "Authorization" => "Bearer #{ENV['RESEND_API_KEY']}"
+  end
+
   private
     def link(notification)
       return if notification.url.blank?
@@ -50,11 +63,7 @@ module NotificationChannels
       html = "<p>#{CGI.escapeHTML(notification.body.to_s)}</p>"
       html += %(<p><a href="#{CGI.escapeHTML(url)}">#{CGI.escapeHTML(url)}</a></p>) if url
 
-      post_json "https://api.resend.com/emails",
-                { from: ENV.fetch("MAIL_FROM", "ThumpNation <onboarding@resend.dev>"),
-                  to: [ notification.user.email_address ],
-                  subject: notification.title, text: text, html: html },
-                "Authorization" => "Bearer #{ENV['RESEND_API_KEY']}"
+      send_raw_email(to: notification.user.email_address, subject: notification.title, text: text, html: html)
     end
 
     def send_text(notification, channel:)

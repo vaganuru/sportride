@@ -5,6 +5,7 @@ organizer:
   role: organizer
   experience_level: advanced
   consented_at: <%= 1.week.ago.to_fs(:db) %>
+  email_verified_at: <%= 1.week.ago.to_fs(:db) %>
   blood_group: O+
   emergency_contact_name: Priya Rider
   emergency_contact_phone: "+919811100000"
@@ -18,6 +19,7 @@ alex:
   role: rider
   experience_level: intermediate
   consented_at: <%= 1.week.ago.to_fs(:db) %>
+  email_verified_at: <%= 1.week.ago.to_fs(:db) %>
   blood_group: O+
   emergency_contact_name: Priya Rider
   emergency_contact_phone: "+919811100000"
@@ -31,6 +33,7 @@ sam:
   role: rider
   experience_level: beginner
   consented_at: <%= 1.week.ago.to_fs(:db) %>
+  email_verified_at: <%= 1.week.ago.to_fs(:db) %>
   blood_group: O+
   emergency_contact_name: Priya Rider
   emergency_contact_phone: "+919811100000"

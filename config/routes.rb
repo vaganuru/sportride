@@ -2,6 +2,9 @@ Rails.application.routes.draw do
   # Membership: sign up / sign in
   resource :registration, only: %i[new create]
   resource :session, only: %i[new create destroy]
+  get "verify-email", to: "email_verifications#new", as: :new_email_verification
+  post "verify-email", to: "email_verifications#create"
+  get "verify-email/:token", to: "email_verifications#show", as: :email_verification
 
   # Rider-facing
   resources :rides, only: %i[index show] do
@@ -20,6 +23,7 @@ Rails.application.routes.draw do
   get "responsibilities", to: "pages#responsibilities"
   get "help", to: "pages#help", as: :help
   get "about", to: "pages#about", as: :about
+  post "scheduled-tasks", to: "scheduled_tasks#create", as: :scheduled_tasks
   get "contact", to: "pages#contact", as: :contact
   get "privacy", to: "pages#privacy", as: :privacy
   get "terms", to: "pages#terms", as: :terms

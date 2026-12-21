@@ -17,6 +17,11 @@ class User < ApplicationRecord
   PHONE_FORMAT = /\A\+[1-9]\d{6,14}\z/ # international format, e.g. +919876543210
 
   has_secure_password
+
+  # Link in the sign-up email. It stops working once used (email_verified_at changes) or after 2 days.
+  generates_token_for :email_verification, expires_in: 2.days do
+    [ email_address, email_verified_at ]
+  end
   has_many :sessions, dependent: :destroy
   has_many :ride_requests, dependent: :destroy
   has_many :notifications, dependent: :destroy
@@ -79,6 +84,20 @@ class User < ApplicationRecord
 
   def first_name
     name.to_s.split.first
+  end
+
+  def email_verified?
+    email_verified_at.present?
+  end
+
+  # New members confirm their email before they can sign in. This only applies once
+  # email sending is set up (RESEND_API_KEY); without it nobody could ever activate.
+  def self.email_verification_required?
+    NotificationChannels.email_configured?
+  end
+
+  def needs_email_verification?
+    !email_verified? && self.class.email_verification_required?
   end
 
   def suspended?

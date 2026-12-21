@@ -100,6 +100,15 @@ module ApplicationHelper
   end
 
   # Contact page details, set on Render as SUPPORT_EMAIL and SUPPORT_PHONE. Hidden until set.
+  # QR code for a upi:// link, so riders on a computer can pay by scanning with their phone.
+  def upi_qr_svg(upi_url)
+    return if upi_url.blank?
+
+    require "rqrcode"
+    svg = RQRCode::QRCode.new(upi_url).as_svg(module_size: 4, standalone: true, use_path: true, viewbox: true)
+    svg.sub("<svg ", %(<svg role="img" aria-label="UPI QR code" class="h-auto w-full" )).html_safe
+  end
+
   def support_email
     ENV["SUPPORT_EMAIL"].to_s.strip.presence
   end

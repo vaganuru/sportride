@@ -1,0 +1,25 @@
+<% content_for :title, "#{t('verify.title')} · ThumpNation" %>
+
+<div class="mx-auto max-w-xl card font-display">
+  <p class="text-4xl" aria-hidden="true">📬</p>
+  <h1 class="mt-2 text-2xl font-bold"><%= t("verify.title") %></h1>
+  <p class="mt-3 text-gray-700">
+    <% if @email.present? %>
+      <%= t("verify.sent_html", email: tag.strong(@email)) %>
+    <% else %>
+      <%= t("verify.sent_generic") %>
+    <% end %>
+  </p>
+  <p class="mt-2 text-sm text-gray-600"><%= t("verify.valid_for") %></p>
+
+  <div class="mt-6 border-t border-gray-200 pt-5">
+    <p class="text-sm text-gray-700"><%= t("verify.not_received") %></p>
+    <%= form_with url: new_email_verification_path, method: :post, class: "mt-3 flex flex-wrap items-end gap-3" do |form| %>
+      <div class="min-w-0 flex-1">
+        <%= form.label :email_address, t("verify.email_label"), class: "label" %>
+        <%= form.email_field :email_address, value: @email, required: true, autocomplete: "email", class: "input" %>
+      </div>
+      <%= form.submit t("verify.resend"), class: "btn-secondary" %>
+    <% end %>
+  </div>
+</div>

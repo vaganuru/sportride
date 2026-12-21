@@ -243,10 +243,13 @@ class RideRequest < ApplicationRecord
     true
   end
 
-  # Cheap to call on busy pages; also run by `bin/rails bookings:release_unpaid` (cron, paid plan).
+  # Cheap to call on busy pages; also run every 10 minutes by ScheduledTasksController.
+  # Returns how many seats were released.
   def self.release_expired_holds!(scope = all)
+    released = 0
     scope.where(status: "confirmed", payment_status: "due").where(payment_due_at: ...Time.current)
-         .includes(:ride, :user).find_each(&:release_unpaid!)
+         .includes(:ride, :user).find_each { |request| released += 1 if request.release_unpaid! }
+    released
   end
 
   def cancel!

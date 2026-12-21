@@ -17,6 +17,7 @@ namespace :admin do
     user.name = "KSK" if user.name.blank?
     user.role = "organizer"
     user.suspended_at = nil
+    user.email_verified_at ||= Time.current
     user.password = password
     user.experience_level ||= User::EXPERIENCE_LEVELS.last
     user.consent = true if user.new_record?

@@ -89,14 +89,14 @@
     <legend class="px-1 text-sm font-semibold">Payment and cancellation</legend>
     <div class="grid gap-4 sm:grid-cols-3">
       <div>
-        <%= form.label :payment_link, "Payment link", class: "label" %>
-        <%= form.url_field :payment_link, placeholder: "https://rzp.io/l/...", class: "input" %>
-        <p class="mt-1 text-xs text-gray-500">A Razorpay, Cashfree or other payment link for this ride's price.</p>
+        <%= form.label :payment_link, "Payment link (Europe rides only)", class: "label" %>
+        <%= form.url_field :payment_link, placeholder: "https://...", class: "input" %>
+        <p class="mt-1 text-xs text-gray-500">Not used for rides in India: riders there pay by UPI.</p>
       </div>
       <div>
         <%= form.label :payment_upi_id, "UPI ID", class: "label" %>
-        <%= form.text_field :payment_upi_id, placeholder: "thumpnation@okaxis", class: "input" %>
-        <p class="mt-1 text-xs text-gray-500">Riders on phones get a one-tap UPI button with the amount filled in.</p>
+        <%= form.text_field :payment_upi_id, value: ride.read_attribute(:payment_upi_id), placeholder: Ride::DEFAULT_UPI_ID, class: "input" %>
+        <p class="mt-1 text-xs text-gray-500">Leave empty to use <%= Ride::DEFAULT_UPI_ID %>. Riders get a QR code and a one-tap UPI button with the amount filled in.</p>
       </div>
       <div>
         <%= form.label :cancellation_policy_id, "Cancellation policy", class: "label" %>

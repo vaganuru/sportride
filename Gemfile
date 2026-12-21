@@ -32,3 +32,6 @@ end
 group :development do
   gem "web-console"
 end
+
+# UPI QR code on the payment box (scan with any UPI app)
+gem "rqrcode", "~> 2.2"

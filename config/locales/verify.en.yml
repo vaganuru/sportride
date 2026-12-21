@@ -1,0 +1,24 @@
+# Email confirmation and UPI payment (generated)
+en:
+  verify:
+    title: Check your email
+    sent_html: We sent a link to %{email}. Click it to activate your ThumpNation membership.
+    sent_generic: We sent you a link. Click it to activate your ThumpNation membership.
+    valid_for: The link works for 48 hours.
+    not_verified: Please confirm your email first. Click the link we sent you, or send a new one below.
+    not_received: Didn't get the email? Check your spam folder, or send the link again.
+    email_label: Email
+    resend: Send the link again
+    sent_again: If that email belongs to an account that isn't active yet, we've sent a new link.
+    too_many: Too many requests. Please wait a few minutes and try again.
+    done: Your account is active. Welcome to ThumpNation, %{name}!
+    expired: This link has expired or was already used. If your account is active, just sign in.
+    email_subject: Confirm your email for ThumpNation
+    email_hello: Hi %{name},
+    email_body: Click the button below to activate your free ThumpNation membership.
+    email_ignore: The link works for 48 hours. If you didn't sign up for ThumpNation, you can ignore this email.
+    email_button: Activate my account
+  bookings:
+    pay:
+      scan: On a computer? Scan this code with any UPI app on your phone.
+      reference: Write your booking number %{ref} in the UPI payment note.

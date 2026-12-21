@@ -1,42 +1,38 @@
-<% content_for :title, "Responsibilities · ThumpNation" %>
+<% content_for :title, "#{t('nav.responsibilities')} · ThumpNation" %>
 
-<h1 class="text-3xl font-extrabold">Who is responsible for what</h1>
-<p class="mt-2 max-w-3xl text-gray-600">
-  This is a prototype checklist. Insurance, licensing, eligibility, cancellation and legal terms are
-  <strong>open items awaiting qualified review</strong>. Nothing here is a promise of coverage.
-</p>
+<article class="legal mx-auto max-w-3xl font-display">
+  <%= render "pages/legal_header", title: "Who is responsible for what" %>
 
-<div class="mt-8 grid gap-6 md:grid-cols-2">
-  <section class="card">
-    <h2 class="text-lg font-bold">The organization coordinates</h2>
-    <ul class="mt-3 list-disc space-y-2 pl-5 text-gray-700">
-      <li>Ride route, date, group size and per-ride price</li>
-      <li>Confirming ride places in first-come-first-served order</li>
-      <li>Allocating limited rental bikes, helmets, jackets and toolkits</li>
-      <li>Trip formalities and insurance arrangements <span class="badge bg-amber-100 text-amber-800">to be confirmed</span></li>
-      <li>Weather and cancellation decisions <span class="badge bg-amber-100 text-amber-800">rules to be confirmed</span></li>
-    </ul>
-  </section>
+  <p>A group ride goes well when everyone knows their part. Here is what ThumpNation looks after, and what each rider looks after.</p>
 
-  <section class="card">
-    <h2 class="text-lg font-bold">Each rider is responsible for</h2>
-    <ul class="mt-3 list-disc space-y-2 pl-5 text-gray-700">
-      <li>Holding a valid licence for the motorcycle they ride</li>
-      <li>Their own bike's roadworthiness when bringing their own bike</li>
-      <li>Riding safely and following the group briefing</li>
-      <li>Any eligibility or document checks the rental provider requires <span class="badge bg-amber-100 text-amber-800">to be confirmed</span></li>
-      <li>Their own accommodation and stops — not arranged by ThumpNation</li>
-    </ul>
-  </section>
-</div>
+  <div class="mt-6 grid gap-4 md:grid-cols-2">
+    <section class="card">
+      <h2 class="!mt-0">ThumpNation looks after</h2>
+      <ul>
+        <li>The route, dates, group size and price of each ride. What the price includes is listed on the ride page.</li>
+        <li>Stays, food, fuel and mechanic stops shown along the route.</li>
+        <li>Confirming seats in the order requests arrive, and offering freed seats to the waitlist.</li>
+        <li>Sending UPI payment details once your seat is confirmed, recording your payment and sending your booking slip.</li>
+        <li>Rental bikes and gear, which are limited and given out in request order.</li>
+        <li>The ride briefing, and an emergency sheet for the ride leader.</li>
+        <li>Changing, postponing or cancelling a ride for weather, road closures or safety. If we cancel, you get a full refund.</li>
+        <li>Group insurance, only when the ride page says it's included.</li>
+      </ul>
+    </section>
 
-<section class="card mt-6">
-  <h2 class="text-lg font-bold">Open questions (from the project charter)</h2>
-  <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm text-gray-700">
-    <li>Is membership free, with paid rides and rentals, or is membership itself paid?</li>
-    <li>What exactly does "the organization handles insurance and formalities" cover?</li>
-    <li>Who provides bikes and gear: the organization, a rental partner, or both?</li>
-    <li>Reservation expiry, waitlist, payment timing and cancellation rules.</li>
-    <li>Licence and eligibility requirements for rented motorcycles.</li>
-  </ol>
-</section>
+    <section class="card">
+      <h2 class="!mt-0">Each rider looks after</h2>
+      <ul>
+        <li>A valid driving licence for the motorcycle they ride, and a helmet.</li>
+        <li>Their own bike's documents, insurance and condition, if they bring their own bike.</li>
+        <li>Paying within 24 hours of confirmation, or the seat goes to the next rider.</li>
+        <li>Saving an emergency contact on their profile before requesting a seat.</li>
+        <li>Telling the organiser about anything that affects their safety on the ride.</li>
+        <li>Following the ride briefing, traffic laws and permit rules for the route.</li>
+        <li>Returning rental bikes and gear in the condition they received them.</li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="mt-6">The full rules are in our <%= link_to "terms of use", terms_path %>. Questions? <%= link_to "Contact us", contact_path %>.</p>
+</article>

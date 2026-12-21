@@ -9,6 +9,12 @@ class RegistrationsController < ApplicationController
     @user = User.new(registration_params)
     @user.errors.add(:base, t("captcha.failed")) unless captcha_passed?
     if @user.errors.empty? && @user.save
+      if @user.needs_email_verification?
+        AccountEmail.send_verification(@user)
+        session[:verify_email] = @user.email_address
+        return redirect_to(new_email_verification_path)
+      end
+
       start_new_session_for @user
       redirect_to after_authentication_url,
                   notice: "Welcome to ThumpNation, #{@user.first_name}! Your membership is active."

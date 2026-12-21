@@ -12,6 +12,9 @@ class SessionsController < ApplicationController
     user = User.authenticate_by(params.permit(:email_address, :password))
     if user&.suspended?
       redirect_to new_session_path, alert: "This account is suspended. Please contact the ThumpNation team."
+    elsif user&.needs_email_verification?
+      session[:verify_email] = user.email_address
+      redirect_to new_email_verification_path, alert: t("verify.not_verified")
     elsif user
       start_new_session_for user
       redirect_to after_authentication_url, notice: "Welcome back, #{user.first_name}!"

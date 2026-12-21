@@ -1,0 +1,24 @@
+# Email confirmation and UPI payment (generated)
+de:
+  verify:
+    title: Schau in dein E-Mail-Postfach
+    sent_html: Wir haben einen Link an %{email} geschickt. Klick darauf, um deine ThumpNation-Mitgliedschaft zu aktivieren.
+    sent_generic: Wir haben dir einen Link geschickt. Klick darauf, um deine ThumpNation-Mitgliedschaft zu aktivieren.
+    valid_for: Der Link ist 48 Stunden gültig.
+    not_verified: Bitte bestätige zuerst deine E-Mail-Adresse. Klick auf den Link, den wir dir geschickt haben, oder fordere unten einen neuen an.
+    not_received: Keine E-Mail bekommen? Schau im Spam-Ordner nach oder schick den Link noch einmal.
+    email_label: E-Mail
+    resend: Link noch einmal senden
+    sent_again: Falls diese E-Mail-Adresse zu einem noch nicht aktiven Konto gehört, haben wir einen neuen Link geschickt.
+    too_many: Zu viele Anfragen. Bitte warte ein paar Minuten und versuch es noch einmal.
+    done: Dein Konto ist aktiv. Willkommen bei ThumpNation, %{name}!
+    expired: Dieser Link ist abgelaufen oder wurde schon verwendet. Wenn dein Konto aktiv ist, melde dich einfach an.
+    email_subject: Bestätige deine E-Mail-Adresse für ThumpNation
+    email_hello: Hallo %{name},
+    email_body: Klick auf den Button unten, um deine kostenlose ThumpNation-Mitgliedschaft zu aktivieren.
+    email_ignore: Der Link ist 48 Stunden gültig. Wenn du dich nicht bei ThumpNation registriert hast, kannst du diese E-Mail ignorieren.
+    email_button: Mein Konto aktivieren
+  bookings:
+    pay:
+      scan: Am Computer? Scanne diesen Code mit einer UPI-App auf deinem Handy.
+      reference: Schreib deine Buchungsnummer %{ref} in den Verwendungszweck der UPI-Zahlung.

@@ -143,6 +143,18 @@ class Ride < ApplicationRecord
     cancellation_policy || CancellationPolicy.default_policy
   end
 
+  # Rides in India are paid by UPI only (no payment gateway). Set PAYMENT_UPI_ID on Render to change it.
+  DEFAULT_UPI_ID = ENV.fetch("PAYMENT_UPI_ID", "9346185196@axisbank").freeze
+
+  def payment_upi_id
+    self[:payment_upi_id].presence || (currency == "INR" ? DEFAULT_UPI_ID : nil)
+  end
+
+  # Payment links (gateways) are only used for rides outside India.
+  def payment_link
+    currency == "INR" ? nil : self[:payment_link]
+  end
+
   def payment_details?
     payment_link.present? || payment_upi_id.present?
   end
