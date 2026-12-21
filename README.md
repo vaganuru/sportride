@@ -1,140 +1,142 @@
-# ThumpNation — Rider Membership & Organized Rides (MVP)
+# ThumpNation: Biker's Virtual Club
 
-Capstone prototype for the ThumpNation charter (Jira project **SMR**, Sprint 1).
-Riders become members, browse organization-announced spring/summer rides, and
-request a place, bringing their own bike or requesting a rental bike and limited
-gear (helmet, jacket, toolkit). Organizers announce rides, manage rental stock and
-confirm, waitlist or decline requests in first-come-first-served order.
+Organised group motorcycle rides, starting in India. Members join for free, find a ride, request a seat with
+their own bike or a rental, pay by UPI once the organiser confirms, and share photos and stories afterwards.
+Crews can also plan private rides together.
 
-> **DEMO DATA — SAMPLE ONLY.** Every rider, ride, route, price and stock number is
-> fictional. No payments, real rentals, insurance or licence checks are included.
+**Live prototype:** https://sportride.onrender.com · **Backlog:** Jira project SMR · **Plan:** Notion capstone charter
+
+> **Sample data.** Rides, partner businesses and insurance shown in the app are sample data for the capstone.
+> Real partners, insurers and a legal review are planned before the production launch (after 23 January 2027).
+
+## What the app does
+
+**For riders**
+- **Membership:** free, for lifetime. Sign-up asks only for what's needed: name, email, riding experience and,
+  optionally, "What do you ride?". The bike field recognises about 50 makes ("RE Classic 350" → "Royal Enfield
+  Classic 350"); a "My bike isn't in the list" box saves any other bike as typed.
+- **Email confirmation:** new members click a link in an email to activate their account (once email sending is set
+  up; see Settings).
+- **Rides:** list with price-tag map pins and "rides near me"; ride page with route map (start/finish flags,
+  numbered stops, direction of travel), services along the route, inclusions, cancellation table and insurance.
+- **Request a seat:** own bike or rental bike plus gear. Seats are confirmed in request order; full rides go to a
+  waitlist. Riders save an emergency contact (and, with consent, blood group, allergies, conditions) once before
+  their first request.
+- **Payment:** UPI only for rides in India. After confirmation the rider sees the amount, a one-tap UPI button,
+  a QR code (for computers) and their booking number for the payment note. 24 hours to pay; unpaid seats go to
+  the waitlist automatically. The organiser marks the payment received and the rider gets a booking slip.
+- **Cancel / refund:** by the ride's cancellation table; full refund if the organiser cancels or postpones.
+- **Save for offline:** keeps a ride page on the phone for routes with no signal.
+- **Private rides (crews):** plan with friends, vote on dates, crew chat, turn the plan into a private ride,
+  "ride again".
+- **After the ride:** reviews, photos and ride stories.
+- **Help:** FAQ, WhatsApp button, Contact page, About, Responsibilities, Privacy and Terms.
+- **10 languages:** India (English, Hindi, Telugu, Tamil, Kannada, Marathi) and Europe (English, German,
+  Italian, French, Spanish). Dates are always DD-MM-YYYY.
+
+**For organisers (admin, `/admin`)**
+- Create and announce rides, routes, stops, rental stock, prices, insurance and cancellation policies.
+- Review requests live, confirm / waitlist / decline, mark payments, record refunds.
+- Emergency sheet per ride (organisers only; never on the shared booking slip).
+- Ride services (partners): stays, food, fuel, mechanics, rentals, medical help; partner applications come in
+  from the Contact page.
 
 ## Tech stack
 
-| Layer | Choice | Why |
-|---|---|---|
-| Language / framework | Ruby 3.3, **Rails 8.0** | Built-in authentication, `params.expect`, rate limiting, Solid adapters |
-| Database | SQLite in development/test, **PostgreSQL in production** (`DATABASE_URL`) | Zero setup locally; managed Postgres (Neon or Supabase) in production |
-| Server-rendered UI | **Hotwire**: Turbo Drive, Turbo Streams, Stimulus | Fast multi-page app with almost no custom JS |
-| Rich UI island | **React 18**, mounted by a Stimulus controller | The booking widget needs live availability and dependent choices |
-| JS bundling | `jsbundling-rails` + **esbuild** (JSX) | Fast, no webpack config |
-| CSS | **Tailwind CSS 3** via `cssbundling-rails` + `@tailwindcss/forms` | Consistent styling quickly |
-| Real-time | Action Cable + `turbo_stream_from` | Riders see status changes live; organizers see new requests live |
-| Auth | Rails 8 auth pattern (`has_secure_password`, signed session cookie) | No extra gem; role: rider / organizer |
-| Tests / quality | Minitest, RuboCop (rails-omakase), Brakeman | Rails defaults |
-| Real-time (production) | Action Cable `postgresql` adapter | No Redis needed; works across containers |
-| Hosting | **Cloudflare Containers** behind a Worker (`cloudflare/`) | Docker image of the Rails app, served on Cloudflare's network |
+| Layer | Choice |
+|---|---|
+| Framework | Ruby 3.3, Rails 8 (built-in authentication, rate limiting, `generates_token_for`) |
+| Database | SQLite in development/test, PostgreSQL in production (Neon) |
+| UI | Hotwire (Turbo, Stimulus), Tailwind CSS 3, one React island (booking widget) via esbuild |
+| Maps | Leaflet with OpenStreetMap and OpenTopoMap (terrain) tiles |
+| Real-time | Action Cable + Turbo Streams (request status, crew chat) |
+| Email / SMS / WhatsApp | Resend (email) and Twilio (SMS, WhatsApp), called over HTTPS |
+| Payments | UPI deep link and QR code (`rqrcode`); no payment gateway |
+| Scheduled jobs | GitHub Actions calls `POST /scheduled-tasks` every 10 minutes |
+| Hosting | Render (Docker, Frankfurt), free plan |
+| Quality | Minitest (100+ tests), Brakeman; CI on every push (`.github/workflows/ci.yml`) |
 
-For later phases: Solid Queue (emails and reminders), Pundit (finer authorization),
-Stripe (payments, out of scope for the MVP).
+## Settings (Render → Environment)
+
+| Setting | What it does | Needed? |
+|---|---|---|
+| `DATABASE_URL` | Neon PostgreSQL connection string | Yes |
+| `SECRET_KEY_BASE` | Rails secret (Render generates it) | Yes |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Creates or updates the admin account on each deploy (`bin/rails admin:ensure`, run at start-up) | Yes |
+| `APP_URL` | Base URL used in email links (default `https://sportride.onrender.com`) | When the domain changes |
+| `SUPPORT_EMAIL`, `SUPPORT_PHONE` | Shown on the Contact page and in the footer | Recommended |
+| `SUPPORT_WHATSAPP` | Turns on the WhatsApp buttons (international format) | Recommended |
+| `PAYMENT_UPI_ID` | UPI ID for rides in India (default `9346185196@axisbank`) | Optional |
+| `RESEND_API_KEY`, `MAIL_FROM` | Email sending; also switches on email confirmation at sign-up. Set only after the domain is verified in Resend | For email |
+| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_SMS_FROM`, `TWILIO_WHATSAPP_FROM` | SMS and WhatsApp notifications | Optional |
+| `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Cloudflare CAPTCHA on sign-up and sign-in | Recommended before launch |
+| `HERO_VIDEO_URL`, `HERO_IMAGE_URL` | Real video or photo behind the homepage headline | Optional |
+
+Without a setting, its feature switches off quietly (for example, no WhatsApp button, or notifications shown
+in the app only). Never commit these values to the repository.
 
 ## Run it locally
 
 Requirements: Ruby 3.3+, Node 20+, SQLite 3.
 
 ```bash
-cd sportride
-bin/setup            # bundle install, npm install, build assets, create DB + DEMO seeds, start server
-# later:
-bin/dev              # Rails + esbuild + Tailwind watchers on http://localhost:3000
+bin/setup     # installs gems and packages, builds assets, creates the database with sample data
+bin/dev       # Rails + esbuild + Tailwind watchers on http://localhost:3000
 ```
 
-Demo accounts (password `demo-password`):
+Sample accounts (password `demo-password`): organiser `organizer@sportride.test`; riders
+`alex@sportride.test`, `sam@sportride.test`, `robin@sportride.test`.
+Reset the sample data with `bin/rails db:seed:replant`.
 
-- Organizer: `organizer@sportride.test`
-- Riders: `alex@sportride.test`, `sam@sportride.test`, `robin@sportride.test`
+If `bundle install` complains about `pg`, run `bundle config set --local without production` first.
 
-Reset the demo data at any time with `bin/rails db:seed:replant`.
+## Deploy (Render)
 
-> If `bundle install` complains about `pg` on your laptop, run
-> `bundle config set --local without production` first (Postgres is only used in production).
+`render.yaml` defines the Docker web service. Deploys are manual:
+Render dashboard → sportride → **Manual Deploy → Clear build cache & deploy** (a plain deploy has served a stale
+build before). Migrations and `admin:ensure` run when the app starts (`bin/docker-entrypoint`). Check CI first: `gh run list -R vaganuru/sportride -L 1`.
 
-## Deploy to Render (free)
+**Scheduled jobs.** `.github/workflows/scheduled-tasks.yml` calls `POST /scheduled-tasks` every 10 minutes. It
+releases seats not paid within 24 hours (and offers them to the waitlist), sends ride reminders and story
+invites, and keeps the free Render service awake. Every job is safe to repeat. GitHub pauses scheduled workflows
+after 60 days without repository activity; any commit restarts them.
 
-`render.yaml` defines a free Docker web service in Frankfurt.
-
-1. Create a free PostgreSQL database on [Neon](https://neon.tech) and copy its connection string
-   (with `?sslmode=require`).
-2. In Render: **New → Blueprint**, pick this GitHub repo, and paste the Neon string when asked
-   for `DATABASE_URL`. Render generates `SECRET_KEY_BASE` itself.
-3. Wait for the build (first one takes ~5–10 min). Open the `*.onrender.com` URL.
-
-Free services sleep after 15 minutes without traffic; the next visit takes about a minute.
-
-## Deploy to Cloudflare (Containers + PostgreSQL; needs the Workers Paid plan)
-
-How it works: a small Worker (`cloudflare/src/index.ts`) receives every request and forwards
-it to a Cloudflare Container running the Rails Docker image (`Dockerfile`). The container
-starts on the first request, runs `db:prepare` (migrations; demo seeds on first create),
-and stops after 30 minutes without traffic. Data lives in an external PostgreSQL database.
-
-**1. Create a PostgreSQL database.** Cloudflare doesn't host Postgres, so use
-[Neon](https://neon.tech) or [Supabase](https://supabase.com) (both have free tiers).
-Copy the connection string, e.g.
-`postgres://USER:PASSWORD@HOST/thumpnation?sslmode=require`.
-If you use a connection *pooler* URL (PgBouncer, transaction mode), also set
-`DB_PREPARED_STATEMENTS=false` in the Dockerfile `ENV` or in the Worker's env list.
-
-**2. Install tools.** Docker Desktop (running) and Node 20+. Containers need a Workers
-Paid plan.
-
-**3. Set secrets and deploy.**
-
-```bash
-cd cloudflare
-npm install
-npx wrangler login
-npx wrangler secret put DATABASE_URL       # paste the Postgres URL
-npx wrangler secret put SECRET_KEY_BASE    # paste the output of: openssl rand -hex 64
-npx wrangler deploy                        # builds the Docker image, pushes it, deploys
-```
-
-Open the `*.workers.dev` URL Wrangler prints. The first request takes up to a minute
-while the container boots; later requests are fast.
-
-**4. Custom domain (optional).** In the Cloudflare dashboard: Workers & Pages → thumpnation →
-Settings → Domains & Routes. Then set `"APP_HOST": "your.domain"` under `vars` in
-`cloudflare/wrangler.jsonc` and deploy again.
-
-**Deploy on every push (optional).** Workers & Pages → thumpnation → Settings → Builds →
-connect this GitHub repo, root directory `cloudflare`, deploy command `npx wrangler deploy`,
-and add the same two secrets.
+A Cloudflare Containers setup also exists in `cloudflare/` (needs the Workers Paid plan); it isn't in use.
 
 ## Tests and checks
 
 ```bash
 bin/rails test
-bundle exec rubocop
 bundle exec brakeman
 ```
 
-## How the main rules work
+Personal data (phone numbers, emergency contacts, medical and insurance details, chat messages) is filtered
+from the logs: `config/initializers/filter_parameter_logging.rb`.
 
-- **Request ≠ booking.** New requests are `pending` until an organizer confirms.
-- **First come, first served.** Requests are stamped with `requested_at`. Pending and
-  confirmed requests hold rental stock; a request for a sold-out item is refused.
-- **Full rides** accept requests onto the **waitlist**. Confirming is blocked when seats
-  or stock are fully allocated.
-- **Rental stock** is the number of units available *per ride*.
-- **Out of scope:** payments, accommodation and stops, insurance, licence verification.
+## Translations
+
+Each feature has its own locale files (`config/locales/<feature>.<lang>.yml`, for example `verify.hi.yml`).
+When adding text, add the key in all 10 languages; placeholders such as `%{name}` must match across languages.
+Privacy, Terms and Responsibilities are in English, with a note in the other languages.
 
 ## Where things live
 
 ```
-app/models/            User, Ride, RentalItem, RideRequest, GearRequest
-app/controllers/       Rider-facing controllers + admin/ (organizer area)
-app/javascript/        Turbo + Stimulus; components/BookingWidget.jsx (React)
-app/views/             ERB + Tailwind; Turbo Stream partials for live updates
-db/seeds.rb            DEMO DATA
+app/models/              User, Ride, RideRequest, RentalItem, Partner, RideStop, GroupEnquiry, CrewMember, …
+app/controllers/         Rider-facing controllers, admin/ (organiser area), scheduled_tasks, email_verifications
+app/javascript/          Stimulus controllers, maps/leaflet_setup.js, components/BookingWidget.jsx
+app/views/               ERB + Tailwind; shared/_ride_scene (homepage animation), pages/ (About, Contact, legal)
+config/locales/          10 languages, one set of files per feature
+db/seeds.rb, db/demo_*   Sample data
+.github/workflows/       CI and scheduled tasks
 ```
 
-## Jira mapping
+## Before the production launch (India team)
 
-| Jira | Feature |
-|---|---|
-| SMR-34 | App setup (Rails 8, Tailwind, esbuild + React, Hotwire) |
-| SMR-35 | Member sign-up / sign-in |
-| SMR-36 | Ride listings + organizer ride management |
-| SMR-37 | Ride request with own-bike/rental and gear (React widget) |
-| SMR-38 | Organizer request review with live Turbo updates |
-| SMR-39 | Demo seeds, responsibilities page, tests |
+1. Paid hosting in Singapore, paid Neon database with backups, custom domain `thumpnation.in` (then set `APP_URL`).
+2. Email (Resend, domain verified), CAPTCHA and, optionally, Twilio.
+3. Replace sample rides, partners and insurance with real ones; remove the "Demo data" banner.
+4. Reset all passwords and keys; one organiser account per team member.
+5. Legal review of Privacy, Terms and consent wording (DPDP Act); IRDAI-registered partner for insurance.
+6. Optional: a payment gateway (Cashfree or Razorpay) to confirm payments automatically.
+7. For heavy map use: a tile provider with an API key (for example MapTiler).
