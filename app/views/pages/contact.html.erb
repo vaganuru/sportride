@@ -43,10 +43,16 @@
       <p class="mt-1 text-gray-700"><%= t("contact.groups_text") %></p>
       <%= link_to t("about.cta_private"), new_group_enquiry_path, class: "mt-2 inline-block font-semibold text-saffron-dark underline" %>
     </section>
-    <section class="card">
+    <section id="partners" class="card scroll-mt-4" aria-labelledby="partner-how">
       <h2 class="text-lg font-bold"><%= t("contact.partners_heading") %></h2>
       <p class="mt-1 text-gray-700"><%= t("contact.partners_text") %></p>
-      <%= link_to t("contact.partners_link"), new_partner_path, class: "mt-2 inline-block font-semibold text-saffron-dark underline" %>
+      <h3 id="partner-how" class="mt-4 text-sm font-bold text-gray-800"><%= t("services.how.heading") %></h3>
+      <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-gray-700">
+        <li><%= t("services.how.step1") %></li>
+        <li><%= t("services.how.step2") %></li>
+        <li><%= t("services.how.step3") %></li>
+      </ol>
+      <%= link_to t("contact.partners_link"), new_partner_path, class: "btn-secondary mt-4 inline-flex" %>
     </section>
   </div>
 </div>

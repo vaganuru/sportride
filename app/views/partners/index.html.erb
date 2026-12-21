@@ -1,12 +1,9 @@
 <% content_for :title, "#{t('services.title')} · ThumpNation" %>
 
 <div class="mx-auto max-w-6xl font-display">
-  <div class="flex flex-wrap items-end justify-between gap-4">
-    <div>
-      <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("services.title") %></h1>
-      <p class="mt-3 max-w-2xl text-lg text-gray-600"><%= t("services.intro") %></p>
-    </div>
-    <%= link_to t("services.join_cta"), new_partner_path, class: "btn-primary" %>
+  <div>
+    <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("services.title") %></h1>
+    <p class="mt-3 max-w-2xl text-lg text-gray-600"><%= t("services.intro") %></p>
   </div>
 
   <nav class="mt-6 flex flex-wrap gap-2" aria-label="<%= t('services.filter') %>">
@@ -34,13 +31,4 @@
     <p class="card mt-6 text-gray-600"><%= t("services.empty") %></p>
   <% end %>
 
-  <section class="card mt-10" aria-labelledby="partner-how">
-    <h2 id="partner-how" class="text-xl font-bold"><%= t("services.how.heading") %></h2>
-    <ol class="mt-3 list-decimal space-y-1 pl-5 text-gray-700">
-      <li><%= t("services.how.step1") %></li>
-      <li><%= t("services.how.step2") %></li>
-      <li><%= t("services.how.step3") %></li>
-    </ol>
-    <%= link_to t("services.join_cta"), new_partner_path, class: "btn-secondary mt-4" %>
-  </section>
 </div>
