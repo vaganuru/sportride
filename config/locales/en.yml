@@ -2,7 +2,7 @@ en:
   layout:
     default_title: "ThumpNation — Organized rides"
     demo_banner: "Demo data · sample only — no real riders, bookings, rentals, prices or insurance"
-    footer: "ThumpNation prototype. A ride request is not a confirmed booking until the organizer confirms it. No payment is taken."
+    footer: "ThumpNation, a biker's virtual club. Your seat is booked once the organiser confirms your request and your payment is received."
     language: "Language"
     region: "Region"
   nav:

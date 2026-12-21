@@ -7,7 +7,7 @@ fr:
   layout:
     default_title: "ThumpNation — Balades organisées"
     demo_banner: "Données de démo · exemples seulement — aucun motard, réservation, location, prix ou assurance réels"
-    footer: "Prototype ThumpNation. Une demande n'est pas une réservation tant que l'organisateur ne l'a pas confirmée. Aucun paiement n'est encaissé."
+    footer: "ThumpNation, le club virtuel des motards. Votre place est réservée dès que l'organisateur confirme votre demande et reçoit votre paiement."
     language: "Langue"
     region: "Région"
   nav:

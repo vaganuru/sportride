@@ -7,7 +7,7 @@ it:
   layout:
     default_title: "ThumpNation — Giri organizzati"
     demo_banner: "Dati demo · solo esempi — nessun motociclista, prenotazione, noleggio, prezzo o assicurazione reale"
-    footer: "Prototipo ThumpNation. Una richiesta non è una prenotazione finché l'organizzatore non la conferma. Nessun pagamento viene addebitato."
+    footer: "ThumpNation, il club virtuale dei motociclisti. Il tuo posto è prenotato quando l'organizzatore conferma la richiesta e riceve il pagamento."
     language: "Lingua"
     region: "Regione"
   nav:

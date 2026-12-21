@@ -7,7 +7,7 @@ es:
   layout:
     default_title: "ThumpNation — Rutas organizadas"
     demo_banner: "Datos de demostración · solo ejemplos — sin moteros, reservas, alquileres, precios ni seguros reales"
-    footer: "Prototipo de ThumpNation. Una solicitud no es una reserva hasta que el organizador la confirma. No se cobra ningún pago."
+    footer: "ThumpNation, el club virtual de moteros. Tu plaza queda reservada cuando el organizador confirma tu solicitud y recibe tu pago."
     language: "Idioma"
     region: "Región"
   nav:

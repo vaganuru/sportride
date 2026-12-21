@@ -7,7 +7,7 @@ de:
   layout:
     default_title: "ThumpNation — Organisierte Touren"
     demo_banner: "Demodaten · nur Beispiele — keine echten Fahrer, Buchungen, Mieten, Preise oder Versicherungen"
-    footer: "ThumpNation-Prototyp. Eine Anfrage ist erst gebucht, wenn der Organisator sie bestätigt. Es wird keine Zahlung abgewickelt."
+    footer: "ThumpNation, ein virtueller Club für Motorradfahrer. Dein Platz ist gebucht, sobald der Organisator deine Anfrage bestätigt hat und deine Zahlung eingegangen ist."
     language: "Sprache"
     region: "Region"
   nav:

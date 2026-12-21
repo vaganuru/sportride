@@ -1,8 +1,2 @@
 <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= title %></h1>
-<p class="mt-3 text-sm text-gray-500">
-  <%= t("legal.updated", date: l(Date.new(2026, 12, 19), format: :default)) %>
-  <% unless I18n.locale == :en %> · <%= t("legal.english_only") %><% end %>
-</p>
-<p class="mt-4 rounded-lg bg-saffron-light px-4 py-3 text-sm text-ink">
-  This is a working draft for the ThumpNation prototype and is waiting for legal review. Questions? <%= link_to "Contact us", contact_path, class: "font-semibold underline" %>.
-</p>
+<% unless I18n.locale == :en %><p class="mt-3 text-sm text-gray-500"><%= t("legal.english_only") %></p><% end %>

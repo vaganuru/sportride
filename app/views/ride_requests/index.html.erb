@@ -2,7 +2,7 @@
 <%= turbo_stream_from Current.user, :ride_requests %>
 
 <h1 class="text-3xl font-extrabold">My rides</h1>
-<p class="mt-1 text-gray-600">Statuses update live when the organizer makes a decision.</p>
+<p class="mt-1 text-gray-600"><%= t("bookings.live_status") %></p>
 
 <div class="mt-4"><%= render "shared/whatsapp_help", about: t("help.about_bookings") %></div>
 

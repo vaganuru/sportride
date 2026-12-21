@@ -1,38 +1,71 @@
 <% content_for :title, "#{t('nav.responsibilities')} · ThumpNation" %>
 
-<article class="legal mx-auto max-w-3xl font-display">
+<%
+  stages = [
+    { title: "Booking and payment", icon: "🧾",
+      us: [ "Publish each ride's route, dates, group size and price, with what the price includes.",
+            "Confirm seats in the order requests arrive, and offer freed seats to the waitlist.",
+            "Send UPI payment details once your seat is confirmed.",
+            "Record your payment and send your booking slip." ],
+      you: [ "Save an emergency contact on your profile before requesting a seat.",
+             "Pay within 24 hours of confirmation, with your booking number in the payment note.",
+             "Cancel through My rides if your plans change. The ride's cancellation table shows your refund." ] },
+    { title: "Before the ride", icon: "🧰",
+      us: [ "Plan stays, food, fuel and mechanic stops along the route.",
+            "Allocate rental bikes and gear, which are limited and given out in request order.",
+            "Arrange group insurance, only when the ride page says it's included." ],
+      you: [ "Carry a valid driving licence for the motorcycle you ride, and a helmet.",
+             "If you bring your own bike: keep its documents and insurance valid and have it serviced.",
+             "Tell the organiser about anything that affects your safety on the ride." ] },
+    { title: "On the ride", icon: "🏍️",
+      us: [ "Give the ride briefing and lead the group.",
+            "Keep an emergency sheet with every rider's emergency contact.",
+            "Change, postpone or stop the ride for weather, road closures or safety." ],
+      you: [ "Follow the ride briefing, traffic laws and the permit rules for the route.",
+             "Ride within your limits and keep your place in the group.",
+             "Look after rental bikes and gear, and return them as you received them." ] },
+    { title: "If plans change", icon: "↩️",
+      us: [ "If we cancel a ride, you get a full refund.",
+            "If we postpone a ride, you choose: keep your seat or cancel with a full refund." ],
+      you: [ "If you cancel, the refund follows the ride's cancellation table: the earlier you cancel, the more you get back." ] }
+  ]
+%>
+
+<article class="mx-auto max-w-5xl font-display">
   <%= render "pages/legal_header", title: "Who is responsible for what" %>
+  <p class="mt-3 max-w-3xl text-lg text-gray-600">A group ride goes well when everyone knows their part. At each stage, here is what ThumpNation looks after and what you look after.</p>
 
-  <p>A group ride goes well when everyone knows their part. Here is what ThumpNation looks after, and what each rider looks after.</p>
-
-  <div class="mt-6 grid gap-4 md:grid-cols-2">
-    <section class="card">
-      <h2 class="!mt-0">ThumpNation looks after</h2>
-      <ul>
-        <li>The route, dates, group size and price of each ride. What the price includes is listed on the ride page.</li>
-        <li>Stays, food, fuel and mechanic stops shown along the route.</li>
-        <li>Confirming seats in the order requests arrive, and offering freed seats to the waitlist.</li>
-        <li>Sending UPI payment details once your seat is confirmed, recording your payment and sending your booking slip.</li>
-        <li>Rental bikes and gear, which are limited and given out in request order.</li>
-        <li>The ride briefing, and an emergency sheet for the ride leader.</li>
-        <li>Changing, postponing or cancelling a ride for weather, road closures or safety. If we cancel, you get a full refund.</li>
-        <li>Group insurance, only when the ride page says it's included.</li>
-      </ul>
-    </section>
-
-    <section class="card">
-      <h2 class="!mt-0">Each rider looks after</h2>
-      <ul>
-        <li>A valid driving licence for the motorcycle they ride, and a helmet.</li>
-        <li>Their own bike's documents, insurance and condition, if they bring their own bike.</li>
-        <li>Paying within 24 hours of confirmation, or the seat goes to the next rider.</li>
-        <li>Saving an emergency contact on their profile before requesting a seat.</li>
-        <li>Telling the organiser about anything that affects their safety on the ride.</li>
-        <li>Following the ride briefing, traffic laws and permit rules for the route.</li>
-        <li>Returning rental bikes and gear in the condition they received them.</li>
-      </ul>
-    </section>
+  <div class="mt-6 hidden gap-4 md:grid md:grid-cols-[220px_1fr_1fr]" aria-hidden="true">
+    <span></span>
+    <p class="rounded-lg bg-ink px-4 py-2 text-sm font-bold text-white">ThumpNation looks after</p>
+    <p class="rounded-lg bg-saffron px-4 py-2 text-sm font-bold text-ink">You look after</p>
   </div>
 
-  <p class="mt-6">The full rules are in our <%= link_to "terms of use", terms_path %>. Questions? <%= link_to "Contact us", contact_path %>.</p>
+  <div class="mt-3 space-y-4">
+    <% stages.each do |stage| %>
+      <section class="grid gap-4 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 md:grid-cols-[220px_1fr_1fr] md:p-6">
+        <h2 class="flex items-center gap-3 text-lg font-extrabold">
+          <span class="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gray-100 text-xl" aria-hidden="true"><%= stage[:icon] %></span>
+          <%= stage[:title] %>
+        </h2>
+        <div class="rounded-xl border-l-4 border-ink bg-gray-50 p-4">
+          <h3 class="mb-2 text-xs font-bold text-ink md:sr-only">ThumpNation looks after</h3>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <% stage[:us].each do |item| %><li class="flex gap-2"><span class="text-ink" aria-hidden="true">•</span><span><%= item %></span></li><% end %>
+          </ul>
+        </div>
+        <div class="rounded-xl border-l-4 border-saffron bg-saffron-light/60 p-4">
+          <h3 class="mb-2 text-xs font-bold text-saffron-dark md:sr-only">You look after</h3>
+          <ul class="space-y-2 text-sm text-gray-700">
+            <% stage[:you].each do |item| %><li class="flex gap-2"><span class="text-saffron-dark" aria-hidden="true">•</span><span><%= item %></span></li><% end %>
+          </ul>
+        </div>
+      </section>
+    <% end %>
+  </div>
+
+  <p class="mt-6 text-sm text-gray-600">
+    The full rules are in our <%= link_to "terms of use", terms_path, class: "font-semibold text-saffron-dark underline" %>.
+    Questions? <%= link_to "Contact us", contact_path, class: "font-semibold text-saffron-dark underline" %>.
+  </p>
 </article>
