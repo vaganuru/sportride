@@ -22,7 +22,14 @@ namespace :admin do
     user.experience_level ||= User::EXPERIENCE_LEVELS.last
     user.consent = true if user.new_record?
 
-    if user.save
+    if password.length < 8
+      puts "[admin:ensure] ADMIN_PASSWORD must be at least 8 characters; skipping"
+      next
+    end
+
+    # Profile rules (emergency contact, medical consent) are for riders requesting seats;
+    # they must never stop the admin's own sign-in details from being updated.
+    if user.save(validate: false)
       puts "[admin:ensure] admin #{email} ready"
     else
       puts "[admin:ensure] could not save #{email}: #{user.errors.full_messages.to_sentence}"
