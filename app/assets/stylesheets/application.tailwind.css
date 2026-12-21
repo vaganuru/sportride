@@ -21,6 +21,15 @@
   }
 }
 
+
+/* Site background: warm off-white with faint map contour lines; cards stay white on top. */
+html { background-color: #F3EFE7; }
+body {
+  background-color: #F3EFE7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560' viewBox='0 0 560 560' fill='none' stroke='%23B9AE98' stroke-width='1' opacity='.35'%3E %3Cpath d='M-20 120 C 80 60, 170 150, 280 100 S 470 40, 580 110'/%3E %3Cpath d='M-20 150 C 90 95, 175 185, 285 135 S 470 80, 580 145'/%3E %3Cpath d='M-20 182 C 100 130, 180 220, 290 172 S 470 120, 580 180'/%3E %3Cpath d='M-20 380 C 70 330, 160 420, 270 372 S 460 310, 580 390'/%3E %3Cpath d='M-20 412 C 80 365, 168 452, 278 405 S 462 346, 580 420'/%3E %3Cpath d='M-20 446 C 92 400, 176 486, 286 440 S 466 382, 580 452'/%3E %3Cellipse cx='420' cy='270' rx='70' ry='38'/%3E %3Cellipse cx='420' cy='270' rx='44' ry='22'/%3E %3Cellipse cx='420' cy='270' rx='18' ry='8'/%3E %3Cellipse cx='110' cy='285' rx='54' ry='30'/%3E %3Cellipse cx='110' cy='285' rx='28' ry='14'/%3E %3C/svg%3E");
+  background-size: 560px 560px;
+}
+
 @layer components {
   /* ---- Buttons: lift on hover, press on click, spinner while the request runs ---- */
   .btn {
