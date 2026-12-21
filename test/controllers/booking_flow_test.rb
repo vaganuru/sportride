@@ -38,12 +38,15 @@ class BookingFlowTest < ActionDispatch::IntegrationTest
     assert_equal "due", request.payment_status
     assert_equal 4_500_000, request.amount_cents
     assert_in_delta 24.hours.from_now, request.payment_due_at, 5
-    assert_match "https://rzp.io/l/thump-leh", users(:alex).notifications.recent.first.body
+    body = users(:alex).notifications.recent.first.body
+    assert_match "UPI ID: thumpnation@okaxis", body
+    assert_no_match "rzp.io", body, "rides in India are paid by UPI only, no payment gateway link"
 
     sign_in_as users(:alex)
     get ride_requests_path
-    assert_select "a[href='https://rzp.io/l/thump-leh']", text: "Pay now"
+    assert_select "a[href='https://rzp.io/l/thump-leh']", count: 0
     assert_select "a[href^='upi://pay?']"
+    assert_select "svg[aria-label='UPI QR code']"
 
     delete session_path
     sign_in_as users(:organizer)
