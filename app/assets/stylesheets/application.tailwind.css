@@ -26,6 +26,78 @@
 html { background-color: #F3EFE7; }
 body { background-color: #F3EFE7; }
 
+
+/* Maps: price pins, start/finish flags, numbered stops, service badges, route flow, popup, legend. */
+.tn-divicon { background: none; border: 0; }
+.tn-price-pin {
+  display: inline-block; transform: translate(-50%, -100%); white-space: nowrap;
+  padding: 4px 10px; border-radius: 999px; background: #17202B; color: #fff;
+  font: 700 12px/1.3 Inter, system-ui, sans-serif; box-shadow: 0 2px 6px rgba(23,32,43,.35); border: 2px solid #F29A1F;
+  position: relative; cursor: pointer; transition: transform .12s ease, background .12s ease;
+}
+.tn-price-pin::after {
+  content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: #F29A1F; border-bottom: 0;
+}
+.tn-price-pin:hover, .leaflet-marker-icon:focus .tn-price-pin { background: #F29A1F; color: #17202B; transform: translate(-50%, -100%) scale(1.06); }
+.tn-price-pin--draft { background: #6b7280; border-color: #9ca3af; }
+.tn-flag { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.tn-flag-dot { width: 18px; height: 18px; border-radius: 999px; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.tn-flag--start .tn-flag-dot { background: #16a34a; }
+.tn-flag--finish .tn-flag-dot { background: repeating-conic-gradient(#17202B 0 25%, #fff 0 50%) 50% / 8px 8px; }
+.tn-flag-text { padding: 2px 8px; border-radius: 6px; background: #fff; color: #17202B; font: 700 12px/1.4 Inter, system-ui, sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.tn-stop {
+  width: 22px; height: 22px; border-radius: 999px; background: #fff; color: #17202B; border: 2px solid #F29A1F;
+  display: flex; align-items: center; justify-content: center; font: 800 11px/1 Inter, system-ui, sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,.3);
+}
+.tn-service {
+  width: 30px; height: 30px; border-radius: 999px; background: #fff; border: 3px solid #6B7280;
+  display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; box-shadow: 0 1px 4px rgba(0,0,0,.35);
+}
+@keyframes tn-flow { to { stroke-dashoffset: -32; } }
+.tn-route-flow { animation: tn-flow 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .tn-route-flow { animation: none; } }
+.tn-popup-title { margin: 0; font: 800 14px/1.3 Inter, system-ui, sans-serif; color: #17202B; }
+.tn-popup-meta { margin: 2px 0 8px !important; color: #4b5563; font-size: 12px; }
+.tn-popup-link { display: inline-block; padding: 5px 12px; border-radius: 8px; background: #F29A1F; color: #17202B !important; font-weight: 700; font-size: 12px; text-decoration: none; }
+.tn-legend { background: rgba(255,255,255,.95); border-radius: 10px; padding: 8px 10px; box-shadow: 0 1px 5px rgba(0,0,0,.25); font: 600 11px/1.2 Inter, system-ui, sans-serif; color: #17202B; }
+.tn-legend-row { display: flex; align-items: center; gap: 6px; }
+.tn-legend-row + .tn-legend-row { margin-top: 5px; }
+.tn-legend-icon { width: 20px; height: 20px; border-radius: 999px; border: 2px solid; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; background: #fff; }
+.leaflet-control-layers { border-radius: 10px !important; font: 600 12px Inter, system-ui, sans-serif; }
+
+
+/* Map markers and controls (Leaflet). */
+.tn-divicon { background: none; border: 0; }
+.tn-price-pin { display: inline-block; transform: translate(-50%, -100%); white-space: nowrap; background: #17202B; color: #fff;
+  font: 800 12px/1 Inter, system-ui, sans-serif; padding: 6px 9px; border-radius: 999px; border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(23,32,43,.35); position: relative; }
+.tn-price-pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -5px; border: 5px solid transparent; border-top-color: #17202B; border-bottom: 0; }
+.leaflet-marker-icon:hover .tn-price-pin, .leaflet-marker-icon:focus .tn-price-pin { background: #F29A1F; color: #17202B; }
+.leaflet-marker-icon:hover .tn-price-pin::after, .leaflet-marker-icon:focus .tn-price-pin::after { border-top-color: #F29A1F; }
+.tn-price-pin--draft { background: #6B7280; }
+.tn-flag { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.tn-flag-dot { width: 18px; height: 18px; border-radius: 999px; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.tn-flag--start .tn-flag-dot { background: #16a34a; }
+.tn-flag--finish .tn-flag-dot { background: repeating-conic-gradient(#17202B 0 25%, #fff 0 50%) 50% / 8px 8px; }
+.tn-flag-text { background: #fff; color: #17202B; font: 800 11px/1 Inter, system-ui, sans-serif; padding: 4px 7px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+.tn-stop { width: 22px; height: 22px; border-radius: 999px; background: #F29A1F; color: #17202B; border: 2px solid #fff;
+  font: 800 11px/18px Inter, system-ui, sans-serif; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.tn-service { width: 30px; height: 30px; border-radius: 999px; background: #fff; border: 3px solid #6B7280; font-size: 15px; line-height: 24px;
+  text-align: center; box-shadow: 0 1px 5px rgba(0,0,0,.3); }
+.tn-route-flow { animation: tn-flow 1.2s linear infinite; }
+@keyframes tn-flow { to { stroke-dashoffset: -16; } }
+.tn-popup-title { margin: 0; font-weight: 800; color: #17202B; font-size: 14px; }
+.tn-popup-meta { margin: 4px 0 0; color: #4B5563; font-size: 12px; }
+.tn-popup-link { display: inline-block; margin-top: 8px; background: #F29A1F; color: #17202B !important; font-weight: 800; font-size: 12px;
+  padding: 6px 10px; border-radius: 8px; text-decoration: none; }
+.tn-legend { background: rgba(255,255,255,.95); border-radius: 10px; padding: 8px 10px; box-shadow: 0 1px 6px rgba(0,0,0,.2);
+  font: 600 12px/1.2 Inter, system-ui, sans-serif; color: #17202B; display: grid; gap: 5px; }
+.tn-legend-row { display: flex; align-items: center; gap: 6px; }
+.tn-legend-icon { width: 20px; height: 20px; border-radius: 999px; border: 2px solid #6B7280; background: #fff; font-size: 11px; line-height: 16px; text-align: center; }
+.leaflet-control-layers { border-radius: 10px !important; font: 600 12px Inter, system-ui, sans-serif; }
+@media (prefers-reduced-motion: reduce) { .tn-route-flow { animation: none; } }
+
 @layer components {
   /* ---- Buttons: lift on hover, press on click, spinner while the request runs ---- */
   .btn {
