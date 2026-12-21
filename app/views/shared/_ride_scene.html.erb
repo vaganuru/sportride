@@ -1,0 +1,96 @@
+<%# Animated group ride: riders on a mountain road at sunset. Original artwork, no footage.
+    The landscape scrolls behind the riders; motion stops for Reduce Motion. %>
+<% rider = lambda do |helmet| %>
+  <g class="ride-bob">
+    <%# headlight beam %>
+    <path d="M104 47 L150 40 L150 62 Z" fill="#F6C27A" opacity=".18"/>
+    <%# wheels %>
+    <% [ 24, 96 ].each do |cx| %>
+      <circle cx="<%= cx %>" cy="62" r="17" fill="none" stroke="#0B1118" stroke-width="7"/>
+      <g class="ride-spin" style="transform-origin: <%= cx %>px 62px">
+        <path d="M<%= cx - 11 %> 62h22M<%= cx %> 51v22M<%= cx - 8 %> 54l16 16M<%= cx + 8 %> 54l-16 16" stroke="#3A4757" stroke-width="1.6"/>
+      </g>
+    <% end %>
+    <%# bike: frame, tank, seat, exhaust %>
+    <path d="M24 62 L46 40 L78 38 L96 62" fill="none" stroke="#0B1118" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M52 30 Q66 24 82 31 L80 41 L54 42 Z" fill="#141C26"/>
+    <path d="M36 33 L56 32 L54 38 L38 39 Z" fill="#0B1118"/>
+    <path d="M30 52 L62 50" stroke="#556273" stroke-width="3" stroke-linecap="round"/>
+    <path d="M82 30 L96 24" stroke="#0B1118" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="101" cy="45" r="4.5" fill="#F6C27A"/>
+    <%# rider %>
+    <path d="M46 31 L70 12" stroke="#141C26" stroke-width="13" stroke-linecap="round"/>
+    <path d="M66 16 L92 25" stroke="#141C26" stroke-width="6" stroke-linecap="round"/>
+    <path d="M48 33 L62 44 L58 54" fill="none" stroke="#141C26" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="76" cy="6" r="9.5" fill="<%= helmet %>"/>
+    <path d="M78 3 h8 v5 h-8 z" fill="#0B1118" opacity=".8"/>
+  </g>
+<% end %>
+
+<div class="ride-scene relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-[#1B2430] sm:aspect-[21/9]" role="img" aria-label="<%= t('home.ride_scene.alt') %>">
+  <%# sky %>
+  <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="ride-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1B2430"/>
+        <stop offset=".55" stop-color="#7A4A3A"/>
+        <stop offset=".8" stop-color="#F29A1F"/>
+      </linearGradient>
+    </defs>
+    <rect width="100" height="100" fill="url(#ride-sky)"/>
+  </svg>
+  <div class="absolute left-[58%] top-[14%] h-[20%] aspect-square rounded-full bg-[#F6C27A] opacity-90 blur-[1px]" aria-hidden="true"></div>
+
+  <%# far snow peaks %>
+  <div class="ride-layer ride-slow absolute inset-x-0 bottom-[30%] h-[45%]" aria-hidden="true">
+    <svg class="h-full w-[200%]" viewBox="0 0 3200 300" preserveAspectRatio="none">
+      <% 2.times do |i| %>
+        <g transform="translate(<%= i * 1600 %> 0)">
+          <path d="M0 300 V210 L120 120 L200 170 L330 60 L440 150 L540 110 L650 190 L780 80 L900 160 L1010 100 L1130 180 L1260 70 L1380 150 L1490 120 L1600 210 V300 Z" fill="#3B3646"/>
+          <path d="M330 60 L300 90 L320 86 L334 96 L350 84 L362 90 Z M780 80 L752 108 L772 104 L786 112 L800 102 L812 106 Z M1260 70 L1232 98 L1252 94 L1266 104 L1280 92 L1292 98 Z" fill="#E9E2DA" opacity=".85"/>
+        </g>
+      <% end %>
+    </svg>
+  </div>
+
+  <div class="absolute inset-x-0 bottom-[20%] h-[14%] bg-[#2A2834]" aria-hidden="true"></div>
+
+  <%# nearer hills %>
+  <div class="ride-layer ride-mid absolute inset-x-0 bottom-[22%] h-[34%]" aria-hidden="true">
+    <svg class="h-full w-[200%]" viewBox="0 0 3200 200" preserveAspectRatio="none">
+      <% 2.times do |i| %>
+        <g transform="translate(<%= i * 1600 %> 0)">
+          <path d="M0 200 V120 Q160 40 320 110 T640 90 T960 120 T1280 70 T1600 120 V200 Z" fill="#2A2834"/>
+          <% [ 180, 520, 880, 1240 ].each do |x| %>
+            <path d="M<%= x %> 104 L<%= x %> 60 M<%= x %> 62 L<%= x + 70 %> 70" stroke="#2A2834" stroke-width="3" fill="none"/>
+            <% 5.times do |f| %>
+              <rect x="<%= x + 6 + f * 13 %>" y="<%= 63 + f * 1.4 %>" width="8" height="10" fill="<%= %w[#2F6FD0 #F4F1EA #C2402F #3D9B5A #F2C230][f] %>" opacity=".75"/>
+            <% end %>
+          <% end %>
+        </g>
+      <% end %>
+    </svg>
+  </div>
+
+  <%# road %>
+  <div class="absolute inset-x-0 bottom-0 h-[26%] bg-[#343B45]" aria-hidden="true"></div>
+  <div class="ride-layer ride-fast absolute inset-x-0 bottom-[11%] h-[3%]" aria-hidden="true">
+    <svg class="h-full w-[200%]" viewBox="0 0 3200 10" preserveAspectRatio="none">
+      <% (0...40).each do |d| %><rect x="<%= d * 80 %>" y="3" width="44" height="4" fill="#F6C27A" opacity=".7"/><% end %>
+    </svg>
+  </div>
+  <div class="ride-layer ride-fast absolute inset-x-0 bottom-[24%] h-[5%]" aria-hidden="true">
+    <svg class="h-full w-[200%]" viewBox="0 0 3200 20" preserveAspectRatio="none">
+      <% (0...20).each do |d| %><rect x="<%= d * 160 + 40 %>" y="0" width="6" height="20" fill="#2A2834"/><rect x="<%= d * 160 + 40 %>" y="0" width="6" height="5" fill="#E9E2DA" opacity=".7"/><% end %>
+    </svg>
+  </div>
+
+  <%# the group: four riders, spaced like a real ride %>
+  <svg class="absolute inset-x-0 bottom-[3%] h-[40%] w-full" viewBox="0 0 640 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+    <% [ [ 40, "#F29A1F", 0 ], [ 185, "#F4F1EA", 1 ], [ 330, "#C2402F", 2 ], [ 470, "#2F9E8F", 3 ] ].each do |x, helmet, n| %>
+      <g transform="translate(<%= x %> <%= n.odd? ? 16 : 26 %>)">
+        <g class="ride-rider-<%= n %>"><% rider.call(helmet) %></g>
+      </g>
+    <% end %>
+  </svg>
+</div>
