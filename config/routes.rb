@@ -47,6 +47,7 @@ Rails.application.routes.draw do
       member do
         post :postpone
         post :cancel_ride
+        patch :announce
       end
       resources :ride_requests, only: %i[index update] do
         member do

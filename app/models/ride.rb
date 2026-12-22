@@ -30,7 +30,7 @@ class Ride < ApplicationRecord
   enum :status, { draft: "draft", announced: "announced", cancelled: "cancelled" },
        default: "draft", validate: true
   enum :season, { spring: "spring", summer: "summer" }, validate: true
-  enum :region, { india: "india", europe: "europe" }, default: "europe", validate: true
+  enum :region, { india: "india", europe: "europe" }, default: "india", validate: true
 
   validates :title, :origin, :destination, :starts_at, presence: true
   validates :capacity, numericality: { only_integer: true, greater_than: 0 }
@@ -153,6 +153,14 @@ class Ride < ApplicationRecord
   # Payment links (gateways) are only used for rides outside India.
   def payment_link
     currency == "INR" ? nil : self[:payment_link]
+  end
+
+  # Why riders can't see this ride on the Rides page, or nil when they can.
+  def hidden_reason
+    return "Draft: set the status to Announced to publish it" if draft?
+    return "Private crew ride: only the crew can see it" if group_enquiry_id.present?
+    return "The start date has passed" if starts_at.present? && starts_at < Time.current
+    nil
   end
 
   def payment_details?

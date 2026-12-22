@@ -44,7 +44,8 @@
     </div>
     <div>
       <%= form.label :status, class: "label" %>
-      <%= form.select :status, Ride.statuses.keys.map { |s| [ s.humanize, s ] }, {}, class: "input" %>
+      <%= form.select :status, [ [ "Draft (hidden from riders)", "draft" ], [ "Announced (riders can see and book it)", "announced" ], [ "Cancelled", "cancelled" ] ], {}, class: "input" %>
+      <p class="mt-1 text-xs text-gray-500">Riders only see announced rides with a start date in the future.</p>
     </div>
   </div>
   <div>
