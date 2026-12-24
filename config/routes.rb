@@ -23,6 +23,8 @@ Rails.application.routes.draw do
   get "responsibilities", to: "pages#responsibilities"
   get "help", to: "pages#help", as: :help
   get "about", to: "pages#about", as: :about
+  get "feedback", to: "feedback_responses#new", as: :new_feedback
+  post "feedback", to: "feedback_responses#create", as: :feedback
   post "scheduled-tasks", to: "scheduled_tasks#create", as: :scheduled_tasks
   get "contact", to: "pages#contact", as: :contact
   get "privacy", to: "pages#privacy", as: :privacy
@@ -43,6 +45,7 @@ Rails.application.routes.draw do
     # Admin sign-in lives at /admin itself: signed-out visitors see the form there.
     resource :session, only: :create
     resources :cancellation_policies, except: :show
+    resources :feedback_responses, only: :index, path: "feedback"
     resources :rides do
       member do
         post :postpone

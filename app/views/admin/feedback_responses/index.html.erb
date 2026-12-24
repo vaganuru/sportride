@@ -1,0 +1,88 @@
+<% content_for :title, "Feedback · Admin" %>
+<%= render "admin/nav" %>
+<%
+  group_names = { "A" => "Wow", "O" => "Better is better", "M" => "Must-have", "I" => "Doesn't matter", "R" => "Rather not", "Q" => "Unclear" }
+  group_style = { "A" => "bg-saffron-light text-saffron-dark", "O" => "bg-green-100 text-green-800", "M" => "bg-blue-100 text-blue-800",
+                  "I" => "bg-gray-100 text-gray-600", "R" => "bg-red-100 text-red-700" }
+  feature_name = ->(key) { I18n.t("feedback.features.#{key}", locale: :en) }
+  task_names = { "easy" => "Easily", "some_trouble" => "Some trouble", "with_help" => "With help", "could_not" => "Couldn't" }
+%>
+
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="text-3xl font-extrabold">Tester feedback</h1>
+    <p class="text-gray-600">Share <%= link_to new_feedback_url, new_feedback_url, class: "font-semibold underline" %> with testers after they try the app.</p>
+  </div>
+  <% if @total.positive? %><%= link_to "Download CSV", admin_feedback_responses_path(format: :csv), class: "btn-secondary" %><% end %>
+</div>
+
+<% if @total.zero? %>
+  <p class="card text-gray-600">No feedback yet. Send the link above to your testers; results appear here as answers come in.</p>
+<% else %>
+  <div class="grid gap-4 sm:grid-cols-4">
+    <div class="card"><p class="text-sm text-gray-500">Responses</p><p class="text-3xl font-extrabold"><%= @total %></p></div>
+    <div class="card"><p class="text-sm text-gray-500">Ease (1–5)</p><p class="text-3xl font-extrabold"><%= @ease %></p></div>
+    <div class="card"><p class="text-sm text-gray-500">Recommend score (NPS)</p><p class="text-3xl font-extrabold"><%= @nps %></p><p class="text-xs text-gray-500">% 9–10 minus % 0–6</p></div>
+    <div class="card"><p class="text-sm text-gray-500">Would book a real ride</p>
+      <p class="mt-1 text-sm"><b><%= @would_book["yes"].to_i %></b> yes · <b><%= @would_book["maybe"].to_i %></b> maybe · <b><%= @would_book["no"].to_i %></b> no</p></div>
+  </div>
+
+  <section class="card mt-6 overflow-x-auto">
+    <h2 class="text-xl font-extrabold">Features by Kano group</h2>
+    <p class="mt-1 text-sm text-gray-600">Fix must-haves first, keep improving better-is-better features, use wow features in marketing, drop what doesn't matter.</p>
+    <table class="mt-4 min-w-full text-sm">
+      <thead class="text-left text-xs font-semibold text-gray-500">
+        <tr><th class="py-2 pr-3">Feature</th><th class="px-2">Result</th>
+          <% %w[A O M I R Q].each do |g| %><th class="px-2 text-center"><%= group_names[g] %></th><% end %>
+          <th class="px-2 text-center">Better</th><th class="px-2 text-center">Worse</th></tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <% @kano.sort_by { |row| [ %w[M O A I R].index(row[:result]) || 9, -row[:better] ] }.each do |row| %>
+          <tr>
+            <td class="py-2 pr-3 font-semibold"><%= feature_name.(row[:feature]) %></td>
+            <td class="px-2"><% if row[:result] %><span class="rounded-full px-2.5 py-1 text-xs font-bold <%= group_style[row[:result]] %>"><%= group_names[row[:result]] %></span><% end %></td>
+            <% %w[A O M I R Q].each do |g| %><td class="px-2 text-center <%= "font-bold" if row[:result] == g %>"><%= row[:counts][g] %></td><% end %>
+            <td class="px-2 text-center"><%= row[:better] %></td>
+            <td class="px-2 text-center"><%= row[:worse] %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <p class="mt-3 text-xs text-gray-500">Better: 0 to 1, how much happier riders are when the feature is there. Worse: 0 to −1, how unhappy they are when it's missing.</p>
+  </section>
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-2">
+    <section class="card">
+      <h2 class="text-xl font-extrabold">Test tasks</h2>
+      <table class="mt-3 w-full text-sm">
+        <thead class="text-left text-xs text-gray-500"><tr><th class="py-1">Task</th><% task_names.each_value do |n| %><th class="px-2 text-center"><%= n %></th><% end %></tr></thead>
+        <tbody class="divide-y divide-gray-100">
+          <% @tasks.each do |task, counts| %>
+            <tr><td class="py-2"><%= I18n.t("feedback.tasks.#{task}", locale: :en) %></td>
+              <% task_names.each_key do |k| %><td class="px-2 text-center"><%= counts[k].to_i %></td><% end %></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </section>
+    <section class="card">
+      <h2 class="text-xl font-extrabold">Most impressive feature</h2>
+      <ul class="mt-3 space-y-1 text-sm"><% @favourites.each do |key, n| %><li><b><%= n %></b> · <%= feature_name.(key) %></li><% end %></ul>
+      <h3 class="mt-4 font-bold">Would probably never use</h3>
+      <ul class="mt-2 space-y-1 text-sm text-gray-700"><% @never.each do |key, n| %><li><b><%= n %></b> · <%= feature_name.(key) %></li><% end %></ul>
+    </section>
+  </div>
+
+  <section class="card mt-6">
+    <h2 class="text-xl font-extrabold">Comments</h2>
+    <div class="mt-3 divide-y divide-gray-100 text-sm">
+      <% @comments.each do |r| %>
+        <div class="py-3">
+          <p class="text-xs text-gray-500"><%= l(r.created_at.to_date) %> · <%= r.device %> · riding <%= r.experience.tr("_", " ") %></p>
+          <% if r.comment_confusing %><p class="mt-1"><b>Confusing:</b> <%= r.comment_confusing %></p><% end %>
+          <% if r.comment_missing %><p class="mt-1"><b>Missing:</b> <%= r.comment_missing %></p><% end %>
+          <% if r.comment_other %><p class="mt-1"><b>Other:</b> <%= r.comment_other %></p><% end %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>

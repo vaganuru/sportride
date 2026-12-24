@@ -1,0 +1,117 @@
+<% content_for :title, "#{t('feedback.title')} · ThumpNation" %>
+<% f = @feedback %>
+<% bad = ->(attr) { f.errors[attr].any? ? "ring-2 ring-red-400" : "" } %>
+
+<div class="mx-auto max-w-3xl font-display">
+  <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("feedback.title") %></h1>
+  <p class="mt-3 text-lg text-gray-600"><%= t("feedback.intro") %></p>
+
+  <%= form_with model: f, url: feedback_path, class: "mt-8 space-y-6" do |form| %>
+    <%# 1. About you %>
+    <section class="card space-y-5">
+      <div>
+        <h2 class="text-xl font-extrabold"><%= t("feedback.about_heading") %></h2>
+        <p class="mt-1 text-sm text-gray-500"><%= t("feedback.no_personal") %></p>
+      </div>
+      <% [ [ :experience, FeedbackResponse::EXPERIENCES ], [ :group_rides, FeedbackResponse::GROUP_RIDES ], [ :device, FeedbackResponse::DEVICES ] ].each do |attr, values| %>
+        <div class="rounded-lg <%= bad.(attr) %>">
+          <p id="fb-<%= attr %>" class="mb-2 font-semibold"><%= t("feedback.#{attr}") %></p>
+          <%= render "feedback_responses/choice", name: "feedback_response[#{attr}]", label_id: "fb-#{attr}", required: true,
+                     checked: f.public_send(attr), options: values.map { |v| [ v, t("feedback.#{attr}_options.#{v}") ] } %>
+        </div>
+      <% end %>
+      <div>
+        <%= form.label :bike, t("feedback.bike"), class: "label" %>
+        <%= form.text_field :bike, maxlength: 60, class: "input" %>
+      </div>
+    </section>
+
+    <%# 2. The test %>
+    <section class="card space-y-5">
+      <h2 class="text-xl font-extrabold"><%= t("feedback.test_heading") %></h2>
+      <div class="space-y-4 rounded-lg <%= bad.(:tasks) %>">
+        <p class="font-semibold"><%= t("feedback.tasks_question") %></p>
+        <% FeedbackResponse::TASKS.each do |task| %>
+          <div>
+            <p id="fb-task-<%= task %>" class="mb-2 text-sm text-gray-700"><%= t("feedback.tasks.#{task}") %></p>
+            <%= render "feedback_responses/choice", name: "feedback_response[tasks][#{task}]", label_id: "fb-task-#{task}", required: true,
+                       checked: f.tasks[task], options: FeedbackResponse::TASK_ANSWERS.map { |v| [ v, t("feedback.task_answers.#{v}") ] } %>
+          </div>
+        <% end %>
+      </div>
+      <div class="rounded-lg <%= bad.(:ease) %>">
+        <p id="fb-ease" class="mb-2 font-semibold"><%= t("feedback.ease") %></p>
+        <%= render "feedback_responses/choice", name: "feedback_response[ease]", label_id: "fb-ease", required: true,
+                   checked: f.ease, options: (1..5).map { |n| [ n, n.to_s ] } %>
+      </div>
+      <div>
+        <%= form.label :comment_confusing, t("feedback.confusing"), class: "label" %>
+        <%= form.text_area :comment_confusing, rows: 3, maxlength: 2000, class: "input" %>
+      </div>
+    </section>
+
+    <%# 3. Kano: each feature with and without %>
+    <section class="card space-y-4">
+      <div>
+        <h2 class="text-xl font-extrabold"><%= t("feedback.features_heading") %></h2>
+        <p class="mt-1 text-sm text-gray-600"><%= t("feedback.features_intro") %></p>
+      </div>
+      <% answers = FeedbackResponse::KANO_ANSWERS.map { |v| [ v, t("feedback.kano_answers.#{v}") ] } %>
+      <% FeedbackResponse::FEATURES.each_with_index do |feature, i| %>
+        <% missing = (f.errors[:kano_with].any? && f.kano_with[feature].blank?) || (f.errors[:kano_without].any? && f.kano_without[feature].blank?) %>
+        <fieldset class="rounded-xl border border-gray-200 bg-gray-50 p-4 <%= "ring-2 ring-red-400" if missing %>">
+          <legend class="sr-only"><%= t("feedback.features.#{feature}") %></legend>
+          <p class="font-bold"><span class="mr-1 text-saffron-dark"><%= i + 1 %>.</span><%= t("feedback.features.#{feature}") %></p>
+          <p id="fb-with-<%= feature %>" class="mb-2 mt-3 text-xs font-bold text-gray-600">✓ <%= t("feedback.with") %></p>
+          <%= render "feedback_responses/choice", name: "feedback_response[kano_with][#{feature}]", label_id: "fb-with-#{feature}",
+                     required: true, checked: f.kano_with[feature], options: answers %>
+          <p id="fb-without-<%= feature %>" class="mb-2 mt-3 text-xs font-bold text-gray-600">✗ <%= t("feedback.without") %></p>
+          <%= render "feedback_responses/choice", name: "feedback_response[kano_without][#{feature}]", label_id: "fb-without-#{feature}",
+                     required: true, checked: f.kano_without[feature], options: answers %>
+        </fieldset>
+      <% end %>
+    </section>
+
+    <%# 4. Favourites and overall %>
+    <section class="card space-y-5">
+      <h2 class="text-xl font-extrabold"><%= t("feedback.favourites_heading") %></h2>
+      <div class="rounded-lg <%= bad.(:favourite) %>">
+        <%= form.label :favourite, t("feedback.favourite"), class: "label" %>
+        <%= form.select :favourite, FeedbackResponse::FEATURES.map { |k| [ t("feedback.features.#{k}"), k ] },
+                        { include_blank: true }, required: true, class: "input" %>
+      </div>
+      <div>
+        <p class="label"><%= t("feedback.never_use") %></p>
+        <div class="mt-1 grid gap-2 sm:grid-cols-2">
+          <% FeedbackResponse::FEATURES.each do |k| %>
+            <label class="flex items-start gap-2 text-sm text-gray-700">
+              <input type="checkbox" name="feedback_response[never_use][]" value="<%= k %>" class="mt-0.5 rounded border-gray-300"
+                     <%= "checked" if f.never_use.include?(k) %>>
+              <span><%= t("feedback.features.#{k}") %></span>
+            </label>
+          <% end %>
+        </div>
+      </div>
+      <div>
+        <%= form.label :comment_missing, t("feedback.missing"), class: "label" %>
+        <%= form.text_area :comment_missing, rows: 2, maxlength: 2000, class: "input" %>
+      </div>
+      <div class="rounded-lg <%= bad.(:would_book) %>">
+        <p id="fb-book" class="mb-2 font-semibold"><%= t("feedback.would_book") %></p>
+        <%= render "feedback_responses/choice", name: "feedback_response[would_book]", label_id: "fb-book", required: true,
+                   checked: f.would_book, options: FeedbackResponse::WOULD_BOOK.map { |v| [ v, t("feedback.would_book_options.#{v}") ] } %>
+      </div>
+      <div class="rounded-lg <%= bad.(:recommend) %>">
+        <p id="fb-rec" class="mb-2 font-semibold"><%= t("feedback.recommend") %></p>
+        <%= render "feedback_responses/choice", name: "feedback_response[recommend]", label_id: "fb-rec", required: true,
+                   checked: f.recommend, options: (0..10).map { |n| [ n, n.to_s ] } %>
+      </div>
+      <div>
+        <%= form.label :comment_other, t("feedback.other"), class: "label" %>
+        <%= form.text_area :comment_other, rows: 3, maxlength: 2000, class: "input" %>
+      </div>
+    </section>
+
+    <%= form.submit t("feedback.submit"), class: "btn-primary w-full sm:w-auto" %>
+  <% end %>
+</div>

@@ -1,0 +1,76 @@
+# Tester feedback form (generated)
+de:
+  feedback:
+    title: Sag uns deine Meinung
+    intro: 'Danke, dass du ThumpNation getestet hast. Das dauert etwa 5 Minuten. Es gibt keine richtigen oder falschen Antworten: Wir wollen deine ehrliche Meinung, damit wir bauen, was Fahrern wirklich wichtig ist.'
+    about_heading: Über dich
+    no_personal: Kein Name und keine Kontaktdaten nötig.
+    experience: Wie lange fährst du schon Motorrad?
+    experience_options:
+      not_yet: Ich fahre (noch) nicht
+      under_2: Weniger als 2 Jahre
+      two_to_5: 2–5 Jahre
+      over_5: Mehr als 5 Jahre
+    group_rides: Warst du schon einmal bei einer Gruppenfahrt dabei?
+    group_rides_options:
+      never: Nie
+      few: Ein- oder zweimal
+      many: Oft
+      organiser: Ich organisiere Gruppenfahrten
+    device: Worauf hast du die App getestet?
+    device_options:
+      phone: Handy
+      computer: Computer
+      both: Beides
+    bike: Welches Motorrad fährst du? (optional)
+    test_heading: Dein Test
+    tasks_question: Konntest du diese Aufgaben erledigen?
+    tasks:
+      sign_up: Als Mitglied registrieren
+      request_seat: Eine Fahrt finden und einen Platz anfragen
+      understand_status: Verstehen, ob dein Platz bestätigt ist und wann du zahlen musst
+      cancel: Deine Anfrage stornieren
+    task_answers:
+      easy: Ja, leicht
+      some_trouble: Ja, mit etwas Mühe
+      with_help: Nur mit Hilfe
+      could_not: Nicht geschafft
+    ease: Wie einfach war die App insgesamt? (1 = sehr schwer, 5 = sehr einfach)
+    confusing: Was hat dich verwirrt oder aufgehalten? (optional)
+    features_heading: 'Funktionen: mit und ohne'
+    features_intro: Jede Funktion kommt zweimal. Stell dir zuerst vor, die App hat sie, dann, dass sie sie nicht hat. Antworte nach deinem ersten Gefühl.
+    with: Wenn die App das hat
+    without: Wenn die App das nicht hat
+    kano_answers:
+      like: Gefällt mir
+      expect: Erwarte ich
+      neutral: Ist mir egal
+      live_with: Kann ich hinnehmen
+      dislike: Gefällt mir nicht
+    features:
+      route_map: Routenkarte mit Unterkünften, Essen, Tankstellen und Werkstätten unterwegs
+      upi_payment: Zahlung per UPI (QR-Code oder ein Tippen), erst nach Bestätigung deines Platzes
+      emergency_once: Notfallkontakt und Blutgruppe einmal speichern, für jede Fahrt
+      offline: Fahrtdetails ohne Mobilfunknetz öffnen
+      rental_gear: Motorrad und Ausrüstung in derselben Buchung mieten
+      private_rides: 'Private Fahrt mit Freunden planen: über Termine abstimmen und chatten'
+      insurance: Versicherung im Fahrtpreis enthalten
+      stories: Fotos und Geschichten nach der Fahrt teilen
+      whatsapp_help: WhatsApp-Hilfe mit bereits eingetragener Buchungsnummer
+      own_language: Die App in deiner eigenen Sprache nutzen
+    favourites_heading: Deine Favoriten
+    favourite: Welche EINE Funktion hat dich am meisten beeindruckt?
+    never_use: Welche Funktionen würdest du wahrscheinlich nie nutzen? (optional)
+    missing: Fehlt etwas, das du erwarten würdest? (optional)
+    would_book: Würdest du eine echte Fahrt über ThumpNation buchen?
+    would_book_options:
+      'yes': Ja
+      maybe: Vielleicht
+      'no': Nein
+    recommend: Wie wahrscheinlich empfiehlst du ThumpNation einem Motorradfreund? (0 = gar nicht, 10 = sehr wahrscheinlich)
+    other: Möchtest du uns sonst noch etwas sagen? (optional)
+    submit: Feedback senden
+    thanks: Danke! Deine Antworten helfen uns zu entscheiden, was wir als Nächstes bauen. Gute Fahrt.
+    incomplete: Einige Antworten fehlen. Bitte prüfe die rot markierten Fragen.
+    too_many: Zu viele Einsendungen. Bitte versuch es in ein paar Minuten noch einmal.
+    footer_link: Feedback geben

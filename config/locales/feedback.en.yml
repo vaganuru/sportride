@@ -1,0 +1,76 @@
+# Tester feedback form (generated)
+en:
+  feedback:
+    title: Tell us what you think
+    intro: 'Thanks for testing ThumpNation. This takes about 5 minutes. There are no right or wrong answers: we want your honest opinion so we can build what riders really care about.'
+    about_heading: About you
+    no_personal: No name or contact details needed.
+    experience: How long have you been riding motorcycles?
+    experience_options:
+      not_yet: I don't ride (yet)
+      under_2: Less than 2 years
+      two_to_5: 2–5 years
+      over_5: More than 5 years
+    group_rides: Have you joined a group ride before?
+    group_rides_options:
+      never: Never
+      few: Once or twice
+      many: Many times
+      organiser: I organise group rides
+    device: What did you test the app on?
+    device_options:
+      phone: Phone
+      computer: Computer
+      both: Both
+    bike: Which bike do you ride? (optional)
+    test_heading: Your test
+    tasks_question: Could you do these tasks?
+    tasks:
+      sign_up: Sign up as a member
+      request_seat: Find a ride and request a seat
+      understand_status: Understand whether your seat is confirmed and when to pay
+      cancel: Cancel your request
+    task_answers:
+      easy: Yes, easily
+      some_trouble: Yes, with some trouble
+      with_help: Only with help
+      could_not: Couldn't do it
+    ease: Overall, how easy was the app to use? (1 = very hard, 5 = very easy)
+    confusing: What confused you or slowed you down? (optional)
+    features_heading: 'Features: with and without'
+    features_intro: Each feature appears twice. First imagine the app has it, then imagine it doesn't. Answer with your first feeling.
+    with: If the app has it
+    without: If the app doesn't have it
+    kano_answers:
+      like: I like it
+      expect: I expect it
+      neutral: I'm neutral
+      live_with: I can live with it
+      dislike: I dislike it
+    features:
+      route_map: Route map showing stays, food, fuel and mechanics along the way
+      upi_payment: Pay by UPI (QR code or one tap), only after your seat is confirmed
+      emergency_once: Save your emergency contact and blood group once, for every ride
+      offline: Open your ride details without mobile signal
+      rental_gear: Rent a bike and riding gear in the same booking
+      private_rides: 'Plan a private ride with friends: vote on dates and chat'
+      insurance: Insurance included in the ride price
+      stories: Share photos and stories after the ride
+      whatsapp_help: WhatsApp help with your booking number already filled in
+      own_language: Use the app in your own language
+    favourites_heading: Your favourites
+    favourite: Which ONE feature impressed you most?
+    never_use: Which features would you probably never use? (optional)
+    missing: Is anything missing that you'd expect? (optional)
+    would_book: Would you book a real ride through ThumpNation?
+    would_book_options:
+      'yes': 'Yes'
+      maybe: Maybe
+      'no': 'No'
+    recommend: How likely are you to recommend ThumpNation to a riding friend? (0 = not at all, 10 = extremely likely)
+    other: Anything else you want to tell us? (optional)
+    submit: Send feedback
+    thanks: Thank you! Your answers help us decide what to build next. Ride safe.
+    incomplete: Some answers are missing. Please check the questions marked in red.
+    too_many: Too many submissions. Please try again in a few minutes.
+    footer_link: Give feedback

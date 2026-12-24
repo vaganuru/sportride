@@ -8,5 +8,5 @@ Rails.application.config.filter_parameters += [
   # Insurance details
   :nominee, :own_insurer, :policy,
   # Private notes and crew messages
-  :body, :notes
+  :body, :notes, :comment_
 ]

@@ -35,3 +35,6 @@ end
 
 # UPI QR code on the payment box (scan with any UPI app)
 gem "rqrcode", "~> 2.2"
+
+# CSV export of tester feedback (csv leaves the default gems in Ruby 3.4)
+gem "csv"

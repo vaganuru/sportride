@@ -1,0 +1,12 @@
+<%# One row of pill-shaped radio buttons. Locals: name, options [[value, label]], checked, required, label_id %>
+<div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="<%= label_id %>">
+  <% options.each_with_index do |(value, text), i| %>
+    <label class="cursor-pointer">
+      <input type="radio" name="<%= name %>" value="<%= value %>" class="peer sr-only"
+             <%= "checked" if checked.to_s == value.to_s %> <%= "required" if required && i.zero? %>>
+      <span class="inline-block rounded-full border border-gray-300 bg-white px-3 py-1.5 text-sm text-gray-700 transition
+                   hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white
+                   peer-focus-visible:ring-2 peer-focus-visible:ring-saffron"><%= text %></span>
+    </label>
+  <% end %>
+</div>
