@@ -88,11 +88,7 @@
               </details>
             <% end %>
           </div>
-          <%= form_with model: enquiry, url: admin_group_enquiry_path(enquiry), method: :patch, class: "flex items-center gap-2" do |form| %>
-            <%= form.label :status, "Status", class: "sr-only" %>
-            <%= form.select :status, GroupEnquiry::STATUSES.map { |s| [ s.capitalize, s ] }, {}, class: "input !mt-0 text-sm" %>
-            <%= form.button "Save", class: "btn-secondary text-sm" %>
-          <% end %>
+          <%= render "admin/group_enquiries/status", enquiry: enquiry %>
         </div>
       </li>
     <% end %>

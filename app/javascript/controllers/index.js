@@ -2,6 +2,7 @@ import { Application } from "@hotwired/stimulus"
 import ReactController from "./react_controller"
 import SignupFormController from "./signup_form_controller"
 import WizardController from "./wizard_controller"
+import AutoSubmitController from "./auto_submit_controller"
 import MapController from "./map_controller"
 import MapPickerController from "./map_picker_controller"
 import NearbyController from "./nearby_controller"
@@ -44,3 +45,4 @@ application.register("place-search", PlaceSearchController)
 application.register("copy", CopyController)
 application.register("signup-form", SignupFormController)
 application.register("wizard", WizardController)
+application.register("auto-submit", AutoSubmitController)

@@ -1,0 +1,8 @@
+<%# Status of a private-ride request. Changing it saves straight away (no Save button, no page reload). locals: enquiry, saved %>
+<%= form_with model: enquiry, url: admin_group_enquiry_path(enquiry), method: :patch, id: dom_id(enquiry, :status),
+              class: "flex items-center gap-2", data: { controller: "auto-submit" } do |form| %>
+  <%= form.label :status, "Status", class: "sr-only", for: dom_id(enquiry, :status_select) %>
+  <%= form.select :status, GroupEnquiry::STATUSES.map { |s| [ s.capitalize, s ] }, {},
+        id: dom_id(enquiry, :status_select), class: "input !mt-0 text-sm", data: { action: "change->auto-submit#submit" } %>
+  <span class="text-xs font-semibold text-green-700 <%= "hidden" unless local_assigns[:saved] %>" role="status" aria-live="polite">✓ Saved</span>
+<% end %>

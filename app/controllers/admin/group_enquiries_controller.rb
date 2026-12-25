@@ -15,7 +15,14 @@ module Admin
     def update
       enquiry = GroupEnquiry.find(params[:id])
       enquiry.update!(status: params.expect(group_enquiry: [ :status ])[:status].presence_in(GroupEnquiry::STATUSES) || enquiry.status)
-      redirect_to admin_group_enquiries_path, notice: "#{enquiry.name}: marked #{enquiry.status}.", status: :see_other
+      respond_to do |format|
+        # Changed from the list: swap just that status box, showing "Saved".
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace(helpers.dom_id(enquiry, :status), partial: "admin/group_enquiries/status",
+                                                    locals: { enquiry: enquiry, saved: true })
+        end
+        format.html { redirect_to admin_group_enquiries_path, notice: "#{enquiry.name}: marked #{enquiry.status}.", status: :see_other }
+      end
     end
 
     # Send or revise the plan and price for a private ride; the crew is told.

@@ -79,3 +79,21 @@ class CrewRequestStepsTest < ActionDispatch::IntegrationTest
     assert_equal "crew", @crew.crew_messages.last.channel
   end
 end
+
+class AdminEnquiryStatusTest < ActionDispatch::IntegrationTest
+  test "status saves on change and only that box is updated" do
+    crew = GroupEnquiry.create!(user: users(:alex), name: "Alex Rider", email: "alex@example.test", group_size: 4,
+                                preferred_date: Date.current + 2.months, days: 3, start_city: "Pune",
+                                riding_style: "mixed", region: "india")
+    sign_in_as users(:organizer)
+    get admin_group_enquiries_path
+    assert_select "form[data-controller='auto-submit'] select[data-action='change->auto-submit#submit']"
+    assert_select "form[data-controller='auto-submit'] button", 0
+
+    patch admin_group_enquiry_path(crew), params: { group_enquiry: { status: "contacted" } }, as: :turbo_stream
+    assert_response :success
+    assert_match "turbo-stream action=\"replace\"", response.body
+    assert_match "Saved", response.body
+    assert_equal "contacted", crew.reload.status
+  end
+end
