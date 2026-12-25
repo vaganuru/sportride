@@ -26,12 +26,13 @@ class GroupEnquiry < ApplicationRecord
   validates :proposal_note, length: { maximum: 1000 }
 
   normalizes :email, with: ->(email) { email.strip.downcase }
-  normalizes :phone, with: ->(phone) { phone.gsub(/[\s\-()]/, "").presence }
+  normalizes :phone, with: ->(phone) { PhoneNumber.normalize(phone) }
   normalizes :start_city, with: ->(city) { city.squish.presence }
 
   validates :name, presence: true, length: { maximum: 80 }
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }
-  validates :phone, format: { with: User::PHONE_FORMAT, message: "must be in international format, e.g. +919876543210" }, allow_blank: true
+  validates :phone, format: { with: PhoneNumber::FORMAT, message: :phone_format }, allow_blank: true
+  validates :phone, presence: true, on: %i[create request_details] # the organiser calls the crew lead about the plan
   validates :group_size, numericality: { only_integer: true, greater_than_or_equal_to: 2, less_than_or_equal_to: MAX_CREW }
   validates :preferred_month, length: { maximum: 40 }
   validate :preferred_date_is_ahead

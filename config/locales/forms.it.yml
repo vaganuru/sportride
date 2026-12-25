@@ -4,3 +4,9 @@ it:
     required: Questo campo è obbligatorio.
     email: Inserisci un indirizzo email valido, ad es. name@example.com.
     one_of: 'Compila almeno uno di questi: telefono o email.'
+    phone: "Inserisci un numero di cellulare valido con il prefisso internazionale, es. +91 98765 43210."
+    phone_india: "I cellulari indiani hanno 10 cifre dopo +91 e iniziano con 6, 7, 8 o 9."
+    phone_code: "Aggiungi il prefisso internazionale all'inizio, es. +39 per l'Italia o +91 per l'India."
+  errors:
+    messages:
+      phone_format: "deve essere un numero di cellulare valido con prefisso (India: +91 e 10 cifre che iniziano con 6–9)"

@@ -14,7 +14,7 @@ class User < ApplicationRecord
   def self.region_for_locale(code)
     REGION_LOCALES.find { |region, codes| code.to_s != "en" && codes.include?(code.to_s) }&.first
   end
-  PHONE_FORMAT = /\A\+[1-9]\d{6,14}\z/ # international format, e.g. +919876543210
+  PHONE_FORMAT = PhoneNumber::FORMAT # +91 and 10 digits for India, e.g. +919876543210
 
   has_secure_password
 
@@ -36,7 +36,7 @@ class User < ApplicationRecord
   attribute :consent, :boolean
 
   normalizes :email_address, with: ->(email) { email.strip.downcase }
-  normalizes :phone, :emergency_contact_phone, with: ->(phone) { phone.gsub(/[\s\-()]/, "").presence }
+  normalizes :phone, :emergency_contact_phone, with: ->(phone) { PhoneNumber.normalize(phone) }
 
   validates :name, presence: true, length: { maximum: 80 }
   validates :email_address, presence: true, uniqueness: true,
@@ -55,7 +55,7 @@ class User < ApplicationRecord
   validates :phone_channel, inclusion: { in: PHONE_CHANNELS }
   validates :locale, inclusion: { in: LOCALES }
   validates :phone, :emergency_contact_phone,
-            format: { with: PHONE_FORMAT, message: "must be in international format, e.g. +919876543210" },
+            format: { with: PHONE_FORMAT, message: :phone_format },
             allow_blank: true
   validates :phone, presence: { message: "is needed for WhatsApp or SMS updates" }, unless: -> { phone_channel == "none" }
   validates :emergency_contact_name, length: { maximum: 80 }

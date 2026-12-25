@@ -3,7 +3,7 @@ require "test_helper"
 # Meetup-style crew planning: date poll, discussion, organizer proposal → private ride, ride again.
 class CrewPlanningTest < ActionDispatch::IntegrationTest
   setup do
-    @crew = GroupEnquiry.create!(user: users(:alex), name: "Alex Rider", email: "alex@example.test", group_size: 4,
+    @crew = GroupEnquiry.create!(user: users(:alex), phone: "+919876543210", name: "Alex Rider", email: "alex@example.test", group_size: 4,
                                  preferred_date: Date.current + 2.months, days: 3, start_city: "Manali",
                                  riding_style: "mixed", region: "india")
     @sam = @crew.crew_members.create!(user: users(:sam), bike_model: "KTM 390 Duke", experience: "advanced",
@@ -85,7 +85,7 @@ class CrewPlanningTest < ActionDispatch::IntegrationTest
     get new_group_enquiry_path(again: @crew.crew_token)
     assert_select "input[name='group_enquiry[start_city]'][value='Manali']"
     post group_enquiries_path, params: { group_enquiry: {
-      ride_again_of_token: @crew.crew_token, group_size: 4, days: 3, start_city: "Manali", riding_style: "mixed",
+      ride_again_of_token: @crew.crew_token, phone: "98765 43210", group_size: 4, days: 3, start_city: "Manali", riding_style: "mixed",
       preferred_date: Date.current + 5.months, region: "india" } }
     again = GroupEnquiry.last
     assert_equal @crew, again.ride_again_of

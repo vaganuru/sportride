@@ -9,7 +9,7 @@ de:
       next: Weiter
       back: Zurück
       cancel: Abbrechen
-      phone_hint: Optional. Der Organisator kann dich wegen des Plans anrufen.
+      phone_hint: "Pflichtfeld, damit der Organisator dich wegen des Plans anrufen oder per WhatsApp erreichen kann. Bei 10-stelligen indischen Nummern wird +91 ergänzt."
       review_hint: Prüfe deine Angaben. Geh zurück, um etwas zu ändern. Du kannst die Anfrage auch später auf deiner Crew-Seite ändern.
       edit_title: Anfrage bearbeiten
       edit_intro: Ändere alles, bis du einen Plan annimmst. Das ThumpNation-Team sieht, was sich geändert hat.

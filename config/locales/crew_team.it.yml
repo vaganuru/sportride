@@ -9,7 +9,7 @@ it:
       next: Avanti
       back: Indietro
       cancel: Annulla
-      phone_hint: Facoltativo. L'organizzatore può chiamarti per il piano.
+      phone_hint: "Obbligatorio, così l'organizzatore può chiamarti o scriverti su WhatsApp per il piano. Ai numeri indiani di 10 cifre aggiungiamo +91."
       review_hint: Controlla le risposte. Torna indietro per cambiare qualcosa. Puoi modificare la richiesta anche dopo, dalla pagina del gruppo.
       edit_title: Modifica la richiesta
       edit_intro: Cambia ciò che vuoi finché non accetti un piano. Il team ThumpNation vede cosa è cambiato.

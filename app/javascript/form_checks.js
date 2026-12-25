@@ -9,6 +9,8 @@
 //   data-required-unless-checked="id1,id2"  required unless one of these checkboxes is ticked
 //   data-required-unless="field name=value"  required unless that field has that value
 //   data-required-one-of="group"             at least one field of the group must be filled
+// Every phone box (type="tel") must hold a valid number: India +91 and 10 digits starting 6-9,
+// other countries + code and 7-15 digits. "98765 43210" becomes "+91 98765 43210" when you leave the box.
 
 const FIELDS = "input:not([type=hidden]):not([type=submit]):not([type=button]), select, textarea"
 const touched = new WeakSet()
@@ -75,6 +77,31 @@ function markLabels(root = document) {
   })
 }
 
+const INDIA = /^\+91[6-9]\d{9}$/
+const WORLD = /^\+[1-9]\d{6,14}$/
+
+function compact(value) {
+  let phone = value.replace(/[\s\-().]/g, "")
+  if (phone.startsWith("00")) phone = `+${phone.slice(2)}`
+  let match = phone.match(/^0?([6-9]\d{9})$/) || phone.match(/^91([6-9]\d{9})$/)
+  return match ? `+91${match[1]}` : phone
+}
+
+// Tidy the number the way the server stores it, but readable: "+91 98765 43210".
+function tidyPhone(field) {
+  const phone = compact(field.value)
+  if (INDIA.test(phone)) field.value = `+91 ${phone.slice(3, 8)} ${phone.slice(8)}`
+  else if (phone !== field.value.replace(/[\s\-().]/g, "")) field.value = phone
+}
+
+function phoneProblem(value) {
+  const phone = compact(value)
+  if (phone === "") return null
+  if (phone.startsWith("+91")) return INDIA.test(phone) ? null : text("formPhoneIndia")
+  if (!phone.startsWith("+")) return text("formPhoneCode")
+  return WORLD.test(phone) ? null : text("formPhone")
+}
+
 function problem(field) {
   if (field.disabled) return null
   const group = field.dataset.requiredOneOf
@@ -87,6 +114,7 @@ function problem(field) {
     return options.some((o) => o.checked) ? null : text("formRequired")
   }
   if (field.required && field.type !== "checkbox" && field.value.trim() === "") return text("formRequired")
+  if (field.type === "tel") return phoneProblem(field.value)
   if (field.validity.valid) return null
   if (field.validity.valueMissing) return text("formRequired")
   if (field.validity.typeMismatch && field.type === "email") return text("formEmail")
@@ -132,6 +160,7 @@ function onEdit(event) {
   const field = event.target
   if (!field.matches?.(FIELDS) || !managed(field.form)) return
   if (field.matches("[data-required-unless-checked] , input[type=checkbox], input[type=radio], select")) markLabels(field.form || document)
+  if (field.type === "tel" && event.type === "focusout" && field.value.trim() !== "") tidyPhone(field)
   if (event.type === "focusout" || event.type === "change") touched.add(field)
   if (event.type === "keyup" || event.type === "input") touched.add(field)
   if (touched.has(field)) check(field)

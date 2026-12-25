@@ -4,3 +4,9 @@ de:
     required: Dieses Feld ist erforderlich.
     email: Gib eine gültige E-Mail-Adresse ein, z. B. name@example.com.
     one_of: 'Fülle mindestens eines davon aus: Telefon oder E-Mail.'
+    phone: "Gib eine gültige Handynummer mit Ländervorwahl ein, z. B. +91 98765 43210."
+    phone_india: "Indische Handynummern haben nach +91 genau 10 Ziffern und beginnen mit 6, 7, 8 oder 9."
+    phone_code: "Setze die Ländervorwahl an den Anfang, z. B. +49 für Deutschland oder +91 für Indien."
+  errors:
+    messages:
+      phone_format: "muss eine gültige Handynummer mit Ländervorwahl sein (Indien: +91 und 10 Ziffern, beginnend mit 6–9)"

@@ -38,7 +38,7 @@
     <% end %>
     <div>
       <%= form.label :phone, t("group_enquiries.phone"), class: "label" %>
-      <%= form.telephone_field :phone, autocomplete: "tel", placeholder: "+919876543210", class: "input sm:max-w-xs" %>
+      <%= form.telephone_field :phone, required: true, autocomplete: "tel", inputmode: "tel", maxlength: 20, placeholder: "+91 98765 43210", class: "input sm:max-w-xs" %>
       <p class="mt-1 text-xs text-gray-500"><%= t("crew.wizard.phone_hint") %></p>
     </div>
   </fieldset>

@@ -4,7 +4,7 @@ class CrewRequestStepsTest < ActionDispatch::IntegrationTest
   include Turbo::Broadcastable::TestHelper
 
   setup do
-    @crew = GroupEnquiry.create!(user: users(:alex), name: "Alex Rider", email: "alex@example.test", group_size: 4,
+    @crew = GroupEnquiry.create!(user: users(:alex), phone: "+919876543210", name: "Alex Rider", email: "alex@example.test", group_size: 4,
                                  preferred_date: Date.current + 2.months, days: 3, start_city: "Hyderabad",
                                  riding_style: "mixed", region: "india")
   end
@@ -82,7 +82,7 @@ end
 
 class AdminEnquiryStatusTest < ActionDispatch::IntegrationTest
   test "status saves on change and only that box is updated" do
-    crew = GroupEnquiry.create!(user: users(:alex), name: "Alex Rider", email: "alex@example.test", group_size: 4,
+    crew = GroupEnquiry.create!(user: users(:alex), phone: "+919876543210", name: "Alex Rider", email: "alex@example.test", group_size: 4,
                                 preferred_date: Date.current + 2.months, days: 3, start_city: "Pune",
                                 riding_style: "mixed", region: "india")
     sign_in_as users(:organizer)

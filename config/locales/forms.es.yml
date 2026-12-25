@@ -4,3 +4,9 @@ es:
     required: Este campo es obligatorio.
     email: Escribe un correo electrónico válido, p. ej. name@example.com.
     one_of: 'Rellena al menos uno: teléfono o correo electrónico.'
+    phone: "Escribe un número de móvil válido con el prefijo del país, p. ej. +91 98765 43210."
+    phone_india: "Los móviles indios tienen 10 dígitos después de +91 y empiezan por 6, 7, 8 o 9."
+    phone_code: "Añade el prefijo del país al principio, p. ej. +34 para España o +91 para India."
+  errors:
+    messages:
+      phone_format: "debe ser un número de móvil válido con prefijo (India: +91 y 10 dígitos que empiezan por 6–9)"

@@ -9,7 +9,7 @@ en:
       next: Next
       back: Back
       cancel: Cancel
-      phone_hint: Optional. The organiser can call you about the plan.
+      phone_hint: "We need it so the organiser can call or WhatsApp you about the plan. 10-digit Indian numbers get +91 added."
       review_hint: Check your answers. Go back to change anything. You can also edit the request later from your crew page.
       edit_title: Edit your request
       edit_intro: Change anything until you accept a plan. The ThumpNation team sees what changed.

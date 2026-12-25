@@ -12,7 +12,7 @@ class Partner < ApplicationRecord
   has_many :insured_rides, class_name: "Ride", foreign_key: :insurer_id, dependent: :nullify, inverse_of: :insurer
 
   normalizes :email, with: ->(email) { email.strip.downcase.presence }
-  normalizes :phone, with: ->(phone) { phone.gsub(/[\s\-()]/, "").presence }
+  normalizes :phone, with: ->(phone) { PhoneNumber.normalize(phone) }
   normalizes :website, with: ->(url) { url.strip.presence }
 
   validates :kind, inclusion: { in: KINDS }
@@ -23,7 +23,7 @@ class Partner < ApplicationRecord
   validates :state, :contact_name, length: { maximum: 80 }
   validates :description, length: { maximum: 1000 }
   validates :price_note, :hours, length: { maximum: 120 }
-  validates :phone, format: { with: User::PHONE_FORMAT }, allow_blank: true
+  validates :phone, format: { with: PhoneNumber::FORMAT, message: :phone_format }, allow_blank: true
   validates :email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
   validates :website, format: { with: %r{\Ahttps?://\S+\z}i }, length: { maximum: 200 }, allow_blank: true
   validates :lat, numericality: { greater_than_or_equal_to: -90, less_than_or_equal_to: 90 }, allow_nil: true

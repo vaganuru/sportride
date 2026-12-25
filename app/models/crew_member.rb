@@ -10,7 +10,7 @@ class CrewMember < ApplicationRecord
   # Set by the form when the rider answers the joining questions.
   attribute :answering, :boolean, default: false
 
-  normalizes :emergency_phone, with: ->(phone) { phone.gsub(/[\s\-()]/, "").presence }
+  normalizes :emergency_phone, with: ->(phone) { PhoneNumber.normalize(phone) }
   normalizes :emergency_name, with: ->(name) { name.squish.presence }
 
   validates :role, inclusion: { in: ROLES }
@@ -25,7 +25,7 @@ class CrewMember < ApplicationRecord
   end
   validates :bike_model, length: { maximum: 60 }
   validates :emergency_name, length: { maximum: 80 }
-  validates :emergency_phone, format: { with: User::PHONE_FORMAT }, allow_blank: true
+  validates :emergency_phone, format: { with: PhoneNumber::FORMAT, message: :phone_format }, allow_blank: true
   validate :emergency_contact_is_someone_else
   # "My bike isn't in the list": save the bike as typed instead of rejecting an unknown make.
   attribute :bike_not_listed, :boolean, default: false

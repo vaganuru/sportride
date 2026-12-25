@@ -4,3 +4,9 @@ fr:
     required: Ce champ est obligatoire.
     email: Saisissez une adresse e-mail valide, par ex. name@example.com.
     one_of: 'Remplissez au moins l''un des deux : téléphone ou e-mail.'
+    phone: "Saisissez un numéro de mobile valide avec l'indicatif du pays, ex. +91 98765 43210."
+    phone_india: "Les mobiles indiens ont 10 chiffres après +91 et commencent par 6, 7, 8 ou 9."
+    phone_code: "Ajoutez l'indicatif du pays au début, ex. +33 pour la France ou +91 pour l'Inde."
+  errors:
+    messages:
+      phone_format: "doit être un numéro de mobile valide avec indicatif (Inde : +91 et 10 chiffres commençant par 6 à 9)"
