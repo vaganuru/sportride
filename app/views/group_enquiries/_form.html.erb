@@ -1,0 +1,159 @@
+<%# Private-ride request, one step at a time. locals: enquiry, url, method, submit_label, cancel_path (optional) %>
+<% steps = [ t("crew.wizard.step_you"), t("crew.form.crew_heading"), t("crew.form.when_heading"),
+             t("crew.form.where_heading"), t("crew.wizard.step_review") ] %>
+<%= form_with model: enquiry, url: url, method: method, class: "card mt-6",
+              data: { controller: "private-ride wizard", wizard_counter_value: t("crew.wizard.step_of", n: "%{n}", total: "%{total}"),
+                      private_ride_limits_value: GroupEnquiry::BUDGET_LIMITS.to_json,
+                      private_ride_under_value: t("crew.budget.under", amount: "%{amount}"), private_ride_between_value: t("crew.budget.between", from: "%{from}", to: "%{to}"),
+                      private_ride_over_value: t("crew.budget.over", amount: "%{amount}") } do |form| %>
+  <%= render "shared/errors", record: enquiry %>
+
+  <%# Step list: shows where you are; steps you've seen can be opened again. %>
+  <ol class="mb-6 flex flex-wrap gap-2" aria-label="<%= t("crew.wizard.steps") %>">
+    <% steps.each_with_index do |name, i| %>
+      <li>
+        <button type="button" data-wizard-target="progress" data-step="<%= i %>" data-action="wizard#jump"
+                class="flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold transition
+                       data-[state=current]:border-ink data-[state=current]:bg-ink data-[state=current]:text-white
+                       data-[state=done]:border-saffron data-[state=done]:bg-saffron-light data-[state=done]:text-ink
+                       data-[state=todo]:border-gray-200 data-[state=todo]:text-gray-400 disabled:cursor-default">
+          <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-xs"><%= i + 1 %></span><%= name %>
+        </button>
+      </li>
+    <% end %>
+  </ol>
+  <p class="mb-4 text-xs font-semibold text-gray-500" data-wizard-target="counter" aria-live="polite"></p>
+
+  <%# 1. You %>
+  <fieldset class="space-y-4" data-wizard-target="step">
+    <legend class="text-xl font-bold outline-none"><%= t("crew.wizard.step_you") %></legend>
+    <p class="rounded-lg bg-stone px-3 py-2 text-sm text-gray-700">
+      <%= t("crew.form.sending_as", name: Current.user.name, email: Current.user.email_address) %>
+    </p>
+    <% if enquiry.new_record? && enquiry.ride_again_of %>
+      <%= hidden_field_tag "group_enquiry[ride_again_of_token]", enquiry.ride_again_of.crew_token %>
+      <p class="rounded-lg bg-saffron-light px-3 py-2 text-sm text-gray-800">
+        <%= t("crew.again.banner", name: enquiry.ride_again_of.user&.first_name || enquiry.ride_again_of.name.to_s.split.first) %>
+      </p>
+    <% end %>
+    <div>
+      <%= form.label :phone, t("group_enquiries.phone"), class: "label" %>
+      <%= form.telephone_field :phone, autocomplete: "tel", placeholder: "+919876543210", class: "input sm:max-w-xs" %>
+      <p class="mt-1 text-xs text-gray-500"><%= t("crew.wizard.phone_hint") %></p>
+    </div>
+  </fieldset>
+
+  <%# 2. Your crew %>
+  <fieldset class="hidden space-y-4" data-wizard-target="step">
+    <legend class="text-xl font-bold outline-none"><%= t("crew.form.crew_heading") %></legend>
+    <div class="grid gap-4 sm:grid-cols-3">
+      <div>
+        <%= form.label :group_size, t("group_enquiries.group_size"), class: "label" %>
+        <%= form.number_field :group_size, min: 2, max: GroupEnquiry::MAX_CREW, required: true, class: "input" %>
+      </div>
+      <div>
+        <%= form.label :pillions, t("crew.form.pillions"), class: "label" %>
+        <%= form.number_field :pillions, min: 0, max: GroupEnquiry::MAX_CREW, class: "input" %>
+      </div>
+      <div>
+        <%= form.label :rental_bikes, t("crew.form.rental_bikes"), class: "label" %>
+        <%= form.number_field :rental_bikes, min: 0, max: GroupEnquiry::MAX_CREW, class: "input" %>
+      </div>
+    </div>
+    <p class="text-xs text-gray-500"><%= t("crew.form.crew_hint") %></p>
+  </fieldset>
+
+  <%# 3. When %>
+  <fieldset class="hidden space-y-4" data-wizard-target="step">
+    <legend class="text-xl font-bold outline-none"><%= t("crew.form.when_heading") %></legend>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <%= form.label :preferred_date, t("crew.form.start_date"), class: "label" %>
+        <%= form.date_field :preferred_date, min: Date.current, max: 2.years.from_now.to_date, required: true,
+              class: "input", data: datepicker_data %>
+      </div>
+      <div>
+        <%= form.label :days, t("crew.form.days"), class: "label" %>
+        <%= form.select :days, (1..GroupEnquiry::MAX_DAYS).map { |d| [ crew_days(d), d ] }, {}, required: true, class: "input" %>
+      </div>
+    </div>
+    <label class="flex items-center gap-2 text-sm">
+      <%= form.check_box :flexible_dates, class: "rounded border-gray-300 text-brand-600" %>
+      <%= t("crew.form.flexible") %>
+    </label>
+  </fieldset>
+
+  <%# 4. Where and how %>
+  <fieldset class="hidden space-y-4" data-wizard-target="step">
+    <legend class="text-xl font-bold outline-none"><%= t("crew.form.where_heading") %></legend>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div data-controller="place-search" data-place-search-finding-value="<%= t('crew.form.city_finding') %>"
+           data-place-search-not-found-value="<%= t('crew.form.city_not_found') %>"
+           data-place-search-found-value="<%= t('crew.form.city_found', place: '%{place}') %>">
+        <%= form.label :start_city, t("crew.form.start_city"), class: "label" %>
+        <%= form.text_field :start_city, required: true, maxlength: 80, autocomplete: "address-level2",
+              placeholder: t("crew.form.start_city_placeholder"), class: "input",
+              data: { place_search_target: "query", action: "change->place-search#find" } %>
+        <%= form.hidden_field :start_lat, data: { place_search_target: "lat" } %>
+        <%= form.hidden_field :start_lng, data: { place_search_target: "lng" } %>
+        <p class="mt-1 min-h-4 text-xs text-gray-500" data-place-search-target="status" aria-live="polite"></p>
+      </div>
+      <div>
+        <%= form.label :region, t("layout.region"), class: "label" %>
+        <%= form.select :region, Ride.regions.keys.map { |r| [ region_label(r), r ] }, {}, class: "input",
+              data: { action: "private-ride#regionChanged", private_ride_target: "region" } %>
+      </div>
+    </div>
+
+    <div data-wizard-label="<%= t("crew.form.style") %>">
+      <span class="label"><%= t("crew.form.style") %></span>
+      <div class="grid gap-2 sm:grid-cols-3">
+        <% GroupEnquiry::RIDING_STYLES.each do |style| %>
+          <label class="flex cursor-pointer flex-col rounded-lg border border-gray-300 p-3 has-[:checked]:border-saffron has-[:checked]:bg-saffron-light">
+            <span class="flex items-center gap-2 font-semibold">
+              <%= form.radio_button :riding_style, style, class: "border-gray-300 text-brand-600", required: true %>
+              <span data-wizard-value><%= t("crew.style.#{style}") %></span>
+            </span>
+            <span class="mt-1 text-xs text-gray-600"><%= t("crew.style_hint.#{style}") %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <%= form.label :budget_band, t("crew.form.budget"), class: "label" %>
+        <%= form.select :budget_band,
+              GroupEnquiry::BUDGET_BANDS.map { |band| [ GroupEnquiry.budget_label(band, enquiry.region), band, { data: { band: band } } ] },
+              { include_blank: t("crew.form.not_sure") }, class: "input", data: { private_ride_target: "budget" } %>
+      </div>
+      <div>
+        <%= form.label :stay, t("crew.form.stay"), class: "label" %>
+        <%= form.select :stay, GroupEnquiry::STAYS.map { |s| [ t("crew.stay.#{s}"), s ] },
+              { include_blank: t("crew.form.not_sure") }, class: "input" %>
+      </div>
+    </div>
+
+    <div>
+      <%= form.label :route_idea, t("group_enquiries.route_idea"), class: "label" %>
+      <%= form.text_area :route_idea, rows: 3, maxlength: 1000, placeholder: t("group_enquiries.route_placeholder"), class: "input" %>
+    </div>
+  </fieldset>
+
+  <%# 5. Check and send %>
+  <fieldset class="hidden space-y-4" data-wizard-target="step">
+    <legend class="text-xl font-bold outline-none"><%= t("crew.wizard.step_review") %></legend>
+    <p class="text-sm text-gray-600"><%= t("crew.wizard.review_hint") %></p>
+    <div class="rounded-lg bg-gray-50 p-4" data-wizard-target="summary"></div>
+    <% if enquiry.new_record? %><p class="text-sm text-gray-600"><%= t("crew.form.next_step") %></p><% end %>
+  </fieldset>
+
+  <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
+    <button type="button" class="btn-secondary" data-wizard-target="back" data-action="wizard#back">← <%= t("crew.wizard.back") %></button>
+    <div class="flex flex-wrap items-center gap-3">
+      <% if local_assigns[:cancel_path] %><%= link_to t("crew.wizard.cancel"), cancel_path, class: "text-sm font-semibold text-gray-600 underline" %><% end %>
+      <button type="button" class="btn-primary" data-wizard-target="next" data-action="wizard#next"><%= t("crew.wizard.next") %> →</button>
+      <%= form.button submit_label, class: "btn-primary hidden", data: { wizard_target: "submit" } %>
+    </div>
+  </div>
+<% end %>

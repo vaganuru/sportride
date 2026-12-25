@@ -1,0 +1,35 @@
+# Private-ride steps and team conversation (generated)
+te:
+  crew:
+    wizard:
+      steps: దశలు
+      step_you: మీరు
+      step_review: చూసి పంపండి
+      step_of: దశ %{n} / %{total}
+      next: తర్వాత
+      back: వెనక్కి
+      cancel: రద్దు
+      phone_hint: ఐచ్ఛికం. ప్లాన్ గురించి నిర్వాహకులు మీకు కాల్ చేయవచ్చు.
+      review_hint: మీ సమాధానాలు చూడండి. ఏదైనా మార్చాలంటే వెనక్కి వెళ్లండి. తర్వాత మీ క్రూ పేజీ నుండి కూడా అభ్యర్థన మార్చవచ్చు.
+      edit_title: మీ అభ్యర్థన మార్చండి
+      edit_intro: ప్లాన్ అంగీకరించే వరకు ఏదైనా మార్చవచ్చు. ఏమి మారిందో ThumpNation బృందం చూస్తుంది.
+      edit_button: అభ్యర్థన మార్చండి
+      save: మార్పులు సేవ్ చేయండి
+      updated: మీ అభ్యర్థన నవీకరించబడింది. ఏమి మారిందో ThumpNation బృందం చూడగలదు.
+      locked: ఈ అభ్యర్థనను ఇక మార్చలేరు. బదులుగా మీ క్రూ పేజీలో ThumpNation బృందానికి రాయండి.
+      changed_note: 'నేను అభ్యర్థన మార్చాను:'
+    team:
+      heading: ThumpNation బృందంతో మాట్లాడండి
+      hint: ప్లాన్, ధర లేదా మరేదైనా ప్రశ్నలా? ఇక్కడ అడగండి. మొత్తం క్రూ ఈ సంభాషణ చూడగలదు, బృందం ఇక్కడే జవాబిస్తుంది.
+      empty: ఇంకా సందేశాలు లేవు. మీ రైడ్ గురించి బృందాన్ని ఏదైనా అడగండి.
+      label: ThumpNation బృందానికి సందేశం
+      placeholder: ఉదా. కాజాలో ఒక విశ్రాంతి రోజు చేర్చగలమా?
+      send: బృందానికి పంపండి
+  notifications:
+    kinds:
+      crew_team_message:
+        title: "%{crew} క్రూ నుండి సందేశం"
+        body: "%{name}: %{text}"
+      crew_team_reply:
+        title: ThumpNation బృందం జవాబిచ్చింది
+        body: "%{text}"

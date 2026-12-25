@@ -40,7 +40,8 @@ class GroupEnquiry < ApplicationRecord
   validates :status, inclusion: { in: STATUSES }
 
   # New requests (older ones were sent with a shorter form, so only check these on create).
-  with_options on: :create do
+  # Checked when a request is sent and whenever the lead edits it.
+  with_options on: %i[create request_details] do
     validates :preferred_date, presence: true
     validates :days, numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: MAX_DAYS }
     validates :start_city, presence: true
@@ -108,6 +109,11 @@ class GroupEnquiry < ApplicationRecord
     return "reviewing" if status == "contacted"
 
     "sent"
+  end
+
+  # The request can be changed until the crew accepts a plan (after that, talk to the team).
+  def editable?
+    accepted_at.nil? && status != "closed"
   end
 
   def proposed?

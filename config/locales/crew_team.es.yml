@@ -1,0 +1,35 @@
+# Private-ride steps and team conversation (generated)
+es:
+  crew:
+    wizard:
+      steps: Pasos
+      step_you: Tú
+      step_review: Revisar y enviar
+      step_of: Paso %{n} de %{total}
+      next: Siguiente
+      back: Atrás
+      cancel: Cancelar
+      phone_hint: Opcional. El organizador puede llamarte sobre el plan.
+      review_hint: Revisa tus respuestas. Vuelve atrás para cambiar algo. También puedes editar la solicitud después desde la página de tu grupo.
+      edit_title: Editar tu solicitud
+      edit_intro: Cambia lo que quieras hasta que aceptes un plan. El equipo de ThumpNation ve qué ha cambiado.
+      edit_button: Editar solicitud
+      save: Guardar cambios
+      updated: Tu solicitud está actualizada. El equipo de ThumpNation ve qué ha cambiado.
+      locked: Esta solicitud ya no se puede cambiar. Escribe al equipo de ThumpNation desde la página de tu grupo.
+      changed_note: 'He cambiado la solicitud:'
+    team:
+      heading: Habla con el equipo de ThumpNation
+      hint: "¿Preguntas sobre el plan, el precio u otra cosa? Pregunta aquí. Todo el grupo ve esta conversación y el equipo responde aquí."
+      empty: Aún no hay mensajes. Pregunta al equipo lo que quieras sobre vuestra ruta.
+      label: Mensaje al equipo de ThumpNation
+      placeholder: p. ej. ¿Podemos añadir un día de descanso en Kaza?
+      send: Enviar al equipo
+  notifications:
+    kinds:
+      crew_team_message:
+        title: Mensaje del grupo de %{crew}
+        body: "%{name}: %{text}"
+      crew_team_reply:
+        title: El equipo de ThumpNation ha respondido
+        body: "%{text}"

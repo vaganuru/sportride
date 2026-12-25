@@ -1,0 +1,35 @@
+# Private-ride steps and team conversation (generated)
+kn:
+  crew:
+    wizard:
+      steps: ಹಂತಗಳು
+      step_you: ನೀವು
+      step_review: ಪರಿಶೀಲಿಸಿ ಕಳುಹಿಸಿ
+      step_of: ಹಂತ %{n} / %{total}
+      next: ಮುಂದೆ
+      back: ಹಿಂದೆ
+      cancel: ರದ್ದು
+      phone_hint: ಐಚ್ಛಿಕ. ಯೋಜನೆಯ ಬಗ್ಗೆ ಆಯೋಜಕರು ನಿಮಗೆ ಕರೆ ಮಾಡಬಹುದು.
+      review_hint: ನಿಮ್ಮ ಉತ್ತರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಏನಾದರೂ ಬದಲಾಯಿಸಲು ಹಿಂದೆ ಹೋಗಿ. ನಂತರ ನಿಮ್ಮ ತಂಡದ ಪುಟದಿಂದಲೂ ವಿನಂತಿ ಬದಲಾಯಿಸಬಹುದು.
+      edit_title: ನಿಮ್ಮ ವಿನಂತಿ ಬದಲಾಯಿಸಿ
+      edit_intro: ಯೋಜನೆ ಒಪ್ಪುವವರೆಗೆ ಏನನ್ನೂ ಬದಲಾಯಿಸಬಹುದು. ಏನು ಬದಲಾಯಿತು ಎಂದು ThumpNation ತಂಡ ನೋಡುತ್ತದೆ.
+      edit_button: ವಿನಂತಿ ಬದಲಾಯಿಸಿ
+      save: ಬದಲಾವಣೆ ಉಳಿಸಿ
+      updated: ನಿಮ್ಮ ವಿನಂತಿ ನವೀಕರಿಸಲಾಗಿದೆ. ಏನು ಬದಲಾಯಿತು ಎಂದು ThumpNation ತಂಡ ನೋಡಬಹುದು.
+      locked: ಈ ವಿನಂತಿಯನ್ನು ಇನ್ನು ಬದಲಾಯಿಸಲಾಗದು. ಬದಲಿಗೆ ನಿಮ್ಮ ತಂಡದ ಪುಟದಲ್ಲಿ ThumpNation ತಂಡಕ್ಕೆ ಬರೆಯಿರಿ.
+      changed_note: 'ನಾನು ವಿನಂತಿ ಬದಲಾಯಿಸಿದೆ:'
+    team:
+      heading: ThumpNation ತಂಡದೊಂದಿಗೆ ಮಾತನಾಡಿ
+      hint: ಯೋಜನೆ, ಬೆಲೆ ಅಥವಾ ಬೇರೆ ಪ್ರಶ್ನೆಗಳಿವೆಯೇ? ಇಲ್ಲಿ ಕೇಳಿ. ಇಡೀ ತಂಡ ಈ ಸಂಭಾಷಣೆ ನೋಡಬಹುದು, ತಂಡ ಇಲ್ಲೇ ಉತ್ತರಿಸುತ್ತದೆ.
+      empty: ಇನ್ನೂ ಸಂದೇಶಗಳಿಲ್ಲ. ನಿಮ್ಮ ರೈಡ್ ಬಗ್ಗೆ ತಂಡಕ್ಕೆ ಏನನ್ನಾದರೂ ಕೇಳಿ.
+      label: ThumpNation ತಂಡಕ್ಕೆ ಸಂದೇಶ
+      placeholder: ಉದಾ. ಕಾಜಾದಲ್ಲಿ ಒಂದು ವಿಶ್ರಾಂತಿ ದಿನ ಸೇರಿಸಬಹುದೇ?
+      send: ತಂಡಕ್ಕೆ ಕಳುಹಿಸಿ
+  notifications:
+    kinds:
+      crew_team_message:
+        title: "%{crew} ತಂಡದಿಂದ ಸಂದೇಶ"
+        body: "%{name}: %{text}"
+      crew_team_reply:
+        title: ThumpNation ತಂಡ ಉತ್ತರಿಸಿದೆ
+        body: "%{text}"

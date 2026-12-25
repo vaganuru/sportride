@@ -1,0 +1,35 @@
+# Private-ride steps and team conversation (generated)
+en:
+  crew:
+    wizard:
+      steps: Steps
+      step_you: You
+      step_review: Check and send
+      step_of: Step %{n} of %{total}
+      next: Next
+      back: Back
+      cancel: Cancel
+      phone_hint: Optional. The organiser can call you about the plan.
+      review_hint: Check your answers. Go back to change anything. You can also edit the request later from your crew page.
+      edit_title: Edit your request
+      edit_intro: Change anything until you accept a plan. The ThumpNation team sees what changed.
+      edit_button: Edit request
+      save: Save changes
+      updated: Your request is updated. The ThumpNation team can see what changed.
+      locked: This request can't be changed any more. Write to the ThumpNation team on your crew page instead.
+      changed_note: 'I changed the request:'
+    team:
+      heading: Talk to the ThumpNation team
+      hint: Questions about the plan, the price or anything else? Ask here. The whole crew can see this conversation, and the team replies here.
+      empty: No messages yet. Ask the team anything about your ride.
+      label: Message to the ThumpNation team
+      placeholder: e.g. Can we add a rest day in Kaza?
+      send: Send to team
+  notifications:
+    kinds:
+      crew_team_message:
+        title: Message from %{crew}'s crew
+        body: "%{name}: %{text}"
+      crew_team_reply:
+        title: The ThumpNation team replied
+        body: "%{text}"

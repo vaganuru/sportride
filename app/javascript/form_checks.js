@@ -152,9 +152,29 @@ function onSubmit(event) {
   if (first) {
     event.preventDefault()
     event.stopImmediatePropagation()
+    // Step-by-step forms open the step with the problem before we focus it.
+    form.dispatchEvent(new CustomEvent("form-checks:invalid", { detail: { field: first } }))
     first.focus({ preventScroll: true })
     first.scrollIntoView({ behavior: "smooth", block: "center" })
   }
+}
+
+// For step-by-step forms: check only the fields of one step. Shows the messages and
+// returns the first field with a problem (or null).
+export function checkFields(container) {
+  applyConditions(container.closest("form") || document)
+  let first = null
+  container.querySelectorAll(FIELDS).forEach((field) => {
+    touched.add(field)
+    const message = problem(field)
+    show(field, message)
+    if (message && !first) first = field
+  })
+  return first
+}
+
+export function refreshStars() {
+  markLabels()
 }
 
 document.addEventListener("keyup", onEdit)

@@ -1,0 +1,35 @@
+# Private-ride steps and team conversation (generated)
+de:
+  crew:
+    wizard:
+      steps: Schritte
+      step_you: Du
+      step_review: Prüfen und senden
+      step_of: Schritt %{n} von %{total}
+      next: Weiter
+      back: Zurück
+      cancel: Abbrechen
+      phone_hint: Optional. Der Organisator kann dich wegen des Plans anrufen.
+      review_hint: Prüfe deine Angaben. Geh zurück, um etwas zu ändern. Du kannst die Anfrage auch später auf deiner Crew-Seite ändern.
+      edit_title: Anfrage bearbeiten
+      edit_intro: Ändere alles, bis du einen Plan annimmst. Das ThumpNation-Team sieht, was sich geändert hat.
+      edit_button: Anfrage bearbeiten
+      save: Änderungen speichern
+      updated: Deine Anfrage ist aktualisiert. Das ThumpNation-Team sieht, was sich geändert hat.
+      locked: Diese Anfrage kann nicht mehr geändert werden. Schreib stattdessen dem ThumpNation-Team auf deiner Crew-Seite.
+      changed_note: 'Ich habe die Anfrage geändert:'
+    team:
+      heading: Mit dem ThumpNation-Team sprechen
+      hint: Fragen zum Plan, zum Preis oder zu etwas anderem? Frag hier. Die ganze Crew sieht dieses Gespräch, und das Team antwortet hier.
+      empty: Noch keine Nachrichten. Frag das Team alles zu eurer Fahrt.
+      label: Nachricht an das ThumpNation-Team
+      placeholder: z. B. Können wir einen Ruhetag in Kaza einplanen?
+      send: An das Team senden
+  notifications:
+    kinds:
+      crew_team_message:
+        title: Nachricht von %{crew}s Crew
+        body: "%{name}: %{text}"
+      crew_team_reply:
+        title: Das ThumpNation-Team hat geantwortet
+        body: "%{text}"

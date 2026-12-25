@@ -1,0 +1,35 @@
+# Private-ride steps and team conversation (generated)
+mr:
+  crew:
+    wizard:
+      steps: पायऱ्या
+      step_you: तुम्ही
+      step_review: तपासा आणि पाठवा
+      step_of: पायरी %{n} / %{total}
+      next: पुढे
+      back: मागे
+      cancel: रद्द करा
+      phone_hint: ऐच्छिक. योजनेबद्दल आयोजक तुम्हाला फोन करू शकतात.
+      review_hint: तुमची उत्तरे तपासा. काही बदलायचे असल्यास मागे जा. नंतर तुमच्या टोळीच्या पानावरूनही विनंती बदलता येईल.
+      edit_title: तुमची विनंती बदला
+      edit_intro: योजना स्वीकारेपर्यंत काहीही बदलू शकता. काय बदलले ते ThumpNation टीम पाहते.
+      edit_button: विनंती बदला
+      save: बदल सेव्ह करा
+      updated: तुमची विनंती अपडेट झाली. काय बदलले ते ThumpNation टीम पाहू शकते.
+      locked: ही विनंती आता बदलता येत नाही. त्याऐवजी तुमच्या टोळीच्या पानावर ThumpNation टीमला लिहा.
+      changed_note: 'मी विनंती बदलली:'
+    team:
+      heading: ThumpNation टीमशी बोला
+      hint: योजना, किंमत किंवा इतर काही प्रश्न? इथे विचारा. संपूर्ण टोळी हे संभाषण पाहू शकते, आणि टीम इथेच उत्तर देते.
+      empty: अजून संदेश नाहीत. तुमच्या राइडबद्दल टीमला काहीही विचारा.
+      label: ThumpNation टीमला संदेश
+      placeholder: उदा. काझामध्ये एक विश्रांतीचा दिवस जोडता येईल का?
+      send: टीमला पाठवा
+  notifications:
+    kinds:
+      crew_team_message:
+        title: "%{crew} यांच्या टोळीकडून संदेश"
+        body: "%{name}: %{text}"
+      crew_team_reply:
+        title: ThumpNation टीमने उत्तर दिले
+        body: "%{text}"

@@ -1,0 +1,8 @@
+<% content_for :title, "#{t('crew.wizard.edit_title')} · ThumpNation" %>
+
+<div class="mx-auto max-w-2xl font-display">
+  <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%]"><%= t("crew.wizard.edit_title") %></h1>
+  <p class="mt-3 text-lg text-gray-600"><%= t("crew.wizard.edit_intro") %></p>
+  <%= render "group_enquiries/form", enquiry: @enquiry, url: crew_request_path(@enquiry.crew_token), method: :patch,
+             submit_label: t("crew.wizard.save"), cancel_path: crew_path(@enquiry.crew_token) %>
+</div>

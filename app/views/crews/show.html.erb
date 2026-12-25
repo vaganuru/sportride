@@ -35,7 +35,12 @@
   <% end %>
 
   <section class="card" aria-labelledby="crew-plan">
-    <h2 id="crew-plan" class="text-xl font-bold"><%= t("crew.plan") %></h2>
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <h2 id="crew-plan" class="text-xl font-bold"><%= t("crew.plan") %></h2>
+      <% if @lead && @enquiry.editable? %>
+        <%= link_to "✎ #{t("crew.wizard.edit_button")}", edit_crew_request_path(@enquiry.crew_token), class: "btn-secondary text-sm" %>
+      <% end %>
+    </div>
     <dl class="mt-3 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
       <% if @enquiry.preferred_date %>
         <div>
@@ -230,6 +235,17 @@
 
 
   <% if @insider %>
+    <section id="team" class="card scroll-mt-6 ring-1 ring-ink/20" aria-labelledby="crew-team">
+      <h2 id="crew-team" class="text-xl font-bold"><%= t("crew.team.heading") %></h2>
+      <p class="mt-1 text-sm text-gray-600"><%= t("crew.team.hint") %></p>
+      <%= turbo_stream_from @enquiry, :team_messages %>
+      <ul id="team-messages" class="mt-3 divide-y divide-gray-100">
+        <li class="hidden py-2 text-sm text-gray-500 only:block"><%= t("crew.team.empty") %></li>
+        <%= render partial: "crew_messages/message", collection: @team_messages, as: :message %>
+      </ul>
+      <%= render "crew_messages/form", enquiry: @enquiry, channel: "team" %>
+    </section>
+
     <section id="discussion" class="card scroll-mt-6" aria-labelledby="crew-discussion">
       <h2 id="crew-discussion" class="text-xl font-bold"><%= t("crew.discussion.heading") %></h2>
       <p class="mt-1 text-sm text-gray-600"><%= t("crew.discussion.hint") %></p>

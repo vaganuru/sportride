@@ -11,6 +11,9 @@ class CrewsController < ApplicationController
     @insider = @me.present? || Current.user&.organizer?
     @lead = @enquiry.lead?(Current.user) || Current.user&.organizer?
     @dates = @enquiry.crew_date_options.includes(crew_date_votes: { crew_member: :user })
-    @messages = @enquiry.crew_messages.includes(:user).last(100) if @insider
+    if @insider
+      @messages = @enquiry.crew_messages.crew_chat.in_order.includes(:user).last(100)
+      @team_messages = @enquiry.crew_messages.team.in_order.includes(:user).last(100)
+    end
   end
 end

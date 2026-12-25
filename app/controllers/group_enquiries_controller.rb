@@ -24,7 +24,57 @@ class GroupEnquiriesController < ApplicationController
     end
   end
 
+  # The crew lead (or an organiser) can change the request until the plan is accepted.
+  # What changed is posted in the conversation with the ThumpNation team, so organisers see it.
+  def edit
+    @enquiry = editable_enquiry or return
+  end
+
+  def update
+    @enquiry = editable_enquiry or return
+    before = summary_values(@enquiry)
+    @enquiry.assign_attributes(enquiry_params.except(:ride_again_of_token))
+    if @enquiry.save(context: %i[update request_details])
+      changes = summary_values(@enquiry).filter_map { |label, value| "#{label}: #{before[label].presence || "—"} → #{value.presence || "—"}" if before[label] != value }
+      if changes.any?
+        @enquiry.crew_messages.create!(channel: "team", user: Current.user,
+                                       body: "#{t("crew.wizard.changed_note")}\n#{changes.join("\n")}")
+      end
+      redirect_to crew_path(@enquiry.crew_token), notice: t("crew.wizard.updated")
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
+    def editable_enquiry
+      enquiry = GroupEnquiry.find_by!(crew_token: params[:token])
+      allowed = enquiry.lead?(Current.user) || Current.user.organizer?
+      if !allowed || !enquiry.editable?
+        redirect_to crew_path(enquiry.crew_token), alert: t(allowed ? "crew.wizard.locked" : "crew.not_allowed")
+        return nil
+      end
+      enquiry
+    end
+
+    # Human-readable request details, to list what changed.
+    def summary_values(enquiry)
+      {
+        t("group_enquiries.phone") => enquiry.phone.to_s,
+        t("group_enquiries.group_size") => enquiry.group_size.to_s,
+        t("crew.form.pillions") => enquiry.pillions.to_s,
+        t("crew.form.rental_bikes") => enquiry.rental_bikes.to_s,
+        t("crew.form.start_date") => enquiry.preferred_date ? I18n.l(enquiry.preferred_date) : "",
+        t("crew.form.days") => enquiry.days.to_s,
+        t("crew.form.flexible") => enquiry.flexible_dates ? "✓" : "✗",
+        t("crew.form.start_city") => enquiry.start_city.to_s,
+        t("crew.form.style") => enquiry.riding_style ? t("crew.style.#{enquiry.riding_style}") : "",
+        t("crew.form.budget") => enquiry.budget_band.present? ? enquiry.budget_label : "",
+        t("crew.form.stay") => enquiry.stay.present? ? t("crew.stay.#{enquiry.stay}") : "",
+        t("group_enquiries.route_idea") => enquiry.route_idea.to_s
+      }
+    end
+
     # "Ride again": only someone who was in that crew can start a new ride from it.
     def previous_crew
       token = params[:again].presence || params.dig(:group_enquiry, :ride_again_of_token).presence

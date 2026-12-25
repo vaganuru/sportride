@@ -44,6 +44,19 @@ module Notifier
             name: enquiry.user&.first_name || enquiry.name.to_s.split.first
   end
 
+  # A rider wrote to the ThumpNation team from the crew page (or changed the request).
+  def crew_team_message(organizer, message)
+    enquiry = message.group_enquiry
+    deliver organizer, :crew_team_message, url: routes.admin_group_enquiry_path(enquiry, anchor: "conversation"),
+            name: message.user.name, crew: enquiry.name, text: message.body.truncate(140)
+  end
+
+  # The ThumpNation team answered on the crew page.
+  def crew_team_reply(rider, message)
+    deliver rider, :crew_team_reply, url: routes.crew_path(message.group_enquiry.crew_token, anchor: "team"),
+            text: message.body.truncate(140)
+  end
+
   def crew_joined(lead, member)
     enquiry = member.group_enquiry
     deliver lead, :crew_joined, url: routes.crew_path(enquiry.crew_token),

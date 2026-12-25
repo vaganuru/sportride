@@ -41,6 +41,9 @@
               <p class="mt-2 whitespace-pre-line text-gray-800"><%= enquiry.route_idea %></p>
             <% end %>
             <p class="mt-2 text-xs text-gray-500">Received <%= time_ago_in_words(enquiry.created_at) %> ago<%= " · member" if enquiry.user_id %></p>
+            <% team = enquiry.crew_messages.team %>
+            <p class="mt-2 text-sm"><%= link_to "💬 Conversation (#{team.size} #{"message".pluralize(team.size)})", admin_group_enquiry_path(enquiry, anchor: "conversation"), class: "font-semibold text-saffron-dark underline" %>
+              <% if (last = team.maximum(:created_at)) %><span class="text-gray-500"> · last <%= time_ago_in_words(last) %> ago</span><% end %></p>
             <% if enquiry.crew_token %>
               <p class="mt-2 text-sm"><%= link_to "Crew page (#{enquiry.crew_members.size} joined, #{enquiry.crew_members.count(&:details_given?)} with details)", crew_path(enquiry.crew_token), class: "font-semibold text-brand-600 underline" %></p>
             <% end %>

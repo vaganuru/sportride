@@ -1,0 +1,13 @@
+<%# Live pop-up for organisers when a crew writes to the team. Broadcast to :admin_requests. %>
+<div class="toast pointer-events-auto bg-white text-gray-800 ring-ink/30" role="status" aria-live="polite"
+     data-controller="toast" data-toast-delay-value="20000">
+  <span class="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-full bg-gray-100 text-base" aria-hidden="true">💬</span>
+  <div class="flex-1">
+    <p class="font-bold text-ink">Message from <%= message.group_enquiry.name %>'s crew</p>
+    <p class="text-sm text-gray-700"><span class="font-semibold"><%= message.user.first_name %>:</span> <%= message.body.truncate(120) %></p>
+    <%= link_to "Reply", Rails.application.routes.url_helpers.admin_group_enquiry_path(message.group_enquiry, anchor: "conversation"),
+          class: "mt-2 inline-block rounded-lg bg-saffron px-3 py-1.5 text-xs font-bold text-ink hover:bg-[#F6AE48]",
+          data: { action: "toast#dismiss", turbo_frame: "_top" } %>
+  </div>
+  <button type="button" class="-m-1 rounded p-1 text-gray-400 hover:text-gray-700" data-action="toast#dismiss" aria-label="Dismiss">×</button>
+</div>

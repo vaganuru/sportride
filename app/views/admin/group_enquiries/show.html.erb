@@ -1,0 +1,53 @@
+<% content_for :title, "#{@enquiry.name} · Private ride · Admin" %>
+<%= render "admin/nav" %>
+
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <p class="text-sm font-semibold text-gray-500"><%= link_to "← Private group enquiries", admin_group_enquiries_path, class: "underline" %></p>
+    <h1 class="mt-1 text-3xl font-extrabold"><%= @enquiry.name %>'s crew</h1>
+    <p class="text-gray-600">
+      <%= pluralize(@enquiry.group_size, "rider") %> · <%= region_label(@enquiry.region) %>
+      <% if @enquiry.preferred_date %> · <%= l(@enquiry.preferred_date) %><% if @enquiry.days %> (<%= pluralize(@enquiry.days, "day") %>)<% end %><% end %>
+      <% if @enquiry.start_city %> · from <%= @enquiry.start_city %><% end %>
+      · <span class="badge bg-saffron-light text-saffron-dark"><%= I18n.t("crew.progress.#{@enquiry.progress}", locale: :en) %></span>
+    </p>
+  </div>
+  <%= link_to "Open crew page", crew_path(@enquiry.crew_token), class: "btn-secondary" %>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-[1fr_20rem]">
+  <section id="conversation" class="card scroll-mt-6" aria-labelledby="team-heading">
+    <h2 id="team-heading" class="text-xl font-extrabold">Conversation with the crew</h2>
+    <p class="mt-1 text-sm text-gray-600">The whole crew sees these messages on their crew page. Changes the lead makes to the request also appear here.</p>
+    <%= turbo_stream_from @enquiry, :team_messages %>
+    <ul id="team-messages" class="mt-3 divide-y divide-gray-100">
+      <li class="hidden py-2 text-sm text-gray-500 only:block">No messages yet.</li>
+      <%= render partial: "crew_messages/message", collection: @team_messages, as: :message %>
+    </ul>
+    <%= render "crew_messages/form", enquiry: @enquiry, channel: "team" %>
+  </section>
+
+  <aside class="space-y-4">
+    <div class="card text-sm">
+      <h2 class="font-bold">Contact</h2>
+      <p class="mt-1"><%= mail_to @enquiry.email, @enquiry.email, class: "underline" %></p>
+      <% if @enquiry.phone.present? %><p><%= phone_to @enquiry.phone, @enquiry.phone, class: "underline" %></p><% end %>
+    </div>
+    <div class="card text-sm">
+      <h2 class="font-bold">Request</h2>
+      <dl class="mt-2 space-y-1">
+        <% if @enquiry.riding_style %><div><dt class="inline text-gray-500">Style:</dt> <dd class="inline"><%= @enquiry.riding_style.capitalize %></dd></div><% end %>
+        <% if @enquiry.pillions.to_i > 0 %><div><dt class="inline text-gray-500">Pillions:</dt> <dd class="inline"><%= @enquiry.pillions %></dd></div><% end %>
+        <% if @enquiry.rental_bikes.to_i > 0 %><div><dt class="inline text-gray-500">Rental bikes:</dt> <dd class="inline"><%= @enquiry.rental_bikes %></dd></div><% end %>
+        <% if @enquiry.budget_band.present? %><div><dt class="inline text-gray-500">Budget:</dt> <dd class="inline"><%= I18n.with_locale(:en) { @enquiry.budget_label } %></dd></div><% end %>
+        <% if @enquiry.stay.present? %><div><dt class="inline text-gray-500">Stay:</dt> <dd class="inline"><%= @enquiry.stay %></dd></div><% end %>
+      </dl>
+      <% if @enquiry.route_idea.present? %><p class="mt-2 whitespace-pre-line text-gray-800"><%= @enquiry.route_idea %></p><% end %>
+    </div>
+    <div class="card text-sm">
+      <h2 class="font-bold">Crew (<%= @enquiry.crew_members.size %> joined)</h2>
+      <ul class="mt-2 space-y-1"><% @enquiry.crew_members.each do |member| %><li><%= member.user.name %></li><% end %></ul>
+    </div>
+    <p class="text-xs text-gray-500">Send or revise the plan and price from the enquiries list.</p>
+  </aside>
+</div>

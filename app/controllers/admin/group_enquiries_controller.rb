@@ -6,6 +6,12 @@ module Admin
       @enquiries = @status ? enquiries.where(status: @status) : enquiries.open
     end
 
+    # One request with its conversation: crews ask questions here and organisers answer live.
+    def show
+      @enquiry = GroupEnquiry.includes(crew_members: :user).find(params[:id])
+      @team_messages = @enquiry.crew_messages.team.in_order.includes(:user).last(200)
+    end
+
     def update
       enquiry = GroupEnquiry.find(params[:id])
       enquiry.update!(status: params.expect(group_enquiry: [ :status ])[:status].presence_in(GroupEnquiry::STATUSES) || enquiry.status)

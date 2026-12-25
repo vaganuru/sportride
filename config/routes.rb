@@ -63,7 +63,7 @@ Rails.application.routes.draw do
       resource :reminder, only: :create
     end
     resources :reminders, only: :create
-    resources :group_enquiries, only: %i[index update] do
+    resources :group_enquiries, only: %i[index show update] do
       patch :proposal, on: :member
     end
     resources :rental_items, except: :show
@@ -93,6 +93,7 @@ Rails.application.routes.draw do
   # Private-ride crew: the invite link is the crew page.
   get "crew/:token", to: "crews#show", as: :crew
   scope "crew/:token", as: :crew do
+    resource :request, controller: "group_enquiries", only: %i[edit update]
     resource :membership, controller: "crew_members", only: %i[new create edit update destroy]
     delete "members/:id", to: "crew_members#remove", as: :member
     resources :dates, controller: "crew_dates", only: %i[create destroy] do
