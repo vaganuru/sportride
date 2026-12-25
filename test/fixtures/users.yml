@@ -42,7 +42,7 @@ sam:
 
 kiran:
   name: Kiran Rider
-  email_address: kiran@example.test
+  email_address: kiran.m@example.test
   password_digest: <%= BCrypt::Password.create("password123") %>
   role: rider
   experience_level: intermediate

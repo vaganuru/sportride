@@ -32,6 +32,7 @@ class CrewDateAnswersTest < ActionDispatch::IntegrationTest
     answer users(:sam), @jan7, "no" # changing an answer
     assert_equal "no", @jan7.reload.answer_for(@sam)
 
+    sign_in_as users(:alex)
     get crew_path(@crew.crew_token)
     assert_response :success
     assert_select "table caption", text: "Who can make which date"

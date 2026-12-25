@@ -92,7 +92,7 @@ module CrewDatePoll
       old_lead&.update_columns(role: "member")
       new_lead.update_columns(role: "lead")
       person = new_lead.user
-      update_columns(user_id: person.id, name: person.name, email: person.email,
+      update_columns(user_id: person.id, name: person.name, email: person.email_address,
                      phone: person.phone.presence || phone, updated_at: Time.current)
     end
     reload
