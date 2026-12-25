@@ -1,0 +1,19 @@
+# Ride services by route (From / Via / To)
+de:
+  services:
+    route:
+      from: "Von"
+      via: "Über (optional)"
+      to: "Nach"
+      from_example: "z. B. Manali"
+      via_example: "z. B. Keylong"
+      to_example: "z. B. Leh"
+      find: "Services zeigen"
+      clear: "Zurücksetzen"
+      prompt: "Gib an, wo du startest und wohin du fährst. Wir zeigen nur Unterkünfte, Essen, Werkstätten, Tankstellen und medizinische Hilfe entlang dieser Strecke."
+      start_here: "Gib oben Von und Nach ein, um die Services auf deiner Strecke zu sehen."
+      not_found: "%{places} haben wir auf der Karte nicht gefunden. Prüfe die Schreibweise oder versuche einen größeren Ort in der Nähe."
+      summary: "%{n} Services innerhalb von %{km} km der Strecke von %{from} nach %{to} (Luftlinie etwa %{dist} km)."
+      none: "Entlang dieser Strecke ist noch nichts eingetragen. Füge einen Ort bei „Über“ hinzu oder versuche einen größeren Ort in der Nähe."
+      where: "%{off} km abseits · %{km} km ab %{from}"
+      whole_trip: "Gilt für die ganze Tour"

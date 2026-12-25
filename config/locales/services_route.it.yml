@@ -1,0 +1,19 @@
+# Ride services by route (From / Via / To)
+it:
+  services:
+    route:
+      from: "Da"
+      via: "Passando per (facoltativo)"
+      to: "A"
+      from_example: "es. Manali"
+      via_example: "es. Keylong"
+      to_example: "es. Leh"
+      find: "Mostra servizi"
+      clear: "Azzera"
+      prompt: "Indica da dove parti e dove vai. Mostriamo solo alloggi, cibo, meccanici, carburante e assistenza medica lungo quel percorso."
+      start_here: "Inserisci Da e A qui sopra per vedere i servizi sul tuo percorso."
+      not_found: "Non abbiamo trovato %{places} sulla mappa. Controlla l'ortografia o prova una città più grande vicina."
+      summary: "%{n} servizi entro %{km} km dal percorso da %{from} a %{to} (circa %{dist} km in linea d'aria)."
+      none: "Lungo questo percorso non ci sono ancora servizi. Aggiungi una tappa intermedia o prova una città più grande vicina."
+      where: "%{off} km dal percorso · %{km} km da %{from}"
+      whole_trip: "Copre tutto il viaggio"

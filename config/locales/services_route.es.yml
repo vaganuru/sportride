@@ -1,0 +1,19 @@
+# Ride services by route (From / Via / To)
+es:
+  services:
+    route:
+      from: "Desde"
+      via: "Por (opcional)"
+      to: "Hasta"
+      from_example: "p. ej. Manali"
+      via_example: "p. ej. Keylong"
+      to_example: "p. ej. Leh"
+      find: "Ver servicios"
+      clear: "Borrar"
+      prompt: "Indica dónde empiezas y adónde vas. Solo mostramos alojamiento, comida, mecánicos, combustible y ayuda médica a lo largo de esa ruta."
+      start_here: "Escribe Desde y Hasta arriba para ver los servicios de tu ruta."
+      not_found: "No encontramos %{places} en el mapa. Revisa la ortografía o prueba con una ciudad más grande cercana."
+      summary: "%{n} servicios a menos de %{km} km de la ruta de %{from} a %{to} (unos %{dist} km en línea recta)."
+      none: "Todavía no hay servicios en esta ruta. Añade una parada intermedia o prueba con una ciudad más grande cercana."
+      where: "a %{off} km de la ruta · a %{km} km de %{from}"
+      whole_trip: "Cubre todo el viaje"

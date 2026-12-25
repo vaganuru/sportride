@@ -50,5 +50,5 @@
   <% if stops.empty? && help.empty? %>
     <p class="mt-3 text-sm text-gray-600"><%= t("services.on_ride.none_yet") %></p>
   <% end %>
-  <p class="mt-3 text-sm"><%= link_to t("services.browse_all"), partners_path, class: "font-semibold text-brand-700 underline" %></p>
+  <p class="mt-3 text-sm"><%= link_to t("services.browse_all"), partners_path(from: ride.origin, to: ride.destination), class: "font-semibold text-brand-700 underline" %></p>
 </section>

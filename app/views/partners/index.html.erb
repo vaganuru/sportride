@@ -1,34 +1,74 @@
 <% content_for :title, "#{t('services.title')} · ThumpNation" %>
+<% route_params = { from: @from.presence, via: @via.presence, to: @to.presence }.compact %>
 
 <div class="mx-auto max-w-6xl font-display">
   <div>
     <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("services.title") %></h1>
-    <p class="mt-3 max-w-2xl text-lg text-gray-600"><%= t("services.intro") %></p>
+    <p class="mt-3 max-w-2xl text-lg text-gray-600"><%= t("services.route.prompt") %></p>
   </div>
 
-  <nav class="mt-6 flex flex-wrap gap-2" aria-label="<%= t('services.filter') %>">
-    <%= link_to t("services.all", n: @counts.values.sum), partners_path, class: @kind ? "btn-secondary" : "btn-primary",
-          aria: { current: (@kind ? nil : "page") } %>
-    <% Partner::KINDS.each do |kind| %>
-      <% next if @counts[kind].to_i.zero? %>
-      <%= link_to partners_path(kind: kind), class: (@kind == kind ? "btn-primary" : "btn-secondary"),
-            aria: { current: (@kind == kind ? "page" : nil) } do %>
-        <span class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full <%= partner_dot(kind) %>" aria-hidden="true"></span><%= t("services.kinds_plural.#{kind}") %> (<%= @counts[kind] %>)
-      <% end %>
-    <% end %>
-  </nav>
-
-  <% if @partners.any? %>
-    <div class="mt-6">
-      <%= render "shared/map", rides: [], services: @partners, css: "h-96", label: t("services.map_label") %>
+  <%= form_with url: partners_path, method: :get, class: "card mt-6 grid gap-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end",
+                data: { turbo_action: "advance" } do |form| %>
+    <%= form.hidden_field :kind, value: @kind if @kind %>
+    <div>
+      <%= form.label :from, t("services.route.from"), class: "label is-required" %>
+      <%= form.text_field :from, value: @from, required: true, maxlength: 80, autocomplete: "address-level2",
+            placeholder: t("services.route.from_example"), class: "input" %>
     </div>
-    <ul class="mt-6 grid gap-3 md:grid-cols-2">
-      <% @partners.each do |partner| %>
-        <%= render "partners/line", partner: partner %>
-      <% end %>
-    </ul>
-  <% else %>
-    <p class="card mt-6 text-gray-600"><%= t("services.empty") %></p>
+    <div>
+      <%= form.label :via, t("services.route.via"), class: "label" %>
+      <%= form.text_field :via, value: @via, maxlength: 80, autocomplete: "off",
+            placeholder: t("services.route.via_example"), class: "input" %>
+    </div>
+    <div>
+      <%= form.label :to, t("services.route.to"), class: "label is-required" %>
+      <%= form.text_field :to, value: @to, required: true, maxlength: 80, autocomplete: "address-level2",
+            placeholder: t("services.route.to_example"), class: "input" %>
+    </div>
+    <div class="flex gap-2">
+      <%= form.button t("services.route.find"), name: nil, class: "btn-primary whitespace-nowrap" %>
+      <% if route_params.any? %><%= link_to t("services.route.clear"), partners_path, class: "btn-secondary" %><% end %>
+    </div>
   <% end %>
 
+  <% if @missing.present? %>
+    <p class="card mt-6 border-l-4 border-red-500 text-gray-700" role="alert">
+      <%= t("services.route.not_found", places: @missing.to_sentence) %>
+    </p>
+  <% elsif @route %>
+    <p class="mt-6 text-gray-700" role="status">
+      <%= t("services.route.summary", n: @counts.values.sum, km: @corridor_km, from: @from, to: @to, dist: @route_km) %>
+    </p>
+
+    <% if @counts.any? %>
+      <nav class="mt-4 flex flex-wrap gap-2" aria-label="<%= t('services.filter') %>">
+        <%= link_to t("services.all", n: @counts.values.sum), partners_path(route_params), class: @kind ? "btn-secondary" : "btn-primary",
+              aria: { current: (@kind ? nil : "page") } %>
+        <% Partner::KINDS.each do |kind| %>
+          <% next if @counts[kind].to_i.zero? %>
+          <%= link_to partners_path(route_params.merge(kind: kind)), class: (@kind == kind ? "btn-primary" : "btn-secondary"),
+                aria: { current: (@kind == kind ? "page" : nil) } do %>
+            <span class="mr-1.5 inline-block h-2.5 w-2.5 rounded-full <%= partner_dot(kind) %>" aria-hidden="true"></span><%= t("services.kinds_plural.#{kind}") %> (<%= @counts[kind] %>)
+          <% end %>
+        <% end %>
+      </nav>
+    <% end %>
+
+    <% if @partners.any? %>
+      <div class="mt-6">
+        <%= render "shared/map", rides: [], services: @partners.map(&:first), css: "h-96", label: t("services.map_label"),
+                                 you: @route.first, you_label: @from %>
+      </div>
+      <ul class="mt-6 grid gap-3 md:grid-cols-2">
+        <% @partners.each do |partner, off, from_start| %>
+          <% note = off ? t("services.route.where", off: off, km: from_start, from: @from) : t("services.route.whole_trip") %>
+          <%= render "partners/line", partner: partner, note: note %>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="card mt-6 text-gray-600"><%= t("services.route.none") %></p>
+    <% end %>
+  <% else %>
+    <p class="card mt-6 text-gray-600"><%= t("services.route.start_here") %></p>
+  <% end %>
 </div>

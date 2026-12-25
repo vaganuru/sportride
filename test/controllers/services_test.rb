@@ -34,7 +34,7 @@ class ServicesTest < ActionDispatch::IntegrationTest
   end
 
   test "businesses apply, organizers approve, then riders see them" do
-    get partners_path
+    get partners_path(from: "Keylong", to: "Jispa")
     assert_response :success
     assert_match "Keylong Bike Point", response.body
 
@@ -44,12 +44,12 @@ class ServicesTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity # needs a phone or email
 
     post partners_path, params: { partner: { kind: "food", name: "Marhi Dhaba", city: "Marhi", state: "Himachal Pradesh",
-                                             phone: "+91 98000 00000", description: "Parathas and chai" } }
+                                             lat: 32.6, lng: 77.1, phone: "+91 98000 00000", description: "Parathas and chai" } }
     assert_redirected_to partners_path
     dhaba = Partner.find_by!(name: "Marhi Dhaba")
     assert_equal "applied", dhaba.status
     assert users(:organizer).notifications.exists?(kind: "partner_applied")
-    get partners_path(kind: "food")
+    get partners_path(kind: "food", from: "Keylong", to: "Jispa")
     assert_no_match "Marhi Dhaba", response.body
 
     sign_in_as users(:organizer)
@@ -58,7 +58,7 @@ class ServicesTest < ActionDispatch::IntegrationTest
     patch approve_admin_partner_path(dhaba)
     assert dhaba.reload.approved?
 
-    get partners_path(kind: "food")
+    get partners_path(kind: "food", from: "Keylong", to: "Jispa")
     assert_match "Marhi Dhaba", response.body
   end
 
@@ -113,5 +113,28 @@ class ServicesTest < ActionDispatch::IntegrationTest
     sign_in_as users(:organizer)
     get admin_ride_ride_requests_path(@ride)
     assert_match "PA-123", response.body
+  end
+
+  test "services page lists only what is along the rider's way" do
+    get partners_path
+    assert_response :success
+    assert_select "input[name=from][required]"
+    assert_select "input[name=to][required]"
+    assert_no_match "Keylong Bike Point", response.body # nothing dumped before a route is given
+
+    get partners_path(from: "Keylong", to: "Jispa")
+    assert_match "Keylong Bike Point", response.body
+    assert_match "Riverside Camp Jispa", response.body
+    assert_no_match "Hyderabad Moto Garage", response.body # far from the way
+    assert_match "Sample Insurer", response.body          # insurance covers the whole trip
+    assert response.body.index("Keylong Bike Point") < response.body.index("Riverside Camp Jispa") # in order from the start
+
+    get partners_path(from: "Keylong", to: "Jispa", kind: "stay")
+    assert_match "Riverside Camp Jispa", response.body
+    assert_no_match "Keylong Bike Point", response.body
+
+    get partners_path(from: "Keylong", to: "Atlantis")
+    assert_match "Atlantis", response.body
+    assert_no_match "Riverside Camp Jispa", response.body
   end
 end
