@@ -1,0 +1,16 @@
+<%# Live pop-up for organisers when a member sends a seat request. Broadcast to :admin_requests. %>
+<div class="toast pointer-events-auto bg-white text-gray-800 ring-saffron/60" role="status" aria-live="polite"
+     data-controller="toast" data-toast-delay-value="20000">
+  <span class="mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-full bg-saffron-light text-base" aria-hidden="true">🏍️</span>
+  <div class="flex-1">
+    <p class="font-bold text-ink">New seat request</p>
+    <p class="text-sm text-gray-700">
+      <%= ride_request.user.name %> · <%= ride_request.ride.title %><br>
+      <span class="text-gray-500"><%= ride_request.rental? ? "Rental bike: #{ride_request.rental_bike&.name}" : "Own bike" %><%= " · on the waitlist" if ride_request.status == "waitlisted" %></span>
+    </p>
+    <%= link_to "Review request", Rails.application.routes.url_helpers.admin_ride_ride_requests_path(ride_request.ride),
+          class: "mt-2 inline-block rounded-lg bg-saffron px-3 py-1.5 text-xs font-bold text-ink hover:bg-[#F6AE48]",
+          data: { action: "toast#dismiss", turbo_frame: "_top" } %>
+  </div>
+  <button type="button" class="-m-1 rounded p-1 text-gray-400 hover:text-gray-700" data-action="toast#dismiss" aria-label="Dismiss">×</button>
+</div>

@@ -14,6 +14,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= yield :head %>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -24,6 +25,12 @@
   <body class="flex min-h-full flex-col" data-form-required="<%= t("forms.required") %>" data-form-email="<%= t("forms.email") %>" data-form-one-of="<%= t("forms.one_of") %>">
     <% if authenticated? %>
       <%= turbo_stream_from Current.user, :notifications %>
+      <% if Current.user.organizer? %>
+        <%# New seat requests pop up on every page for organisers, without reloading. %>
+        <%= turbo_stream_from :admin_requests %>
+        <div id="admin-toasts" data-turbo-permanent
+             class="pointer-events-none fixed inset-x-4 bottom-4 z-[1000] flex flex-col items-end gap-2 sm:left-auto sm:right-6"></div>
+      <% end %>
     <% end %>
 
     <div class="bg-amber-300 px-4 py-1.5 text-center text-xs font-bold uppercase tracking-wide text-amber-950">

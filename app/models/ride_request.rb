@@ -54,6 +54,8 @@ class RideRequest < ApplicationRecord
   scope :active, -> { where(status: %w[pending confirmed waitlisted]) }
 
   after_create_commit :broadcast_new_request_to_organizer
+  after_create_commit :announce_to_admins
+  after_update_commit :refresh_admin_lists
   after_create_commit :send_request_notices
   after_update_commit :broadcast_status_change
   after_update_commit :send_decision_notice, if: :saved_change_to_status?
@@ -344,6 +346,17 @@ class RideRequest < ApplicationRecord
                            target: "ride_requests",
                            partial: "admin/ride_requests/ride_request",
                            locals: { ride_request: self }
+    end
+
+    # Organisers see a pop-up on any admin page, and the dashboard and rides list update in place.
+    def announce_to_admins
+      broadcast_append_to :admin_requests, target: "admin-toasts",
+                          partial: "admin/ride_requests/toast", locals: { ride_request: self }
+      refresh_admin_lists
+    end
+
+    def refresh_admin_lists
+      broadcast_refresh_to :admin_request_lists
     end
 
     def broadcast_status_change

@@ -1,5 +1,8 @@
 <% content_for :title, "Admin dashboard · ThumpNation" %>
 <%= render "admin/nav" %>
+<%# Counts and lists update in place when members send or change requests. %>
+<%= turbo_stream_from :admin_request_lists %>
+<% content_for :head, turbo_refreshes_with(method: :morph, scroll: :preserve) %>
 
 <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
   <div>
