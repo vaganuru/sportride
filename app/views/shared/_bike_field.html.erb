@@ -1,8 +1,11 @@
-<%# "What do you ride?" — free text with suggestions; the model checks it's a real bike. locals: form %>
+<%# "What do you ride?" — free text with suggestions; the model checks it's a real bike.
+    locals: form, required_unless_checked (optional: required unless one of these checkboxes is ticked) %>
+<% required_unless_checked = local_assigns[:required_unless_checked] %>
 <div>
   <%= form.label :bike_model, t("bike.label"), class: "label" %>
   <%= form.text_field :bike_model, list: "bike-models", maxlength: 60, autocomplete: "off",
-        placeholder: t("bike.placeholder"), class: "input", aria: { describedby: "bike-model-hint" } %>
+        placeholder: t("bike.placeholder"), class: "input", aria: { describedby: "bike-model-hint" },
+        data: { required_unless_checked: required_unless_checked } %>
   <datalist id="bike-models">
     <% BikeCatalog::MODELS.each do |model| %><option value="<%= model %>"></option><% end %>
   </datalist>

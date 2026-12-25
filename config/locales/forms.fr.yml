@@ -1,0 +1,6 @@
+# Form checks (generated)
+fr:
+  forms:
+    required: Ce champ est obligatoire.
+    email: Saisissez une adresse e-mail valide, par ex. name@example.com.
+    one_of: 'Remplissez au moins l''un des deux : téléphone ou e-mail.'

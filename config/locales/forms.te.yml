@@ -1,0 +1,6 @@
+# Form checks (generated)
+te:
+  forms:
+    required: ఈ ఫీల్డ్ తప్పనిసరి.
+    email: సరైన ఈమెయిల్ చిరునామా ఇవ్వండి, ఉదా. name@example.com.
+    one_of: 'వీటిలో కనీసం ఒకటి నింపండి: ఫోన్ లేదా ఈమెయిల్.'

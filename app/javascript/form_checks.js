@@ -1,0 +1,173 @@
+// Mandatory fields on every form:
+//  • a red star on the label of every required field (added automatically, also for fields that
+//    become required, e.g. phone when WhatsApp updates are chosen);
+//  • a message right under a field as soon as it's left empty or invalid (keyup, input, change, blur);
+//  • submitting is blocked until every required field is filled, with the first problem focused.
+// The server checks the same rules. Forms with their own checks opt out with data-form-checks="off".
+//
+// Extra rules, set on the input:
+//   data-required-unless-checked="id1,id2"  required unless one of these checkboxes is ticked
+//   data-required-unless="field name=value"  required unless that field has that value
+//   data-required-one-of="group"             at least one field of the group must be filled
+
+const FIELDS = "input:not([type=hidden]):not([type=submit]):not([type=button]), select, textarea"
+const touched = new WeakSet()
+
+function text(key) {
+  return document.body?.dataset[key] || ""
+}
+
+function managed(form) {
+  return form && form.dataset.formChecks !== "off"
+}
+
+// Where to put the star (and the message) for a field.
+function labelFor(field) {
+  if (field.type === "radio" || field.type === "checkbox") {
+    const group = field.closest("[role=radiogroup]")
+    if (group?.getAttribute("aria-labelledby")) return document.getElementById(group.getAttribute("aria-labelledby"))
+    if (field.type === "radio") {
+      let node = field.parentElement
+      for (let i = 0; i < 5 && node; i++, node = node.parentElement) {
+        const heading = node.querySelector(":scope > .label, :scope > legend")
+        if (heading) return heading
+      }
+    }
+  }
+  return field.id ? document.querySelector(`label[for="${CSS.escape(field.id)}"]`) : null
+}
+
+function errorAnchor(field) {
+  if (field.type === "radio") {
+    return field.closest("[role=radiogroup]") || field.closest(".grid, fieldset") || field.parentElement
+  }
+  return field
+}
+
+// Conditional rules switch the `required` attribute on and off.
+function applyConditions(root = document) {
+  root.querySelectorAll("[data-required-unless-checked], [data-required-unless]").forEach((field) => {
+    let required = true
+    const ids = field.dataset.requiredUnlessChecked
+    if (ids) required = !ids.split(",").some((id) => document.getElementById(id.trim())?.checked)
+    const rule = field.dataset.requiredUnless
+    if (required && rule) {
+      const [ name, value ] = rule.split("=")
+      const form = field.form || document
+      const other = [ ...form.querySelectorAll(`[name="${CSS.escape(name)}"]`) ]
+      const current = other.find((o) => (o.type === "radio" || o.type === "checkbox") ? o.checked : true)?.value
+      required = current !== value
+    }
+    field.required = required
+  })
+}
+
+function markLabels(root = document) {
+  applyConditions(root)
+  root.querySelectorAll("form").forEach((form) => {
+    if (!managed(form)) return
+    if (form.querySelector("[required], [data-required-one-of]")) form.setAttribute("novalidate", "")
+  })
+  document.querySelectorAll(".is-required").forEach((label) => label.classList.remove("is-required"))
+  document.querySelectorAll("[required], [data-required-one-of]").forEach((field) => {
+    if (field.type === "hidden" || field.disabled || field.closest("[hidden]")) return
+    labelFor(field)?.classList.add("is-required")
+  })
+}
+
+function problem(field) {
+  if (field.disabled) return null
+  const group = field.dataset.requiredOneOf
+  if (group && field.form) {
+    const members = [ ...field.form.querySelectorAll(`[data-required-one-of="${CSS.escape(group)}"]`) ]
+    if (!members.some((m) => m.value.trim() !== "")) return text("formOneOf")
+  }
+  if (field.type === "radio" && field.required) {
+    const options = field.form ? [ ...field.form.querySelectorAll(`[name="${CSS.escape(field.name)}"]`) ] : [ field ]
+    return options.some((o) => o.checked) ? null : text("formRequired")
+  }
+  if (field.required && field.type !== "checkbox" && field.value.trim() === "") return text("formRequired")
+  if (field.validity.valid) return null
+  if (field.validity.valueMissing) return text("formRequired")
+  if (field.validity.typeMismatch && field.type === "email") return text("formEmail")
+  return field.validationMessage
+}
+
+function show(field, message) {
+  const anchor = errorAnchor(field)
+  if (!anchor) return
+  const id = `${field.id || field.name.replace(/\W+/g, "_")}-check`
+  let box = document.getElementById(id)
+  if (!message) {
+    box?.remove()
+    if (field.type !== "radio") field.classList.remove("ring-2", "ring-red-400")
+    field.removeAttribute("aria-invalid")
+    return
+  }
+  if (!box) {
+    box = document.createElement("p")
+    box.id = id
+    box.className = "field-check mt-1 text-sm font-medium text-red-600"
+    box.setAttribute("aria-live", "polite")
+    anchor.insertAdjacentElement("afterend", box)
+  }
+  box.textContent = message
+  if (field.type !== "radio") field.classList.add("ring-2", "ring-red-400")
+  field.setAttribute("aria-invalid", "true")
+  const described = new Set((field.getAttribute("aria-describedby") || "").split(" ").filter(Boolean))
+  described.add(id)
+  field.setAttribute("aria-describedby", [ ...described ].join(" "))
+}
+
+function check(field) {
+  show(field, problem(field))
+  // Fields in the same "one of" group share one message: clear the others when the group is fine.
+  const group = field.dataset.requiredOneOf
+  if (group && field.form && !problem(field)) {
+    field.form.querySelectorAll(`[data-required-one-of="${CSS.escape(group)}"]`).forEach((m) => show(m, null))
+  }
+}
+
+function onEdit(event) {
+  const field = event.target
+  if (!field.matches?.(FIELDS) || !managed(field.form)) return
+  if (field.matches("[data-required-unless-checked] , input[type=checkbox], input[type=radio], select")) markLabels(field.form || document)
+  if (event.type === "focusout" || event.type === "change") touched.add(field)
+  if (event.type === "keyup" || event.type === "input") touched.add(field)
+  if (touched.has(field)) check(field)
+}
+
+function onSubmit(event) {
+  const form = event.target
+  if (!(form instanceof HTMLFormElement) || !managed(form)) return
+  applyConditions(form)
+  const fields = [ ...form.querySelectorAll(FIELDS) ].filter((f) => !f.closest("[hidden]"))
+  let first = null
+  fields.forEach((field) => {
+    touched.add(field)
+    const message = problem(field)
+    show(field, message)
+    if (message && !first) first = field
+  })
+  if (first) {
+    event.preventDefault()
+    event.stopImmediatePropagation()
+    first.focus({ preventScroll: true })
+    first.scrollIntoView({ behavior: "smooth", block: "center" })
+  }
+}
+
+document.addEventListener("keyup", onEdit)
+document.addEventListener("input", onEdit)
+document.addEventListener("change", onEdit)
+document.addEventListener("focusout", onEdit)
+document.addEventListener("submit", onSubmit, true)
+document.addEventListener("turbo:load", () => markLabels())
+document.addEventListener("turbo:frame-load", (e) => markLabels(e.target))
+document.addEventListener("turbo:render", () => markLabels())
+// Forms that arrive later (Turbo Streams) get their stars too.
+let pending = null
+new MutationObserver(() => {
+  clearTimeout(pending)
+  pending = setTimeout(() => markLabels(), 100)
+}).observe(document.documentElement, { childList: true, subtree: true })

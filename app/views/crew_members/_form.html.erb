@@ -12,11 +12,11 @@
       <%= form.check_box :needs_rental, class: "rounded border-gray-300 text-brand-600" %>
       <%= t("crew.member_form.needs_rental_check") %>
     </label>
-    <%= render "shared/bike_field", form: form %>
+    <%= render "shared/bike_field", form: form, required_unless_checked: "crew_member_pillion,crew_member_needs_rental" %>
     <div>
       <%= form.label :experience, t("crew.member_form.experience"), class: "label" %>
       <%= form.select :experience, User::EXPERIENCE_LEVELS.map { |level| [ t("crew.experience.#{level}"), level ] },
-            { include_blank: true }, class: "input" %>
+            { include_blank: true }, class: "input", data: { required_unless_checked: "crew_member_pillion" } %>
       <p class="mt-1 text-xs text-gray-500"><%= t("crew.member_form.experience_hint") %></p>
     </div>
   </fieldset>

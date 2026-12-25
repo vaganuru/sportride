@@ -31,7 +31,8 @@
       </label>
       <div>
         <%= form.label :phone, t("profiles.phone"), class: "label" %>
-        <%= form.telephone_field :phone, autocomplete: "tel", placeholder: "+919876543210", class: "input" %>
+        <%= form.telephone_field :phone, autocomplete: "tel", placeholder: "+919876543210", class: "input",
+              data: { required_unless: "user[phone_channel]=none" } %>
         <p class="mt-1 text-xs text-gray-500"><%= t("profiles.phone_hint") %></p>
       </div>
       <fieldset>

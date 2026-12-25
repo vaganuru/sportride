@@ -39,11 +39,11 @@
     </div>
     <div>
       <%= form.label :phone, "Mobile (+91…)", class: "label" %>
-      <%= form.telephone_field :phone, class: "input" %>
+      <%= form.telephone_field :phone, data: { required_one_of: "contact" }, class: "input" %>
     </div>
     <div>
       <%= form.label :email, class: "label" %>
-      <%= form.email_field :email, class: "input" %>
+      <%= form.email_field :email, data: { required_one_of: "contact" }, class: "input" %>
     </div>
     <div>
       <%= form.label :website, class: "label" %>

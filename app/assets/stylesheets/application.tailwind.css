@@ -148,6 +148,7 @@ body { background-color: #F3EFE7; }
 
   /* ---- Surfaces ---- */
   .card { @apply rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200; }
+  .is-required::after { content: " *"; content: " *" / ""; color: #dc2626; font-weight: 700; }
   .footer-link { @apply text-gray-300 underline-offset-4 transition hover:text-saffron hover:underline focus-visible:text-saffron focus-visible:underline; }
   .legal h2 { @apply mt-8 text-xl font-extrabold; }
   .legal p { @apply mt-2 text-gray-700; }

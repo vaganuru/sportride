@@ -1,6 +1,7 @@
 // Entry point bundled by esbuild (see package.json "build").
 import "@hotwired/turbo-rails"
 import "./controllers"
+import "./form_checks"
 
 // Busy state: the button that submitted a form shows a spinner until the server answers.
 document.addEventListener("turbo:submit-start", ({ detail }) => {

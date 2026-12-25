@@ -21,7 +21,7 @@
     <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   </head>
 
-  <body class="flex min-h-full flex-col">
+  <body class="flex min-h-full flex-col" data-form-required="<%= t("forms.required") %>" data-form-email="<%= t("forms.email") %>" data-form-one-of="<%= t("forms.one_of") %>">
     <% if authenticated? %>
       <%= turbo_stream_from Current.user, :notifications %>
     <% end %>

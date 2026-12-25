@@ -85,7 +85,7 @@
           <% GroupEnquiry::RIDING_STYLES.each do |style| %>
             <label class="flex cursor-pointer flex-col rounded-lg border border-gray-300 p-3 has-[:checked]:border-saffron has-[:checked]:bg-saffron-light">
               <span class="flex items-center gap-2 font-semibold">
-                <%= form.radio_button :riding_style, style, class: "border-gray-300 text-brand-600" %>
+                <%= form.radio_button :riding_style, style, class: "border-gray-300 text-brand-600", required: true %>
                 <%= t("crew.style.#{style}") %>
               </span>
               <span class="mt-1 text-xs text-gray-600"><%= t("crew.style_hint.#{style}") %></span>

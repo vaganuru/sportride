@@ -1,0 +1,6 @@
+# Form checks (generated)
+es:
+  forms:
+    required: Este campo es obligatorio.
+    email: Escribe un correo electrónico válido, p. ej. name@example.com.
+    one_of: 'Rellena al menos uno: teléfono o correo electrónico.'

@@ -1,0 +1,6 @@
+# Form checks (generated)
+hi:
+  forms:
+    required: यह फ़ील्ड ज़रूरी है।
+    email: सही ईमेल पता लिखें, जैसे name@example.com।
+    one_of: 'इनमें से कम से कम एक भरें: फ़ोन या ईमेल।'

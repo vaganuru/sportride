@@ -8,7 +8,7 @@
   </p>
 
   <%= form_with model: @user, url: registration_path, class: "mt-6 space-y-4",
-                data: { controller: "signup-form", action: "submit->signup-form#submit" } do |form| %>
+                data: { controller: "signup-form", action: "submit->signup-form#submit", form_checks: "off" } do |form| %>
     <%= render "shared/errors", record: @user %>
 
     <div>

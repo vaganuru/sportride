@@ -6,7 +6,7 @@
   </div>
   <div>
     <%= form.label :tiers_text, "Refund table", class: "label" %>
-    <%= form.text_area :tiers_text, rows: 6, class: "input font-mono" %>
+    <%= form.text_area :tiers_text, rows: 6, required: true, class: "input font-mono" %>
     <p class="mt-1 text-sm text-gray-600">One line per rule: <strong>hours before the start</strong>, then <strong>refund %</strong>.
       <code>48 100</code> means “48 hours or more before: 100% back”. Always include a <code>0</code> line for the last minute.</p>
   </div>
