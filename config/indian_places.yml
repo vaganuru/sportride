@@ -1,36 +1,30 @@
-# Towns riders search for on Ride services: name, state, a short code (airport or railway style),
-# other names and codes people use (BNG for Bengaluru, MUM for Mumbai), and the map point.
+# Towns riders search for on Ride services: name, state, other names people use
+# (Bangalore for Bengaluru, Bombay for Mumbai), and the map point.
 - name: Hyderabad
   state: Telangana
-  code: HYD
   aliases:
   - Secunderabad
   lat: 17.385
   lng: 78.4867
 - name: Warangal
   state: Telangana
-  code: WGL
   aliases: []
   lat: 17.9689
   lng: 79.5941
 - name: Bengaluru
   state: Karnataka
-  code: BLR
   aliases:
-  - BNG
   - Bangalore
   lat: 12.9716
   lng: 77.5946
 - name: Mysuru
   state: Karnataka
-  code: MYS
   aliases:
   - Mysore
   lat: 12.2958
   lng: 76.6394
 - name: Madikeri
   state: Karnataka
-  code: CRG
   aliases:
   - Coorg
   - Kodagu
@@ -38,96 +32,78 @@
   lng: 75.7382
 - name: Chikkamagaluru
   state: Karnataka
-  code: CKM
   aliases:
   - Chikmagalur
   lat: 13.3161
   lng: 75.772
 - name: Hampi
   state: Karnataka
-  code: HMP
   aliases: []
   lat: 15.335
   lng: 76.46
 - name: Mangaluru
   state: Karnataka
-  code: IXE
   aliases:
   - Mangalore
-  - MLR
   lat: 12.9141
   lng: 74.856
 - name: Gokarna
   state: Karnataka
-  code: GOK
   aliases: []
   lat: 14.5479
   lng: 74.3188
 - name: Hubballi
   state: Karnataka
-  code: HBX
   aliases:
   - Hubli
   lat: 15.3647
   lng: 75.124
 - name: Belagavi
   state: Karnataka
-  code: IXG
   aliases:
   - Belgaum
   lat: 15.8497
   lng: 74.4977
 - name: Chennai
   state: Tamil Nadu
-  code: MAA
   aliases:
-  - CHN
   - Madras
   lat: 13.0827
   lng: 80.2707
 - name: Coimbatore
   state: Tamil Nadu
-  code: CJB
-  aliases:
-  - CBE
+  aliases: []
   lat: 11.0168
   lng: 76.9558
 - name: Ooty
   state: Tamil Nadu
-  code: OTY
   aliases:
   - Udhagamandalam
   lat: 11.4102
   lng: 76.695
 - name: Kodaikanal
   state: Tamil Nadu
-  code: KDK
   aliases: []
   lat: 10.2381
   lng: 77.4892
 - name: Madurai
   state: Tamil Nadu
-  code: IXM
-  aliases:
-  - MDU
+  aliases: []
   lat: 9.9252
   lng: 78.1198
 - name: Rameswaram
   state: Tamil Nadu
-  code: RMM
   aliases: []
   lat: 9.2876
   lng: 79.3129
 - name: Kanyakumari
   state: Tamil Nadu
-  code: CAPE
   aliases:
   - Cape Comorin
   lat: 8.0883
   lng: 77.5385
 - name: Puducherry
   state: Puducherry
-  code: PNY
   aliases:
   - Pondicherry
   - Pondy
@@ -135,7 +111,6 @@
   lng: 79.8083
 - name: Kochi
   state: Kerala
-  code: COK
   aliases:
   - Cochin
   - Ernakulam
@@ -143,115 +118,91 @@
   lng: 76.2673
 - name: Munnar
   state: Kerala
-  code: MNR
   aliases: []
   lat: 10.0889
   lng: 77.0595
 - name: Thiruvananthapuram
   state: Kerala
-  code: TRV
   aliases:
   - Trivandrum
-  - TVM
   lat: 8.5241
   lng: 76.9366
 - name: Wayanad
   state: Kerala
-  code: WYD
   aliases:
   - Kalpetta
   lat: 11.6854
   lng: 76.132
 - name: Kozhikode
   state: Kerala
-  code: CCJ
   aliases:
   - Calicut
   lat: 11.2588
   lng: 75.7804
 - name: Visakhapatnam
   state: Andhra Pradesh
-  code: VTZ
   aliases:
   - Vizag
-  - VSKP
   lat: 17.6868
   lng: 83.2185
 - name: Vijayawada
   state: Andhra Pradesh
-  code: VGA
-  aliases:
-  - BZA
+  aliases: []
   lat: 16.5062
   lng: 80.648
 - name: Tirupati
   state: Andhra Pradesh
-  code: TIR
-  aliases:
-  - TPTY
+  aliases: []
   lat: 13.6288
   lng: 79.4192
 - name: Araku Valley
   state: Andhra Pradesh
-  code: ARK
   aliases:
   - Araku
   lat: 18.3273
   lng: 82.8775
 - name: Mumbai
   state: Maharashtra
-  code: BOM
   aliases:
-  - MUM
   - Bombay
   lat: 19.076
   lng: 72.8777
 - name: Pune
   state: Maharashtra
-  code: PNQ
   aliases:
-  - PUN
   - Poona
   lat: 18.5204
   lng: 73.8567
 - name: Lonavala
   state: Maharashtra
-  code: LNL
   aliases:
   - Lonavla
   lat: 18.7546
   lng: 73.4062
 - name: Mahabaleshwar
   state: Maharashtra
-  code: MBL
   aliases: []
   lat: 17.9237
   lng: 73.6586
 - name: Nashik
   state: Maharashtra
-  code: ISK
   aliases:
   - Nasik
-  - NSK
   lat: 19.9975
   lng: 73.7898
 - name: Nagpur
   state: Maharashtra
-  code: NAG
-  aliases:
-  - NGP
+  aliases: []
   lat: 21.1458
   lng: 79.0882
 - name: Aurangabad
   state: Maharashtra
-  code: IXU
   aliases:
   - Chhatrapati Sambhajinagar
   lat: 19.8762
   lng: 75.3433
 - name: Panaji
   state: Goa
-  code: GOI
   aliases:
   - Goa
   - Panjim
@@ -259,14 +210,11 @@
   lng: 73.8278
 - name: Ahmedabad
   state: Gujarat
-  code: AMD
-  aliases:
-  - ADI
+  aliases: []
   lat: 23.0225
   lng: 72.5714
 - name: Kutch
   state: Gujarat
-  code: BHJ
   aliases:
   - Bhuj
   - Rann of Kutch
@@ -274,89 +222,70 @@
   lng: 69.6669
 - name: Jaipur
   state: Rajasthan
-  code: JAI
-  aliases:
-  - JP
+  aliases: []
   lat: 26.9124
   lng: 75.7873
 - name: Udaipur
   state: Rajasthan
-  code: UDR
   aliases: []
   lat: 24.5854
   lng: 73.7125
 - name: Jodhpur
   state: Rajasthan
-  code: JDH
   aliases: []
   lat: 26.2389
   lng: 73.0243
 - name: Jaisalmer
   state: Rajasthan
-  code: JSA
   aliases: []
   lat: 26.9157
   lng: 70.9083
 - name: Delhi
   state: Delhi
-  code: DEL
   aliases:
   - New Delhi
-  - NDLS
-  - DLI
   lat: 28.6139
   lng: 77.209
 - name: Gurugram
   state: Haryana
-  code: GGN
   aliases:
   - Gurgaon
   lat: 28.4595
   lng: 77.0266
 - name: Chandigarh
   state: Chandigarh
-  code: IXC
-  aliases:
-  - CDG
+  aliases: []
   lat: 30.7333
   lng: 76.7794
 - name: Amritsar
   state: Punjab
-  code: ATQ
-  aliases:
-  - ASR
+  aliases: []
   lat: 31.634
   lng: 74.8723
 - name: Shimla
   state: Himachal Pradesh
-  code: SLV
   aliases:
   - Simla
   lat: 31.1048
   lng: 77.1734
 - name: Manali
   state: Himachal Pradesh
-  code: MNL
-  aliases:
-  - KUU
+  aliases: []
   lat: 32.2432
   lng: 77.1892
 - name: Kullu
   state: Himachal Pradesh
-  code: KUL
   aliases:
   - Bhuntar
   lat: 31.9579
   lng: 77.1095
 - name: Mandi
   state: Himachal Pradesh
-  code: MND
   aliases: []
   lat: 31.7084
   lng: 76.9319
 - name: Dharamshala
   state: Himachal Pradesh
-  code: DHM
   aliases:
   - McLeod Ganj
   - Dharamsala
@@ -364,60 +293,50 @@
   lng: 76.3234
 - name: Kasol
   state: Himachal Pradesh
-  code: KSL
   aliases: []
   lat: 32.01
   lng: 77.315
 - name: Marhi
   state: Himachal Pradesh
-  code: MRH
   aliases: []
   lat: 32.3586
   lng: 77.2189
 - name: Keylong
   state: Himachal Pradesh
-  code: KYL
   aliases:
   - Kyelang
   lat: 32.5714
   lng: 77.0326
 - name: Jispa
   state: Himachal Pradesh
-  code: JSP
   aliases: []
   lat: 32.6386
   lng: 77.1872
 - name: Sarchu
   state: Himachal Pradesh
-  code: SRC
   aliases: []
   lat: 32.9333
   lng: 77.5833
 - name: Kaza
   state: Himachal Pradesh
-  code: KAZ
   aliases:
   - Spiti
   lat: 32.2276
   lng: 78.0718
 - name: Chitkul
   state: Himachal Pradesh
-  code: CTK
   aliases:
   - Kinnaur
   lat: 31.35
   lng: 78.4372
 - name: Leh
   state: Ladakh
-  code: IXL
   aliases:
-  - LEH
   - Ladakh
   lat: 34.1526
   lng: 77.5771
 - name: Nubra Valley
   state: Ladakh
-  code: NBR
   aliases:
   - Diskit
   - Hunder
@@ -426,7 +345,6 @@
   lng: 77.5617
 - name: Pangong Tso
   state: Ladakh
-  code: PGT
   aliases:
   - Pangong
   - Spangmik
@@ -434,183 +352,140 @@
   lng: 78.5928
 - name: Kargil
   state: Ladakh
-  code: KGL
   aliases: []
   lat: 34.5539
   lng: 76.1349
 - name: Srinagar
   state: Jammu and Kashmir
-  code: SXR
-  aliases:
-  - SINA
+  aliases: []
   lat: 34.0837
   lng: 74.7973
 - name: Jammu
   state: Jammu and Kashmir
-  code: IXJ
-  aliases:
-  - JAT
+  aliases: []
   lat: 32.7266
   lng: 74.857
 - name: Rishikesh
   state: Uttarakhand
-  code: RKSH
-  aliases:
-  - RSK
+  aliases: []
   lat: 30.0869
   lng: 78.2676
 - name: Dehradun
   state: Uttarakhand
-  code: DED
-  aliases:
-  - DDN
+  aliases: []
   lat: 30.3165
   lng: 78.0322
 - name: Mussoorie
   state: Uttarakhand
-  code: MSR
   aliases: []
   lat: 30.4598
   lng: 78.0644
 - name: Nainital
   state: Uttarakhand
-  code: NTL
   aliases: []
   lat: 29.3803
   lng: 79.4636
 - name: Haridwar
   state: Uttarakhand
-  code: HW
-  aliases:
-  - HDW
+  aliases: []
   lat: 29.9457
   lng: 78.1642
 - name: Auli
   state: Uttarakhand
-  code: AUL
   aliases:
   - Joshimath
   lat: 30.5286
   lng: 79.5664
 - name: Agra
   state: Uttar Pradesh
-  code: AGR
-  aliases:
-  - AGC
+  aliases: []
   lat: 27.1767
   lng: 78.0081
 - name: Lucknow
   state: Uttar Pradesh
-  code: LKO
   aliases: []
   lat: 26.8467
   lng: 80.9462
 - name: Varanasi
   state: Uttar Pradesh
-  code: VNS
   aliases:
   - Banaras
-  - BSB
   lat: 25.3176
   lng: 82.9739
 - name: Bhopal
   state: Madhya Pradesh
-  code: BHO
-  aliases:
-  - BPL
+  aliases: []
   lat: 23.2599
   lng: 77.4126
 - name: Indore
   state: Madhya Pradesh
-  code: IDR
-  aliases:
-  - INDB
+  aliases: []
   lat: 22.7196
   lng: 75.8577
 - name: Pachmarhi
   state: Madhya Pradesh
-  code: PMH
   aliases: []
   lat: 22.4675
   lng: 78.4346
 - name: Kolkata
   state: West Bengal
-  code: CCU
   aliases:
-  - KOL
   - Calcutta
   lat: 22.5726
   lng: 88.3639
 - name: Darjeeling
   state: West Bengal
-  code: DJ
-  aliases:
-  - DJG
+  aliases: []
   lat: 27.041
   lng: 88.2663
 - name: Siliguri
   state: West Bengal
-  code: IXB
   aliases:
   - Bagdogra
-  - SGUJ
   lat: 26.7271
   lng: 88.3953
 - name: Gangtok
   state: Sikkim
-  code: GTK
   aliases: []
   lat: 27.3389
   lng: 88.6065
 - name: Guwahati
   state: Assam
-  code: GAU
-  aliases:
-  - GHY
+  aliases: []
   lat: 26.1445
   lng: 91.7362
 - name: Shillong
   state: Meghalaya
-  code: SHL
   aliases: []
   lat: 25.5788
   lng: 91.8933
 - name: Tawang
   state: Arunachal Pradesh
-  code: TWG
   aliases: []
   lat: 27.5861
   lng: 91.8594
 - name: Bhubaneswar
   state: Odisha
-  code: BBI
-  aliases:
-  - BBS
+  aliases: []
   lat: 20.2961
   lng: 85.8245
 - name: Puri
   state: Odisha
-  code: PURI
   aliases: []
   lat: 19.8135
   lng: 85.8312
 - name: Raipur
   state: Chhattisgarh
-  code: RPR
   aliases: []
   lat: 21.2514
   lng: 81.6296
 - name: Ranchi
   state: Jharkhand
-  code: IXR
-  aliases:
-  - RNC
+  aliases: []
   lat: 23.3441
   lng: 85.3096
 - name: Patna
   state: Bihar
-  code: PAT
-  aliases:
-  - PNBE
+  aliases: []
   lat: 25.5941
   lng: 85.1376

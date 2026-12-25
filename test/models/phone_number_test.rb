@@ -40,21 +40,18 @@ class PhoneNumberTest < ActiveSupport::TestCase
 end
 
 class PlaceLookupTest < ActiveSupport::TestCase
-  test "towns are found by name, other name or code, in any case" do
-    assert_equal "Hyderabad", PlaceLookup.known("HYD")[:name]
-    assert_equal "Hyderabad", PlaceLookup.known("hyd")[:name]
-    assert_equal "Bengaluru", PlaceLookup.known("BNG")[:name]
-    assert_equal "Bengaluru", PlaceLookup.known("BLR")[:name]
-    assert_equal "Bengaluru", PlaceLookup.known("bangalore")[:name]
+  test "towns are found by name or an old name, in any case" do
+    assert_equal "Hyderabad", PlaceLookup.known("hyderabad")[:name]
+    assert_equal "Bengaluru", PlaceLookup.known("Bangalore")[:name]
     assert_equal "Mumbai", PlaceLookup.known("Bombay")[:name]
     assert_nil PlaceLookup.known("Atlantis")
-    assert_in_delta 17.38, PlaceLookup.find("HYD").first, 0.1
-    assert_equal "Hyderabad", PlaceLookup.display_name("hyd")
+    assert_in_delta 17.38, PlaceLookup.find("Hyderabad").first, 0.1
+    assert_equal "Bengaluru", PlaceLookup.display_name("bangalore")
   end
 
-  test "every town in the list has a unique code and a point in India" do
-    codes = PlaceLookup.towns.map { |t| t[:code] }
-    assert_equal codes.uniq.size, codes.size
+  test "every town in the list has a unique name and a point in India" do
+    names = PlaceLookup.towns.map { |t| t[:name] }
+    assert_equal names.uniq.size, names.size
     PlaceLookup.towns.each do |town|
       assert town[:lat].between?(6, 37) && town[:lng].between?(68, 98), town[:name]
     end

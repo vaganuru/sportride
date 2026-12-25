@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Town suggestions under a From / Via / To box. Type "H" for towns starting with H, or a code:
-// "HYD" → Hyderabad, "BLR" or "BNG" → Bengaluru. The list is in <script id="city-suggestions">.
+// Town suggestions under a From / Via / To box: type "H" and pick Hyderabad, no spelling needed.
+// Old names work too ("Bangalore" → Bengaluru). The list is in <script id="city-suggestions">.
 // Arrow keys move, Enter picks, Esc closes. Typing anything else is still allowed (looked up on the map).
 let towns = null
 
@@ -19,22 +19,18 @@ function escapeHtml(value) {
   return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
 }
 
-// Best matches first: exact code, name starts with, other name starts with, code starts with, any word.
+// Best matches first: name starts with, another name starts with, then any word of the name.
 export function match(query, list = load(), limit = 8) {
   const q = query.trim().toLowerCase()
   if (!q) return []
   const scored = []
   list.forEach((town) => {
     const name = town.name.toLowerCase()
-    const codes = [ town.code, ...town.aliases.filter((a) => /^[A-Z]{2,5}$/.test(a)) ].filter(Boolean).map((c) => c.toLowerCase())
-    const others = town.aliases.filter((a) => !/^[A-Z]{2,5}$/.test(a))
     let score = null
     let also = null
-    if (codes.includes(q)) score = 0
-    else if (name.startsWith(q)) score = 1
-    else if ((also = others.find((a) => a.toLowerCase().startsWith(q)))) score = 2
-    else if (codes.some((c) => c.startsWith(q))) score = 3
-    else if (name.split(/[\s-]+/).some((w) => w.startsWith(q))) score = 4
+    if (name.startsWith(q)) score = 1
+    else if ((also = town.aliases.find((a) => a.toLowerCase().startsWith(q)))) score = 2
+    else if (name.split(/[\s-]+/).some((w) => w.startsWith(q))) score = 3
     if (score !== null) scored.push({ town, score, also })
   })
   return scored.sort((a, b) => a.score - b.score || a.town.name.localeCompare(b.town.name)).slice(0, limit)
@@ -63,10 +59,9 @@ export default class extends Controller {
       const name = escapeHtml(town.name)
       const lead = town.name.toLowerCase().startsWith(q.toLowerCase()) ? `<strong>${name.slice(0, q.length)}</strong>${name.slice(q.length)}` : name
       const other = also ? ` <span class="text-gray-500">(${escapeHtml(also)})</span>` : ""
-      const code = town.code ? `<span class="ml-auto rounded bg-stone-100 px-1.5 py-0.5 font-mono text-xs font-semibold text-gray-700">${escapeHtml(town.code)}</span>` : ""
       return `<li id="${list.id}-${i}" role="option" aria-selected="${i === this.active}" data-index="${i}"
                   class="flex cursor-pointer items-center gap-2 px-3 py-2 ${i === this.active ? "bg-saffron-light" : "hover:bg-gray-50"}">
-                <span>${lead}${other}<span class="block text-xs text-gray-500">${escapeHtml(town.state || "")}</span></span>${code}
+                <span>${lead}${other}<span class="block text-xs text-gray-500">${escapeHtml(town.state || "")}</span></span>
               </li>`
     }).join("")
     list.querySelectorAll("[role=option]").forEach((option) => {

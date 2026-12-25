@@ -138,12 +138,12 @@ class ServicesTest < ActionDispatch::IntegrationTest
     assert_no_match "Riverside Camp Jispa", response.body
   end
 
-  test "riders can search with town codes and get suggestions" do
+  test "riders get town suggestions and old names still work" do
     get partners_path
-    assert_select "script#city-suggestions", text: /Hyderabad.*HYD/m
+    assert_select "script#city-suggestions", text: /Hyderabad/
     assert_select "input[name=from][role=combobox][data-city-picker-target=input]"
 
-    get partners_path(from: "HYD", to: "BNG")
+    get partners_path(from: "hyderabad", to: "Bangalore")
     assert_response :success
     assert_match "from Hyderabad to Bengaluru", response.body
   end

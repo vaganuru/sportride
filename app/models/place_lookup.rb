@@ -1,7 +1,7 @@
 require "net/http"
 
-# Turns a town a rider typed ("Manali", "HYD", "Bangalore") into [lat, lng].
-# Order: our list of riding towns with codes (config/indian_places.yml), partner and ride towns
+# Turns a town a rider typed ("Manali", "Bangalore") into [lat, lng].
+# Order: our list of riding towns (config/indian_places.yml), partner and ride towns
 # (no network), then OpenStreetMap, cached for a month.
 module PlaceLookup
   NOMINATIM = "https://nominatim.openstreetmap.org/search".freeze
@@ -15,20 +15,20 @@ module PlaceLookup
     known(name)&.values_at(:lat, :lng) || from_partners(name) || from_rides(name) || from_osm(name)
   end
 
-  # Known towns, each { name:, state:, code:, aliases:, lat:, lng: }.
+  # Known towns, each { name:, state:, aliases:, lat:, lng: }.
   def towns
     @towns ||= YAML.load_file(Rails.root.join("config/indian_places.yml")).map { |town| town.symbolize_keys.freeze }.freeze
   end
 
-  # A town from the list by its name, another name or its code, any case ("hyd", "Bangalore", "BNG").
+  # A town from the list by its name or another name, any case ("hyderabad", "Bangalore").
   def known(name)
     key = name.to_s.squish.downcase
     return if key.empty?
 
-    towns.find { |town| [ town[:name], town[:code], *town[:aliases] ].any? { |label| label.downcase == key } }
+    towns.find { |town| [ town[:name], *town[:aliases] ].any? { |label| label.downcase == key } }
   end
 
-  # How to show what the rider typed: "HYD" → "Hyderabad".
+  # How to show what the rider typed: "bangalore" → "Bengaluru".
   def display_name(name)
     known(name)&.dig(:name) || name.to_s.squish
   end
@@ -38,8 +38,8 @@ module PlaceLookup
     listed = towns.flat_map { |town| [ town[:name], *town[:aliases] ] }.map(&:downcase).to_set
     extra = Partner.approved.where(region: "india").where.not(lat: nil).distinct.pluck(:city, :state)
                    .reject { |city, _| city.blank? || listed.include?(city.downcase) }
-                   .map { |city, state| { name: city, state: state.to_s, code: "", aliases: [] } }
-    towns.map { |town| town.slice(:name, :state, :code, :aliases) } + extra
+                   .map { |city, state| { name: city, state: state.to_s, aliases: [] } }
+    towns.map { |town| town.slice(:name, :state, :aliases) } + extra
   end
 
   # Start and finish towns of our own rides already have map points.
