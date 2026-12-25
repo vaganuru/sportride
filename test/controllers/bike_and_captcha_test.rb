@@ -3,7 +3,7 @@ require "test_helper"
 class BikeAndCaptchaTest < ActionDispatch::IntegrationTest
   def sign_up(bike)
     post registration_path, params: { user: { name: "Ravi Kumar", email_address: "ravi#{bike.hash.abs}@example.com",
-                                              password: "password123", password_confirmation: "password123",
+                                              password: "Ride2027!go", password_confirmation: "Ride2027!go",
                                               experience_level: User::EXPERIENCE_LEVELS.first, bike_model: bike, consent: "1" } }
   end
 
@@ -31,7 +31,7 @@ class BikeAndCaptchaTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
 
     post registration_path, params: { user: { name: "Ravi Kumar", email_address: "ravi.other@example.com",
-                                              password: "password123", password_confirmation: "password123",
+                                              password: "Ride2027!go", password_confirmation: "Ride2027!go",
                                               experience_level: "beginner", bike_model: "Lohia Oma Star",
                                               bike_not_listed: "1", consent: "1" } }
     assert_equal "Lohia Oma Star", User.find_by(email_address: "ravi.other@example.com").bike_model

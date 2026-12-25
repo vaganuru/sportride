@@ -14,8 +14,8 @@ class EmailVerificationTest < ActionDispatch::IntegrationTest
   end
 
   def sign_up(email = "new.rider@example.test")
-    post registration_path, params: { user: { name: "New Rider", email_address: email, password: "password123",
-                                              password_confirmation: "password123", experience_level: "beginner", consent: "1" } }
+    post registration_path, params: { user: { name: "New Rider", email_address: email, password: "Ride2027!go",
+                                              password_confirmation: "Ride2027!go", experience_level: "beginner", consent: "1" } }
   end
 
   test "a new member gets an email and is not signed in until they click the link" do
@@ -30,7 +30,7 @@ class EmailVerificationTest < ActionDispatch::IntegrationTest
     follow_redirect!
     assert_match "new.rider@example.test", response.body
 
-    post session_path, params: { email_address: "new.rider@example.test", password: "password123" }
+    post session_path, params: { email_address: "new.rider@example.test", password: "Ride2027!go" }
     assert_redirected_to new_email_verification_path
 
     get URI(link).path
@@ -58,8 +58,8 @@ end
 
 class EmailVerificationWithoutEmailSetupTest < ActionDispatch::IntegrationTest
   test "without email sending set up, sign-up activates the account straight away" do
-    post registration_path, params: { user: { name: "New Rider", email_address: "plain@example.test", password: "password123",
-                                              password_confirmation: "password123", experience_level: "beginner", consent: "1" } }
+    post registration_path, params: { user: { name: "New Rider", email_address: "plain@example.test", password: "Ride2027!go",
+                                              password_confirmation: "Ride2027!go", experience_level: "beginner", consent: "1" } }
     assert_response :redirect
     assert_not_equal new_email_verification_url, response.location
   end

@@ -7,6 +7,7 @@ class RegistrationsController < ApplicationController
 
   def create
     @user = User.new(registration_params)
+    @user.check_password_strength = true
     @user.errors.add(:base, t("captcha.failed")) unless captcha_passed?
     if @user.errors.empty? && @user.save
       if @user.needs_email_verification?

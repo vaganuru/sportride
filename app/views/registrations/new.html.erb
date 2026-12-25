@@ -7,27 +7,42 @@
     <strong class="text-green-800"><%= t("membership.free") %></strong>
   </p>
 
-  <%= form_with model: @user, url: registration_path, class: "mt-6 space-y-4" do |form| %>
+  <%= form_with model: @user, url: registration_path, class: "mt-6 space-y-4",
+                data: { controller: "signup-form", action: "submit->signup-form#submit" } do |form| %>
     <%= render "shared/errors", record: @user %>
 
     <div>
       <%= form.label :name, "Full name", class: "label" %>
-      <%= form.text_field :name, required: true, autocomplete: "name", class: "input" %>
+      <%= form.text_field :name, required: true, autocomplete: "name", class: "input",
+                          aria: { describedby: "user_name-error" }, data: { signup_form_target: "name", action: "keyup->signup-form#check input->signup-form#check blur->signup-form#touch" } %>
+      <p id="user_name-error" class="mt-1 text-sm font-medium text-red-600" hidden></p>
     </div>
     <div>
       <%= form.label :email_address, "Email", class: "label" %>
-      <%= form.email_field :email_address, required: true, autocomplete: "email", class: "input" %>
+      <%= form.email_field :email_address, required: true, autocomplete: "email", class: "input",
+                           aria: { describedby: "user_email_address-error" }, data: { signup_form_target: "email", action: "keyup->signup-form#check input->signup-form#check blur->signup-form#touch" } %>
+      <p id="user_email_address-error" class="mt-1 text-sm font-medium text-red-600" hidden></p>
     </div>
     <div class="grid gap-4 sm:grid-cols-2">
       <div>
         <%= form.label :password, class: "label" %>
-        <%= form.password_field :password, required: true, minlength: 8, autocomplete: "new-password", class: "input" %>
+        <%= form.password_field :password, required: true, minlength: 8, maxlength: 72, autocomplete: "new-password", class: "input",
+                                aria: { describedby: "user_password-error password-rules" }, data: { signup_form_target: "password", action: "keyup->signup-form#check input->signup-form#check blur->signup-form#touch" } %>
+        <p id="user_password-error" class="mt-1 text-sm font-medium text-red-600" hidden></p>
       </div>
       <div>
         <%= form.label :password_confirmation, "Confirm password", class: "label" %>
-        <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "input" %>
+        <%= form.password_field :password_confirmation, required: true, maxlength: 72, autocomplete: "new-password", class: "input",
+                                aria: { describedby: "user_password_confirmation-error" }, data: { signup_form_target: "confirmation", action: "keyup->signup-form#check input->signup-form#check blur->signup-form#touch" } %>
+        <p id="user_password_confirmation-error" class="mt-1 text-sm font-medium text-red-600" hidden></p>
+        <p id="signup-match-ok" class="mt-1 text-sm font-medium text-green-700" hidden>✓ Passwords match</p>
       </div>
     </div>
+    <ul id="password-rules" class="grid gap-1 rounded-lg bg-gray-50 p-3 text-sm sm:grid-cols-2" aria-live="polite">
+      <% [ [ "length", "At least 8 characters" ], [ "letter", "A letter (a–z)" ], [ "number", "A number (0–9)" ], [ "special", "A special character (! @ # $ …)" ] ].each do |rule, text| %>
+        <li class="flex items-center gap-2 text-gray-500" data-signup-form-target="rule" data-rule="<%= rule %>"><span data-mark aria-hidden="true">○</span><%= text %></li>
+      <% end %>
+    </ul>
     <div class="grid gap-4 sm:grid-cols-2">
       <div>
         <%= form.label :experience_level, "Riding experience", class: "label" %>
@@ -37,7 +52,8 @@
     </div>
 
     <label class="flex items-start gap-3 rounded-lg bg-gray-50 p-3 text-sm text-gray-700">
-      <%= form.check_box :consent, class: "mt-0.5 rounded border-gray-300 text-brand-600" %>
+      <%= form.check_box :consent, class: "mt-0.5 rounded border-gray-300 text-brand-600",
+                         data: { signup_form_target: "consent", action: "change->signup-form#check" } %>
       <span>
         I agree that ThumpNation stores my name, email and riding preferences to manage my membership and ride requests.
         I have read the <%= link_to "rider and organizer responsibilities", responsibilities_path, class: "underline", target: "_blank" %>.
@@ -46,6 +62,7 @@
 
     <p class="text-sm text-gray-600"><%= t("medical.signup_note") %></p>
     <%= render "shared/captcha" %>
-    <%= form.button "Create membership", class: "btn-primary w-full" %>
+    <%= form.button "Create membership", class: "btn-primary w-full", data: { signup_form_target: "submit" } %>
+    <p class="text-center text-sm text-gray-500" data-signup-form-target="hint" aria-live="polite"></p>
   <% end %>
 </div>

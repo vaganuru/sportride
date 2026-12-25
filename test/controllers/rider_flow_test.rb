@@ -11,8 +11,8 @@ class RiderFlowTest < ActionDispatch::IntegrationTest
   test "visitor can become a member" do
     assert_difference "User.count", 1 do
       post registration_path, params: { user: {
-        name: "Jo New", email_address: "jo@example.test", password: "password123",
-        password_confirmation: "password123", experience_level: "beginner", consent: "1"
+        name: "Jo New", email_address: "jo@example.test", password: "Ride2027!go",
+        password_confirmation: "Ride2027!go", experience_level: "beginner", consent: "1"
       } }
     end
     assert_redirected_to root_url
@@ -21,8 +21,8 @@ class RiderFlowTest < ActionDispatch::IntegrationTest
   test "registration without consent is rejected" do
     assert_no_difference "User.count" do
       post registration_path, params: { user: {
-        name: "Jo New", email_address: "jo@example.test", password: "password123",
-        password_confirmation: "password123", experience_level: "beginner", consent: "0"
+        name: "Jo New", email_address: "jo@example.test", password: "Ride2027!go",
+        password_confirmation: "Ride2027!go", experience_level: "beginner", consent: "0"
       } }
     end
     assert_response :unprocessable_entity

@@ -41,7 +41,11 @@ class User < ApplicationRecord
   validates :name, presence: true, length: { maximum: 80 }
   validates :email_address, presence: true, uniqueness: true,
                             format: { with: URI::MailTo::EMAIL_REGEXP }
-  validates :password, length: { minimum: 8 }, allow_nil: true
+  validates :password, length: { minimum: 8, maximum: 72 }, allow_nil: true
+  # New sign-ups choose a strong password: letters, numbers and a special character
+  # (the same rules the sign-up form checks while you type).
+  attr_accessor :check_password_strength
+  validate :password_strength, if: -> { check_password_strength && password.present? }
   validates :experience_level, inclusion: { in: EXPERIENCE_LEVELS }
   validates :preferred_bike_type, inclusion: { in: BIKE_TYPES }, allow_blank: true
   # "My bike isn't in the list": save the bike as typed instead of rejecting an unknown make.
@@ -102,6 +106,16 @@ class User < ApplicationRecord
     !email_verified? && self.class.email_verification_required?
   end
 
+  def self.password_problems(password)
+    text = password.to_s
+    problems = []
+    problems << "be at least 8 characters" if text.length < 8
+    problems << "include a letter" unless text.match?(/[[:alpha:]]/)
+    problems << "include a number" unless text.match?(/\d/)
+    problems << "include a special character, like ! @ # $" unless text.match?(/[^[:alnum:]\s]/)
+    problems
+  end
+
   def suspended?
     suspended_at.present?
   end
@@ -119,6 +133,11 @@ class User < ApplicationRecord
   end
 
   private
+    def password_strength
+      problems = self.class.password_problems(password)
+      errors.add(:password, "must #{problems.to_sentence}") if problems.any?
+    end
+
 
     # "What do you ride?": "RE 350" is saved as "Royal Enfield 350".
     def tidy_bike_model
