@@ -27,6 +27,9 @@ class ScheduledTasksController < ApplicationController
     invites = 0
     RideRequest.due_for_review_invite.includes(:user, :ride).find_each { |r| invites += 1 if r.send_review_invite! }
 
-    render plain: "ok: released #{released}, reminders #{reminders}, story invites #{invites}\n"
+    crews = 0
+    GroupEnquiry.due_for_answer_reminder.find_each { |enquiry| enquiry.send_answer_reminders!; crews += 1 }
+
+    render plain: "ok: released #{released}, reminders #{reminders}, story invites #{invites}, crew date reminders #{crews}\n"
   end
 end

@@ -57,6 +57,35 @@ module Notifier
             text: message.body.truncate(140)
   end
 
+  def crew_date_chosen(rider, enquiry, by)
+    deliver rider, :crew_date_chosen, url: routes.crew_path(enquiry.crew_token, anchor: "dates"),
+            name: by.first_name, date: I18n.l(enquiry.preferred_date)
+  end
+
+  def crew_date_nudge(rider, enquiry, dates)
+    deliver rider, :crew_date_nudge, url: routes.crew_path(enquiry.crew_token, anchor: "dates"),
+            name: enquiry.user&.first_name.to_s, dates: dates.map { |d| I18n.l(d) }.join(", ")
+  end
+
+  # Someone changed their answer for the chosen date. If a plan is already accepted, the price may change.
+  def crew_rider_changed(lead, member, option, answer)
+    enquiry = option.group_enquiry
+    I18n.with_locale(lead.locale.presence || I18n.default_locale) do
+      deliver lead, :crew_rider_changed, url: routes.crew_path(enquiry.crew_token, anchor: "dates"),
+              name: member.user.name, date: I18n.l(option.starts_on), answer: I18n.t("crew.answers.#{answer}_long"),
+              riders: option.tally["yes"], extra: enquiry.accepted_at ? I18n.t("crew.answers.tell_team") : ""
+    end
+  end
+
+  def crew_lead_handed(new_lead, enquiry, by)
+    deliver new_lead, :crew_lead_handed, url: routes.crew_path(enquiry.crew_token), name: by.first_name
+  end
+
+  def crew_answer_reminder(rider, enquiry)
+    deliver rider, :crew_answer_reminder, url: routes.crew_path(enquiry.crew_token, anchor: "dates"),
+            name: enquiry.user&.first_name.to_s, date: I18n.l(enquiry.answer_by)
+  end
+
   def crew_joined(lead, member)
     enquiry = member.group_enquiry
     deliver lead, :crew_joined, url: routes.crew_path(enquiry.crew_token),

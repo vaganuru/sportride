@@ -1,4 +1,5 @@
 class GroupEnquiry < ApplicationRecord
+  include CrewDatePoll
   STATUSES = %w[new contacted closed].freeze
   RIDING_STYLES = %w[relaxed mixed offroad].freeze
   STAYS = %w[camp homestay hotel mixed].freeze

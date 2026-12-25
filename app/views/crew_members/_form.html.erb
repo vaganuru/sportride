@@ -42,6 +42,17 @@
     </div>
   </fieldset>
 
+  <% if member.new_record? && (chosen = member.group_enquiry.chosen_option) %>
+    <fieldset class="rounded-lg bg-saffron-light p-4">
+      <legend class="sr-only"><%= t("crew.answers.join_date", date: l(chosen.starts_on)) %></legend>
+      <p class="font-semibold"><%= t("crew.answers.join_date", date: l(chosen.starts_on)) %></p>
+      <label class="mt-2 flex items-center gap-2 text-sm" for="crew_member_confirms_date">
+        <%= form.check_box :confirms_date, required: true, class: "rounded border-gray-300 text-brand-600" %>
+        <span id="crew_member_confirms_date_label"><%= t("crew.answers.join_confirm", date: l(chosen.starts_on)) %></span>
+      </label>
+    </fieldset>
+  <% end %>
+
   <div class="flex flex-wrap gap-3">
     <%= form.button submit_label, class: "btn-primary" %>
     <%= link_to t("crew.back"), crew_path(member.group_enquiry.crew_token), class: "btn-secondary" %>

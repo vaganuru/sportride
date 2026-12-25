@@ -96,6 +96,9 @@ Rails.application.routes.draw do
     resource :request, controller: "group_enquiries", only: %i[edit update]
     resource :membership, controller: "crew_members", only: %i[new create edit update destroy]
     delete "members/:id", to: "crew_members#remove", as: :member
+    post "members/:id/nudge", to: "crew_members#nudge", as: :nudge_member
+    post "lead", to: "crew_members#make_lead", as: :make_lead
+    patch "answer_by", to: "crew_dates#deadline", as: :answer_by
     resources :dates, controller: "crew_dates", only: %i[create destroy] do
       member do
         post :vote

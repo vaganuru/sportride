@@ -16,6 +16,8 @@ class CrewMembersController < ApplicationController
 
     @member = @enquiry.crew_members.build(member_params.merge(user: Current.user, role: "member", answering: true))
     if @member.save
+      # Joining after the date is chosen means saying "I can make it" for that date.
+      @enquiry.chosen_option&.crew_date_votes&.create!(crew_member: @member, answer: "yes")
       redirect_to crew_path(@enquiry.crew_token), notice: t("crew.joined")
     else
       render :new, status: :unprocessable_entity
@@ -44,11 +46,47 @@ class CrewMembersController < ApplicationController
     end
   end
 
+  # The lead reminds someone who hasn't answered the dates (once every 12 hours).
+  def nudge
+    return unless lead_or_organizer!
+
+    member = @enquiry.crew_members.find(params[:id])
+    dates = @enquiry.missing_answers[member]
+    if dates.blank?
+      redirect_to crew_path(@enquiry.crew_token, anchor: "dates"), status: :see_other
+    elsif member.nudged_at && member.nudged_at > CrewDatePoll::NUDGE_EVERY.ago
+      redirect_to crew_path(@enquiry.crew_token, anchor: "dates"), status: :see_other,
+                  alert: t("crew.answers.nudged", time: helpers.time_ago_in_words(member.nudged_at))
+    else
+      Notifier.crew_date_nudge(member.user, @enquiry, dates)
+      member.update_columns(nudged_at: Time.current)
+      redirect_to crew_path(@enquiry.crew_token, anchor: "dates"), status: :see_other,
+                  notice: t("crew.answers.nudge_sent", name: member.user.first_name)
+    end
+  end
+
+  # The lead hands the crew to another member, optionally choosing a date at the same time
+  # (the date the old lead can't make).
+  def make_lead
+    return unless lead_or_organizer!
+
+    member = @enquiry.crew_members.find(params[:member_id])
+    return redirect_to(crew_path(@enquiry.crew_token), status: :see_other) if member.lead?
+
+    option = @enquiry.crew_date_options.find_by(id: params[:choose])
+    if option && option.tally["yes"] < CrewDatePoll::MIN_RIDERS
+      return redirect_to(crew_path(@enquiry.crew_token, anchor: "dates"), status: :see_other,
+                         alert: t("crew.answers.too_few", date: l(option.starts_on)))
+    end
+    by = Current.user
+    @enquiry.choose_date!(option, by: by) if option
+    @enquiry.hand_over_lead!(member, by: by)
+    redirect_to crew_path(@enquiry.crew_token), status: :see_other, notice: t("crew.answers.lead_handed", name: member.user.name)
+  end
+
   # The crew lead (or an organizer) removes someone.
   def remove
-    unless @enquiry.lead?(Current.user) || Current.user.organizer?
-      return redirect_to(crew_path(@enquiry.crew_token), alert: t("crew.not_allowed"))
-    end
+    return unless lead_or_organizer!
 
     member = @enquiry.crew_members.find(params[:id])
     if member.lead?
@@ -60,6 +98,13 @@ class CrewMembersController < ApplicationController
   end
 
   private
+    def lead_or_organizer!
+      return true if @enquiry.lead?(Current.user) || Current.user.organizer?
+
+      redirect_to crew_path(@enquiry.crew_token), alert: t("crew.not_allowed"), status: :see_other
+      false
+    end
+
     def set_enquiry
       @enquiry = GroupEnquiry.find_by!(crew_token: params[:token])
     end
@@ -69,6 +114,6 @@ class CrewMembersController < ApplicationController
     end
 
     def member_params
-      params.expect(crew_member: %i[bike_model bike_not_listed experience pillion needs_rental emergency_name emergency_phone blood_group])
+      params.expect(crew_member: %i[bike_model bike_not_listed experience pillion needs_rental emergency_name emergency_phone blood_group confirms_date])
     end
 end

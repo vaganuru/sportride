@@ -1,4 +1,5 @@
-# A date the crew lead puts to a vote ("Which start date works?").
+# A date the crew lead puts to the crew ("Which start date works?"). Every rider answers
+# yes, maybe or no; the lead chooses.
 class CrewDateOption < ApplicationRecord
   MAX_PER_CREW = 4
 
@@ -11,8 +12,22 @@ class CrewDateOption < ApplicationRecord
 
   scope :in_order, -> { order(:starts_on) }
 
+  def answer_for(member)
+    member && crew_date_votes.find { |vote| vote.crew_member_id == member.id }&.answer
+  end
+
   def voted_by?(member)
-    member && crew_date_votes.any? { |vote| vote.crew_member_id == member.id }
+    answer_for(member).present?
+  end
+
+  # { "yes" => 3, "maybe" => 1, "no" => 0 }
+  def tally
+    counts = crew_date_votes.map(&:answer).tally
+    CrewDateVote::ANSWERS.index_with { |answer| counts[answer].to_i }
+  end
+
+  def members_answering(answer)
+    crew_date_votes.select { |vote| vote.answer == answer }.map(&:crew_member)
   end
 
   private

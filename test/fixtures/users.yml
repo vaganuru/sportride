@@ -39,3 +39,13 @@ sam:
   emergency_contact_phone: "+919811100000"
   emergency_contact_relation: Sister
   medical_consent_at: <%= 1.week.ago.to_fs(:db) %>
+
+kiran:
+  name: Kiran Rider
+  email_address: kiran@example.test
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  role: rider
+  experience_level: intermediate
+  consented_at: <%= 1.week.ago.to_fs(:db) %>
+  email_verified_at: <%= 1.week.ago.to_fs(:db) %>
+  phone: "+919812345678"

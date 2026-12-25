@@ -130,50 +130,7 @@
     </section>
   <% end %>
 
-  <section id="dates" class="card scroll-mt-6" aria-labelledby="crew-dates">
-    <h2 id="crew-dates" class="text-xl font-bold"><%= t("crew.poll.heading") %></h2>
-    <p class="mt-1 text-sm text-gray-600"><%= @lead ? t("crew.poll.lead_hint") : t("crew.poll.member_hint") %></p>
-    <% if @dates.any? %>
-      <ul class="mt-3 divide-y divide-gray-100">
-        <% @dates.each do |option| %>
-          <% chosen = @enquiry.preferred_date == option.starts_on %>
-          <li class="flex flex-wrap items-center justify-between gap-3 py-2">
-            <div>
-              <p class="font-semibold"><%= l(option.starts_on) %> <span class="font-normal text-gray-500">· <%= l(option.starts_on, format: "%A") %></span>
-                <% if chosen %><span class="badge ml-1 bg-green-100 text-green-800"><%= t("crew.poll.chosen_badge") %></span><% end %></p>
-              <p class="text-sm text-gray-600">
-                <%= t("crew.poll.votes", n: option.crew_date_votes.size) %><% if option.crew_date_votes.any? %>: <%= option.crew_date_votes.map { |v| v.crew_member.user.first_name }.join(", ") %><% end %>
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <% if @me %>
-                <%= button_to option.voted_by?(@me) ? t("crew.poll.unvote") : t("crew.poll.vote"), vote_crew_date_path(@enquiry.crew_token, option),
-                      class: option.voted_by?(@me) ? "btn-secondary !py-1 text-sm" : "btn-primary !py-1 text-sm" %>
-              <% end %>
-              <% if @lead && !chosen %>
-                <%= button_to t("crew.poll.choose"), choose_crew_date_path(@enquiry.crew_token, option), class: "btn-secondary !py-1 text-sm" %>
-              <% end %>
-              <% if @lead %>
-                <%= button_to t("crew.remove"), crew_date_path(@enquiry.crew_token, option), method: :delete,
-                      class: "text-sm font-semibold text-red-700 hover:underline" %>
-              <% end %>
-            </div>
-          </li>
-        <% end %>
-      </ul>
-    <% else %>
-      <p class="mt-3 text-sm text-gray-500"><%= t("crew.poll.empty") %></p>
-    <% end %>
-    <% if @lead && @dates.size < CrewDateOption::MAX_PER_CREW %>
-      <%= form_with model: CrewDateOption.new, url: crew_dates_path(@enquiry.crew_token), class: "mt-3 flex flex-wrap items-end gap-2" do |form| %>
-        <div>
-          <%= form.label :starts_on, t("crew.poll.add_label"), class: "label" %>
-          <%= form.date_field :starts_on, min: Date.current, max: 2.years.from_now.to_date, required: true, class: "input !mt-0", data: datepicker_data %>
-        </div>
-        <%= form.button t("crew.poll.add"), class: "btn-secondary" %>
-      <% end %>
-    <% end %>
-  </section>
+  <%= render "crews/dates", enquiry: @enquiry, dates: @dates, me: @me, lead: @lead, lead_name: lead_name %>
 
   <% if @me && @enquiry.open_for_joining? %>
     <section class="card" aria-labelledby="crew-invite" data-controller="copy" data-copy-done-value="<%= t('crew.copied') %>">
@@ -208,6 +165,7 @@
               <%= @me || @private_details ? member.user.name : member.user.first_name %>
               <% if member.lead? %><span class="badge ml-1 bg-ink text-white"><%= t("crew.lead") %></span><% end %>
               <% if member == @me %><span class="ml-1 text-xs text-gray-500"><%= t("crew.you") %></span><% end %>
+              <% if @enquiry.not_riding?(member) %><span class="badge ml-1 bg-gray-200 text-gray-700"><%= t("crew.answers.not_riding_badge") %></span><% end %>
             </p>
             <% if member.details_given? %>
               <p class="text-sm text-gray-700">
@@ -224,9 +182,14 @@
             <% end %>
           </div>
           <% if (@enquiry.lead?(Current.user) || Current.user&.organizer?) && !member.lead? %>
-            <%= button_to t("crew.remove"), crew_member_path(@enquiry.crew_token, member), method: :delete,
-                  class: "text-sm font-semibold text-red-700 hover:underline",
-                  form: { data: { turbo_confirm: t("crew.remove_confirm", name: member.user.name) } } %>
+            <div class="flex flex-col items-end gap-1">
+              <%= button_to t("crew.answers.make_lead"), crew_make_lead_path(@enquiry.crew_token), params: { member_id: member.id },
+                    class: "text-sm font-semibold text-ink underline hover:no-underline",
+                    form: { data: { turbo_confirm: t("crew.answers.make_lead_confirm", name: member.user.name) } } %>
+              <%= button_to t("crew.remove"), crew_member_path(@enquiry.crew_token, member), method: :delete,
+                    class: "text-sm font-semibold text-red-700 hover:underline",
+                    form: { data: { turbo_confirm: t("crew.remove_confirm", name: member.user.name) } } %>
+            </div>
           <% end %>
         </li>
       <% end %>

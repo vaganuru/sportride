@@ -9,11 +9,15 @@ class CrewMember < ApplicationRecord
 
   # Set by the form when the rider answers the joining questions.
   attribute :answering, :boolean, default: false
+  # Joining after the lead chose a date: "I can make it on 31 Dec" must be ticked.
+  attribute :confirms_date, :boolean, default: false
 
   normalizes :emergency_phone, with: ->(phone) { PhoneNumber.normalize(phone) }
   normalizes :emergency_name, with: ->(name) { name.squish.presence }
 
   validates :role, inclusion: { in: ROLES }
+  validates :confirms_date, acceptance: { accept: true }, on: :create,
+                            if: -> { answering? && group_enquiry&.chosen_option.present? }
   validates :user_id, uniqueness: { scope: :group_enquiry_id }
 
   with_options if: :answering? do

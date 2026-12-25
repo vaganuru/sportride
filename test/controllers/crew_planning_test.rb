@@ -20,12 +20,13 @@ class CrewPlanningTest < ActionDispatch::IntegrationTest
     sign_in_as users(:sam)
     post crew_dates_path(@crew.crew_token), params: { crew_date_option: { starts_on: Date.current + 4.months } }
     assert_equal 1, @crew.crew_date_options.count # only the lead adds dates
-    post vote_crew_date_path(@crew.crew_token, option)
+    post vote_crew_date_path(@crew.crew_token, option), params: { answer: "yes" }
     assert_equal [ @sam ], option.reload.voters.to_a
     get crew_path(@crew.crew_token)
-    assert_match "Can make it: 1", response.body
+    assert_match "1 yes · 0 maybe · 0 no", response.body
 
     sign_in_as users(:alex)
+    post vote_crew_date_path(@crew.crew_token, option), params: { answer: "yes" }
     post choose_crew_date_path(@crew.crew_token, option)
     assert_equal Date.current + 3.months, @crew.reload.preferred_date
   end
