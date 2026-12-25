@@ -11,7 +11,7 @@
     </div>
     <div>
       <%= form.label :city, "Town or city", class: "label" %>
-      <%= form.text_field :city, required: true, maxlength: 80, class: "input" %>
+      <%= town_field form, :city, required: true, maxlength: 80, class: "input" %>
     </div>
     <div>
       <%= form.label :state, "State", class: "label" %>

@@ -45,7 +45,7 @@ export function exactTown(value, list = load()) {
 
 export default class extends Controller {
   static targets = ["input", "list"]
-  static values = { invalid: String }
+  static values = { invalid: String, strict: Boolean, lat: String, lng: String }
 
   connect() {
     this.active = -1
@@ -56,6 +56,7 @@ export default class extends Controller {
   // "HY" is not a town: the box stays invalid until a town is chosen, so the search can't run
   // on a half-typed name. The shared form checks show the message under the box.
   check() {
+    if (!this.strictValue) return
     const value = this.inputTarget.value.trim()
     this.inputTarget.setCustomValidity(value && !exactTown(value) ? this.invalidValue : "")
   }
@@ -115,6 +116,12 @@ export default class extends Controller {
     const town = this.results[index]?.town
     if (!town) return
     this.inputTarget.value = town.name
+    // Picked from the list: we know where it is, so other lookups (OpenStreetMap) can skip it.
+    this.inputTarget.dataset.picked = town.name
+    if (town.lat !== undefined) {
+      if (this.latValue) document.getElementById(this.latValue).value = town.lat
+      if (this.lngValue) document.getElementById(this.lngValue).value = town.lng
+    }
     this.check()
     this.inputTarget.dispatchEvent(new Event("input", { bubbles: true }))
     this.results = []

@@ -91,9 +91,9 @@
            data-place-search-not-found-value="<%= t('crew.form.city_not_found') %>"
            data-place-search-found-value="<%= t('crew.form.city_found', place: '%{place}') %>">
         <%= form.label :start_city, t("crew.form.start_city"), class: "label" %>
-        <%= form.text_field :start_city, required: true, maxlength: 80, autocomplete: "address-level2",
-              placeholder: t("crew.form.start_city_placeholder"), class: "input",
-              data: { place_search_target: "query", action: "change->place-search#find" } %>
+        <%= town_field form, :start_city, lat: form.field_id(:start_lat), lng: form.field_id(:start_lng),
+              required: true, maxlength: 80, placeholder: t("crew.form.start_city_placeholder"), class: "input",
+              input_data: { place_search_target: "query", action: "change->place-search#find" } %>
         <%= form.hidden_field :start_lat, data: { place_search_target: "lat" } %>
         <%= form.hidden_field :start_lng, data: { place_search_target: "lng" } %>
         <p class="mt-1 min-h-4 text-xs text-gray-500" data-place-search-target="status" aria-live="polite"></p>

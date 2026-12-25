@@ -10,6 +10,7 @@ export default class extends Controller {
 
   async find() {
     const q = this.queryTarget.value.trim()
+    if (q && this.queryTarget.dataset.picked === q && this.latTarget.value) return this.say("")
     this.latTarget.value = ""
     this.lngTarget.value = ""
     if (!q) return this.say("")

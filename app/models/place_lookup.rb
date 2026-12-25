@@ -39,8 +39,13 @@ module PlaceLookup
                  Ride.where(region: "india").where.not(destination_lat: nil).distinct.pluck(:destination).map { |town| [ town, "" ] }
     extra = (partner_towns + ride_towns).reject { |city, _| city.blank? || listed.include?(city.downcase) }
                                         .uniq { |city, _| city.downcase }
-                                        .map { |city, state| { name: city, state: state.to_s, aliases: [] } }
-    towns.map { |town| town.slice(:name, :state, :aliases) } + extra
+                                        .map { |city, state| { name: city, state: state.to_s, aliases: [] }.merge(point_of(city)) }
+    towns.map { |town| town.slice(:name, :state, :aliases, :lat, :lng) } + extra
+  end
+
+  def point_of(name)
+    lat, lng = from_partners(name) || from_rides(name)
+    lat ? { lat: lat.round(5), lng: lng.round(5) } : {}
   end
 
   # Start and finish towns of our own rides already have map points.
