@@ -39,12 +39,12 @@ class CrewMessage < ApplicationRecord
       end
     end
 
-    # Organiser wrote → the lead and every crew member hear about it.
+    # Organiser wrote → the crew lead hears about it (the conversation is the lead's only).
     # A rider wrote → every organiser hears about it, with a pop-up in the admin console.
     def tell_the_other_side
       if from_team?
-        riders = [ group_enquiry.user, *group_enquiry.crew_members.includes(:user).map(&:user) ].compact.uniq
-        riders.reject { |rider| rider == user }.each { |rider| Notifier.crew_team_reply(rider, self) }
+        lead = group_enquiry.user
+        Notifier.crew_team_reply(lead, self) if lead && lead != user
       else
         User.where(role: "organizer").find_each { |organizer| Notifier.crew_team_message(organizer, self) }
         broadcast_append_to :admin_requests, target: "admin-toasts",

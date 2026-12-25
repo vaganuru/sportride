@@ -71,6 +71,29 @@ class CrewRequestStepsTest < ActionDispatch::IntegrationTest
     assert_equal %w[team team], @crew.crew_messages.pluck(:channel)
   end
 
+  test "only the crew lead talks to the team; members are pointed to the lead" do
+    @crew.crew_members.create!(user: users(:sam), bike_model: "KTM 390 Duke", experience: "advanced",
+                               emergency_name: "Priya", emergency_phone: "+919000011111", blood_group: "O+", answering: true)
+    @crew.crew_messages.create!(user: users(:alex), channel: "team", body: "Private question about price")
+
+    sign_in_as users(:sam)
+    get crew_path(@crew.crew_token)
+    assert_response :success
+    assert_select "#team", 0
+    assert_select "form#team-message-form", 0
+    assert_no_match "Private question about price", response.body
+    assert_match "Alex Rider", response.body # "ask your crew lead"
+    assert_no_difference("CrewMessage.count") do
+      post crew_messages_path(@crew.crew_token), params: { crew_message: { channel: "team", body: "Sneaky" } }
+    end
+
+    sign_in_as users(:organizer)
+    assert_difference("Notification.where(kind: 'crew_team_reply').count", 1) do # the lead only, not Sam
+      post crew_messages_path(@crew.crew_token), params: { crew_message: { channel: "team", body: "Price is final." } }
+    end
+    refute users(:sam).notifications.exists?(kind: "crew_team_reply")
+  end
+
   test "the crew's own chat stays separate from the team conversation" do
     sign_in_as users(:alex)
     assert_no_difference("Notification.count") do

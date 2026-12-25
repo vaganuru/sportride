@@ -20,11 +20,13 @@ it:
       changed_note: 'Ho modificato la richiesta:'
     team:
       heading: Parla con il team ThumpNation
-      hint: Domande sul piano, sul prezzo o altro? Chiedi qui. Tutto il gruppo vede questa conversazione e il team risponde qui.
+      hint: "Domande sul piano o sul prezzo? Chiedi qui. Solo tu, come capogruppo, e il team ThumpNation vedete questa conversazione. Condividi le decisioni con la crew nella chat della crew."
       empty: Ancora nessun messaggio. Chiedi al team qualsiasi cosa sul vostro giro.
       label: Messaggio al team ThumpNation
       placeholder: es. Possiamo aggiungere un giorno di riposo a Kaza?
       send: Invia al team
+      ask_lead: "Domande per il team ThumpNation? Chiedi a %{name}, il tuo capogruppo, qui nella chat della crew."
+      lead_only: "Solo il capogruppo può scrivere al team ThumpNation. Chiedi al tuo capogruppo nella chat della crew."
   notifications:
     kinds:
       crew_team_message:

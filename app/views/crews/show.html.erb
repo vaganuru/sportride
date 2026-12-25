@@ -234,7 +234,8 @@
   </section>
 
 
-  <% if @insider %>
+  <% if @insider && @lead %>
+    <%# Only the crew lead and organisers talk to the team, so the team has one person to deal with. %>
     <section id="team" class="card scroll-mt-6 ring-1 ring-ink/20" aria-labelledby="crew-team">
       <h2 id="crew-team" class="text-xl font-bold"><%= t("crew.team.heading") %></h2>
       <p class="mt-1 text-sm text-gray-600"><%= t("crew.team.hint") %></p>
@@ -245,9 +246,14 @@
       </ul>
       <%= render "crew_messages/form", enquiry: @enquiry, channel: "team" %>
     </section>
+  <% end %>
 
+  <% if @insider %>
     <section id="discussion" class="card scroll-mt-6" aria-labelledby="crew-discussion">
       <h2 id="crew-discussion" class="text-xl font-bold"><%= t("crew.discussion.heading") %></h2>
+      <% unless @lead %>
+        <p class="mt-1 text-sm text-gray-600"><%= t("crew.team.ask_lead", name: @enquiry.name) %></p>
+      <% end %>
       <p class="mt-1 text-sm text-gray-600"><%= t("crew.discussion.hint") %></p>
       <%= turbo_stream_from @enquiry, :messages %>
       <ul id="crew-messages" class="mt-3 divide-y divide-gray-100">

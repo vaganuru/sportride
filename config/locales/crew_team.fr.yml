@@ -20,11 +20,13 @@ fr:
       changed_note: 'J''ai modifié la demande :'
     team:
       heading: Parler à l'équipe ThumpNation
-      hint: Une question sur le plan, le prix ou autre chose ? Posez-la ici. Toute l'équipe voit cette conversation, et l'équipe ThumpNation répond ici.
+      hint: "Des questions sur le plan ou le prix ? Posez-les ici. Seuls vous, en tant que chef d'équipe, et l'équipe ThumpNation voyez cette conversation. Partagez les décisions avec votre groupe dans le chat du groupe."
       empty: Pas encore de message. Posez à l'équipe toutes vos questions sur la sortie.
       label: Message à l'équipe ThumpNation
       placeholder: ex. Peut-on ajouter un jour de repos à Kaza ?
       send: Envoyer à l'équipe
+      ask_lead: "Des questions pour l'équipe ThumpNation ? Posez-les à %{name}, votre chef d'équipe, ici dans le chat du groupe."
+      lead_only: "Seul le chef d'équipe peut écrire à l'équipe ThumpNation. Demandez-lui dans le chat du groupe."
   notifications:
     kinds:
       crew_team_message:
