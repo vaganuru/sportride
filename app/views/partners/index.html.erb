@@ -11,30 +11,39 @@
   <%= form_with url: partners_path, method: :get, class: "card mt-6 grid gap-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end",
                 data: { turbo_action: "advance" } do |form| %>
     <%= form.hidden_field :kind, value: @kind if @kind %>
-    <div class="relative" data-controller="city-picker">
+    <div class="relative" data-controller="city-picker" data-city-picker-invalid-value="<%= t('services.route.pick_from_list') %>">
       <%= form.label :from, t("services.route.from"), class: "label is-required" %>
       <%= form.text_field :from, value: @from, required: true, maxlength: 80, autocomplete: "off",
-            placeholder: t("services.route.from_example"), class: "input",
+            placeholder: t("services.route.from_example"), class: "input#{' ring-2 ring-red-400' if @missing&.include?(@from) && @from.present?}",
             role: "combobox", aria: { autocomplete: "list", expanded: "false", controls: "from-suggestions" },
             data: { city_picker_target: "input", action: "input->city-picker#search focus->city-picker#search keydown->city-picker#key blur->city-picker#later" } %>
+      <% if @missing&.include?(@from) && @from.present? %>
+        <p id="from-server-check" class="field-check mt-1 text-sm font-medium text-red-600"><%= t("services.route.pick_from_list") %></p>
+      <% end %>
       <ul id="from-suggestions" role="listbox" hidden data-city-picker-target="list"
           class="absolute left-0 right-0 z-30 mt-1 max-h-72 overflow-auto rounded-lg border border-gray-200 bg-white py-1 text-sm shadow-lg"></ul>
     </div>
-    <div class="relative" data-controller="city-picker">
+    <div class="relative" data-controller="city-picker" data-city-picker-invalid-value="<%= t('services.route.pick_from_list') %>">
       <%= form.label :via, t("services.route.via"), class: "label" %>
       <%= form.text_field :via, value: @via, maxlength: 80, autocomplete: "off",
-            placeholder: t("services.route.via_example"), class: "input",
+            placeholder: t("services.route.via_example"), class: "input#{' ring-2 ring-red-400' if @missing&.include?(@via) && @via.present?}",
             role: "combobox", aria: { autocomplete: "list", expanded: "false", controls: "via-suggestions" },
             data: { city_picker_target: "input", action: "input->city-picker#search focus->city-picker#search keydown->city-picker#key blur->city-picker#later" } %>
+      <% if @missing&.include?(@via) && @via.present? %>
+        <p id="via-server-check" class="field-check mt-1 text-sm font-medium text-red-600"><%= t("services.route.pick_from_list") %></p>
+      <% end %>
       <ul id="via-suggestions" role="listbox" hidden data-city-picker-target="list"
           class="absolute left-0 right-0 z-30 mt-1 max-h-72 overflow-auto rounded-lg border border-gray-200 bg-white py-1 text-sm shadow-lg"></ul>
     </div>
-    <div class="relative" data-controller="city-picker">
+    <div class="relative" data-controller="city-picker" data-city-picker-invalid-value="<%= t('services.route.pick_from_list') %>">
       <%= form.label :to, t("services.route.to"), class: "label is-required" %>
       <%= form.text_field :to, value: @to, required: true, maxlength: 80, autocomplete: "off",
-            placeholder: t("services.route.to_example"), class: "input",
+            placeholder: t("services.route.to_example"), class: "input#{' ring-2 ring-red-400' if @missing&.include?(@to) && @to.present?}",
             role: "combobox", aria: { autocomplete: "list", expanded: "false", controls: "to-suggestions" },
             data: { city_picker_target: "input", action: "input->city-picker#search focus->city-picker#search keydown->city-picker#key blur->city-picker#later" } %>
+      <% if @missing&.include?(@to) && @to.present? %>
+        <p id="to-server-check" class="field-check mt-1 text-sm font-medium text-red-600"><%= t("services.route.pick_from_list") %></p>
+      <% end %>
       <ul id="to-suggestions" role="listbox" hidden data-city-picker-target="list"
           class="absolute left-0 right-0 z-30 mt-1 max-h-72 overflow-auto rounded-lg border border-gray-200 bg-white py-1 text-sm shadow-lg"></ul>
     </div>

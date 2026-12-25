@@ -36,16 +36,33 @@ export function match(query, list = load(), limit = 8) {
   return scored.sort((a, b) => a.score - b.score || a.town.name.localeCompare(b.town.name)).slice(0, limit)
 }
 
+// The typed text is a town only if it is exactly a name (or old name) from the list.
+export function exactTown(value, list = load()) {
+  const v = value.trim().toLowerCase()
+  if (!v) return null
+  return list.find((town) => [ town.name, ...town.aliases ].some((name) => name.toLowerCase() === v)) || null
+}
+
 export default class extends Controller {
   static targets = ["input", "list"]
+  static values = { invalid: String }
 
   connect() {
     this.active = -1
     this.results = []
+    this.check()
+  }
+
+  // "HY" is not a town: the box stays invalid until a town is chosen, so the search can't run
+  // on a half-typed name. The shared form checks show the message under the box.
+  check() {
+    const value = this.inputTarget.value.trim()
+    this.inputTarget.setCustomValidity(value && !exactTown(value) ? this.invalidValue : "")
   }
 
   search() {
     clearTimeout(this.closing)
+    this.check()
     this.results = match(this.inputTarget.value)
     this.active = this.results.length ? 0 : -1
     this.render()
@@ -98,6 +115,7 @@ export default class extends Controller {
     const town = this.results[index]?.town
     if (!town) return
     this.inputTarget.value = town.name
+    this.check()
     this.inputTarget.dispatchEvent(new Event("input", { bubbles: true }))
     this.results = []
     this.close()

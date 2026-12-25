@@ -1,10 +1,8 @@
-require "net/http"
-
-# Turns a town a rider typed ("Manali", "Bangalore") into [lat, lng].
-# Order: our list of riding towns (config/indian_places.yml), partner and ride towns
-# (no network), then OpenStreetMap, cached for a month.
+# Turns a town a rider picked ("Manali", "Bangalore") into [lat, lng].
+# Only towns we know are accepted: our list of riding towns (config/indian_places.yml) and the
+# towns of our partners and rides. No guessing: "HY" or a typo is not a town, so the rider is
+# asked to choose one from the list instead of getting results for some random place.
 module PlaceLookup
-  NOMINATIM = "https://nominatim.openstreetmap.org/search".freeze
 
   module_function
 
@@ -12,7 +10,7 @@ module PlaceLookup
     name = name.to_s.squish
     return if name.blank?
 
-    known(name)&.values_at(:lat, :lng) || from_partners(name) || from_rides(name) || from_osm(name)
+    known(name)&.values_at(:lat, :lng) || from_partners(name) || from_rides(name)
   end
 
   # Known towns, each { name:, state:, aliases:, lat:, lng: }.
@@ -33,12 +31,15 @@ module PlaceLookup
     known(name)&.dig(:name) || name.to_s.squish
   end
 
-  # Suggestions for the From / Via / To boxes: the list plus partner towns that aren't on it.
+  # Every town the From / Via / To boxes accept: the list plus partner and ride towns not on it.
   def suggestions
     listed = towns.flat_map { |town| [ town[:name], *town[:aliases] ] }.map(&:downcase).to_set
-    extra = Partner.approved.where(region: "india").where.not(lat: nil).distinct.pluck(:city, :state)
-                   .reject { |city, _| city.blank? || listed.include?(city.downcase) }
-                   .map { |city, state| { name: city, state: state.to_s, aliases: [] } }
+    partner_towns = Partner.approved.where(region: "india").where.not(lat: nil).distinct.pluck(:city, :state)
+    ride_towns = Ride.where(region: "india").where.not(origin_lat: nil).distinct.pluck(:origin).map { |town| [ town, "" ] } +
+                 Ride.where(region: "india").where.not(destination_lat: nil).distinct.pluck(:destination).map { |town| [ town, "" ] }
+    extra = (partner_towns + ride_towns).reject { |city, _| city.blank? || listed.include?(city.downcase) }
+                                        .uniq { |city, _| city.downcase }
+                                        .map { |city, state| { name: city, state: state.to_s, aliases: [] } }
     towns.map { |town| town.slice(:name, :state, :aliases) } + extra
   end
 
@@ -53,22 +54,5 @@ module PlaceLookup
     lat, lng = Partner.where("LOWER(city) = ?", name.downcase).where.not(lat: nil).where.not(lng: nil)
                       .pick(Arel.sql("AVG(lat)"), Arel.sql("AVG(lng)"))
     [ lat.to_f, lng.to_f ] if lat && lng
-  end
-
-  def from_osm(name)
-    return if Rails.env.test?
-
-    Rails.cache.fetch([ "place-lookup", name.downcase ], expires_in: 30.days, skip_nil: true) do
-      uri = URI(NOMINATIM)
-      uri.query = URI.encode_www_form(q: name, format: "jsonv2", limit: 1, countrycodes: "in")
-      response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 3, read_timeout: 4) do |http|
-        http.get(uri.request_uri, "User-Agent" => "ThumpNation ride services (ride@thumpnation.in)")
-      end
-      hit = JSON.parse(response.body).first if response.is_a?(Net::HTTPSuccess)
-      [ hit["lat"].to_f, hit["lon"].to_f ] if hit
-    end
-  rescue StandardError => error
-    Rails.logger.warn("PlaceLookup failed: #{error.class}")
-    nil
   end
 end
