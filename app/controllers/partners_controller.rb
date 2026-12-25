@@ -8,6 +8,7 @@ class PartnersController < ApplicationController
   def index
     @kind = params[:kind].presence_in(Partner::KINDS)
     @from, @via, @to = %i[from via to].map { |key| params[key].to_s.squish.first(80) }
+    @from_name, @to_name = PlaceLookup.display_name(@from), PlaceLookup.display_name(@to)
     @partners = []
     @counts = {}
     return if @from.blank? || @to.blank?
