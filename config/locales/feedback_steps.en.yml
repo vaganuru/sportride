@@ -1,0 +1,9 @@
+# Feedback form in steps
+en:
+  feedback:
+    features_short: "Features"
+    how_to: "Two quick taps per feature: how would you feel if the app has it, and how would you feel if it doesn't? Go with your first feeling."
+    example: "Example, a helmet lock at every stop. If the app has it: “%{like}”. If it doesn't: “%{live_with}”."
+    feature_of: "Feature %{n} of %{total}"
+    recommend_low: "Not at all"
+    recommend_high: "Extremely likely"

@@ -1,18 +1,40 @@
 <% content_for :title, "#{t('feedback.title')} · ThumpNation" %>
 <% f = @feedback %>
-<% bad = ->(attr) { f.errors[attr].any? ? "ring-2 ring-red-400" : "" } %>
+<%# Server errors: highlight the group, and mark it so the step with the first error opens. %>
+<% bad = ->(attr) { f.errors[attr].any? ? "field_with_errors ring-2 ring-red-400 p-2" : "" } %>
+<% features = FeedbackResponse::FEATURES %>
+<% half = (features.size / 2.0).ceil %>
+<% steps = [ t("feedback.about_heading"), t("feedback.test_heading"), "#{t('feedback.features_short')} 1–#{half}",
+             "#{t('feedback.features_short')} #{half + 1}–#{features.size}", t("feedback.favourites_heading") ] %>
+<% answers = FeedbackResponse::KANO_ANSWERS.map { |v| [ v, t("feedback.kano_answers.#{v}") ] } %>
 
 <div class="mx-auto max-w-3xl font-display">
   <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("feedback.title") %></h1>
   <p class="mt-3 text-lg text-gray-600"><%= t("feedback.intro") %></p>
 
-  <%= form_with model: f, url: feedback_path, class: "mt-8 space-y-6" do |form| %>
+  <%= form_with model: f, url: feedback_path, class: "card mt-8",
+                data: { controller: "wizard", wizard_counter_value: t("crew.wizard.step_of", n: "%{n}", total: "%{total}") } do |form| %>
+
+    <%# Numbered steps: where you are; steps you've seen can be opened again. %>
+    <ol class="mb-4 flex flex-wrap gap-2" aria-label="<%= t("crew.wizard.steps") %>">
+      <% steps.each_with_index do |name, i| %>
+        <li>
+          <button type="button" data-wizard-target="progress" data-step="<%= i %>" data-action="wizard#jump"
+                  class="flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold transition
+                         data-[state=current]:border-ink data-[state=current]:bg-ink data-[state=current]:text-white
+                         data-[state=done]:border-saffron data-[state=done]:bg-saffron-light data-[state=done]:text-ink
+                         data-[state=todo]:border-gray-200 data-[state=todo]:text-gray-400 disabled:cursor-default">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-xs"><%= i + 1 %></span><%= name %>
+          </button>
+        </li>
+      <% end %>
+    </ol>
+    <p class="mb-6 text-xs font-semibold text-gray-500" data-wizard-target="counter" aria-live="polite"></p>
+
     <%# 1. About you %>
-    <section class="card space-y-5">
-      <div>
-        <h2 class="text-xl font-extrabold"><%= t("feedback.about_heading") %></h2>
-        <p class="mt-1 text-sm text-gray-500"><%= t("feedback.no_personal") %></p>
-      </div>
+    <fieldset class="space-y-5" data-wizard-target="step">
+      <legend class="text-xl font-extrabold outline-none"><%= t("feedback.about_heading") %></legend>
+      <p class="text-sm text-gray-500"><%= t("feedback.no_personal") %></p>
       <% [ [ :experience, FeedbackResponse::EXPERIENCES ], [ :group_rides, FeedbackResponse::GROUP_RIDES ], [ :device, FeedbackResponse::DEVICES ] ].each do |attr, values| %>
         <div class="rounded-lg <%= bad.(attr) %>">
           <p id="fb-<%= attr %>" class="mb-2 font-semibold"><%= t("feedback.#{attr}") %></p>
@@ -24,16 +46,16 @@
         <%= form.label :bike, t("feedback.bike"), class: "label" %>
         <%= form.text_field :bike, maxlength: 60, class: "input" %>
       </div>
-    </section>
+    </fieldset>
 
-    <%# 2. The test %>
-    <section class="card space-y-5">
-      <h2 class="text-xl font-extrabold"><%= t("feedback.test_heading") %></h2>
+    <%# 2. Trying the app %>
+    <fieldset class="hidden space-y-5" data-wizard-target="step">
+      <legend class="text-xl font-extrabold outline-none"><%= t("feedback.test_heading") %></legend>
       <div class="space-y-4 rounded-lg <%= bad.(:tasks) %>">
         <p class="font-semibold"><%= t("feedback.tasks_question") %></p>
         <% FeedbackResponse::TASKS.each do |task| %>
-          <div>
-            <p id="fb-task-<%= task %>" class="mb-2 text-sm text-gray-700"><%= t("feedback.tasks.#{task}") %></p>
+          <div class="rounded-lg bg-gray-50 p-3">
+            <p id="fb-task-<%= task %>" class="mb-2 text-sm font-medium text-gray-800"><%= t("feedback.tasks.#{task}") %></p>
             <%= render "feedback_responses/choice", name: "feedback_response[tasks][#{task}]", label_id: "fb-task-#{task}", required: true,
                        checked: f.tasks[task], options: FeedbackResponse::TASK_ANSWERS.map { |v| [ v, t("feedback.task_answers.#{v}") ] } %>
           </div>
@@ -48,42 +70,55 @@
         <%= form.label :comment_confusing, t("feedback.confusing"), class: "label" %>
         <%= form.text_area :comment_confusing, rows: 3, maxlength: 2000, class: "input" %>
       </div>
-    </section>
+    </fieldset>
 
-    <%# 3. Kano: each feature with and without %>
-    <section class="card space-y-4">
-      <div>
-        <h2 class="text-xl font-extrabold"><%= t("feedback.features_heading") %></h2>
-        <p class="mt-1 text-sm text-gray-600"><%= t("feedback.features_intro") %></p>
-      </div>
-      <% answers = FeedbackResponse::KANO_ANSWERS.map { |v| [ v, t("feedback.kano_answers.#{v}") ] } %>
-      <% FeedbackResponse::FEATURES.each_with_index do |feature, i| %>
-        <% missing = (f.errors[:kano_with].any? && f.kano_with[feature].blank?) || (f.errors[:kano_without].any? && f.kano_without[feature].blank?) %>
-        <fieldset class="rounded-xl border border-gray-200 bg-gray-50 p-4 <%= "ring-2 ring-red-400" if missing %>">
-          <legend class="sr-only"><%= t("feedback.features.#{feature}") %></legend>
-          <p class="font-bold"><span class="mr-1 text-saffron-dark"><%= i + 1 %>.</span><%= t("feedback.features.#{feature}") %></p>
-          <p id="fb-with-<%= feature %>" class="mb-2 mt-3 text-xs font-bold text-gray-600">✓ <%= t("feedback.with") %></p>
-          <%= render "feedback_responses/choice", name: "feedback_response[kano_with][#{feature}]", label_id: "fb-with-#{feature}",
-                     required: true, checked: f.kano_with[feature], options: answers %>
-          <p id="fb-without-<%= feature %>" class="mb-2 mt-3 text-xs font-bold text-gray-600">✗ <%= t("feedback.without") %></p>
-          <%= render "feedback_responses/choice", name: "feedback_response[kano_without][#{feature}]", label_id: "fb-without-#{feature}",
-                     required: true, checked: f.kano_without[feature], options: answers %>
-        </fieldset>
-      <% end %>
-    </section>
+    <%# 3–4. Features, five per step: how would you feel with it, and without it? %>
+    <% features.each_slice(half).with_index do |group, part| %>
+      <fieldset class="hidden space-y-4" data-wizard-target="step">
+        <legend class="text-xl font-extrabold outline-none"><%= steps[2 + part] %></legend>
+        <% if part.zero? %>
+          <div class="rounded-xl border border-saffron/40 bg-saffron-light p-4 text-sm text-gray-800">
+            <p class="font-semibold"><%= t("feedback.how_to") %></p>
+            <p class="mt-2"><%= t("feedback.example", like: t("feedback.kano_answers.like"), live_with: t("feedback.kano_answers.live_with")) %></p>
+          </div>
+        <% else %>
+          <p class="text-sm text-gray-600"><%= t("feedback.how_to") %></p>
+        <% end %>
+        <% group.each_with_index do |feature, j| %>
+          <% n = part * half + j + 1 %>
+          <% missing = (f.errors[:kano_with].any? && f.kano_with[feature].blank?) || (f.errors[:kano_without].any? && f.kano_without[feature].blank?) %>
+          <div class="rounded-xl border border-gray-200 p-4 <%= "field_with_errors ring-2 ring-red-400" if missing %>" role="group" aria-labelledby="fb-f-<%= feature %>">
+            <p class="text-xs font-semibold text-saffron-dark"><%= t("feedback.feature_of", n: n, total: features.size) %></p>
+            <p id="fb-f-<%= feature %>" class="mt-1 font-bold text-ink"><%= t("feedback.features.#{feature}") %></p>
+            <div class="mt-3 grid gap-3 md:grid-cols-2">
+              <div class="rounded-lg border-l-4 border-green-600 bg-green-50 p-3">
+                <p id="fb-with-<%= feature %>" class="mb-2 text-sm font-bold text-green-900">✓ <%= t("feedback.with") %></p>
+                <%= render "feedback_responses/choice", name: "feedback_response[kano_with][#{feature}]", label_id: "fb-with-#{feature}",
+                           required: true, checked: f.kano_with[feature], options: answers %>
+              </div>
+              <div class="rounded-lg border-l-4 border-red-500 bg-red-50 p-3">
+                <p id="fb-without-<%= feature %>" class="mb-2 text-sm font-bold text-red-900">✗ <%= t("feedback.without") %></p>
+                <%= render "feedback_responses/choice", name: "feedback_response[kano_without][#{feature}]", label_id: "fb-without-#{feature}",
+                           required: true, checked: f.kano_without[feature], options: answers %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </fieldset>
+    <% end %>
 
-    <%# 4. Favourites and overall %>
-    <section class="card space-y-5">
-      <h2 class="text-xl font-extrabold"><%= t("feedback.favourites_heading") %></h2>
+    <%# 5. Favourites and overall %>
+    <fieldset class="hidden space-y-5" data-wizard-target="step">
+      <legend class="text-xl font-extrabold outline-none"><%= t("feedback.favourites_heading") %></legend>
       <div class="rounded-lg <%= bad.(:favourite) %>">
         <%= form.label :favourite, t("feedback.favourite"), class: "label" %>
-        <%= form.select :favourite, FeedbackResponse::FEATURES.map { |k| [ t("feedback.features.#{k}"), k ] },
+        <%= form.select :favourite, features.map { |k| [ t("feedback.features.#{k}"), k ] },
                         { include_blank: true }, required: true, class: "input" %>
       </div>
       <div>
         <p class="label"><%= t("feedback.never_use") %></p>
         <div class="mt-1 grid gap-2 sm:grid-cols-2">
-          <% FeedbackResponse::FEATURES.each do |k| %>
+          <% features.each do |k| %>
             <label class="flex items-start gap-2 text-sm text-gray-700">
               <input type="checkbox" name="feedback_response[never_use][]" value="<%= k %>" class="mt-0.5 rounded border-gray-300"
                      <%= "checked" if f.never_use.include?(k) %>>
@@ -105,13 +140,18 @@
         <p id="fb-rec" class="mb-2 font-semibold"><%= t("feedback.recommend") %></p>
         <%= render "feedback_responses/choice", name: "feedback_response[recommend]", label_id: "fb-rec", required: true,
                    checked: f.recommend, options: (0..10).map { |n| [ n, n.to_s ] } %>
+        <p class="mt-1 flex justify-between text-xs text-gray-500"><span><%= t("feedback.recommend_low") %></span><span><%= t("feedback.recommend_high") %></span></p>
       </div>
       <div>
         <%= form.label :comment_other, t("feedback.other"), class: "label" %>
         <%= form.text_area :comment_other, rows: 3, maxlength: 2000, class: "input" %>
       </div>
-    </section>
+    </fieldset>
 
-    <%= form.submit t("feedback.submit"), class: "btn-primary w-full sm:w-auto" %>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
+      <button type="button" class="btn-secondary" data-wizard-target="back" data-action="wizard#back">← <%= t("crew.wizard.back") %></button>
+      <button type="button" class="btn-primary" data-wizard-target="next" data-action="wizard#next"><%= t("crew.wizard.next") %> →</button>
+      <%= form.button t("feedback.submit"), class: "btn-primary hidden", data: { wizard_target: "submit" } %>
+    </div>
   <% end %>
 </div>

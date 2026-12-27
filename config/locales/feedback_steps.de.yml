@@ -1,0 +1,9 @@
+# Feedback form in steps
+de:
+  feedback:
+    features_short: "Funktionen"
+    how_to: "Pro Funktion zwei kurze Antworten: Wie fändest du es, wenn die App sie hat, und wie, wenn sie sie nicht hat? Nimm dein erstes Gefühl."
+    example: "Beispiel: ein Helmschloss an jedem Stopp. Wenn die App es hat: „%{like}“. Wenn nicht: „%{live_with}“."
+    feature_of: "Funktion %{n} von %{total}"
+    recommend_low: "Gar nicht"
+    recommend_high: "Sehr wahrscheinlich"

@@ -16,6 +16,10 @@ class FeedbackTest < ActionDispatch::IntegrationTest
     get new_feedback_path
     assert_response :success
     assert_select "input[type=radio][name='feedback_response[kano_with][route_map]']", 5
+    # one step at a time: About you, Try the app, Features 1–5, Features 6–10, Your verdict
+    assert_select "form[data-controller=wizard] fieldset[data-wizard-target=step]", 5
+    assert_select "button[data-wizard-target=progress]", 5
+    assert_match "Feature 1 of 10", response.body
 
     assert_difference("FeedbackResponse.count") { post feedback_path, params: { feedback_response: answers } }
     assert_redirected_to root_path
@@ -27,6 +31,7 @@ class FeedbackTest < ActionDispatch::IntegrationTest
     incomplete[:kano_without] = incomplete[:kano_without].except("insurance")
     assert_no_difference("FeedbackResponse.count") { post feedback_path, params: { feedback_response: incomplete } }
     assert_response :unprocessable_entity
+    assert_select "fieldset[data-wizard-target=step] .field_with_errors" # the step with the gap opens first
   end
 
   test "Kano groups follow the standard table" do

@@ -1,0 +1,9 @@
+# Feedback form in steps
+hi:
+  feedback:
+    features_short: "सुविधाएँ"
+    how_to: "हर सुविधा पर दो छोटे जवाब: अगर ऐप में यह हो तो आपको कैसा लगेगा, और अगर न हो तो कैसा लगेगा? जो पहले मन में आए, वही चुनें।"
+    example: "उदाहरण, हर पड़ाव पर हेलमेट लॉक। अगर ऐप में हो: “%{like}”। अगर न हो: “%{live_with}”।"
+    feature_of: "सुविधा %{n} / %{total}"
+    recommend_low: "बिल्कुल नहीं"
+    recommend_high: "बहुत संभावना"
