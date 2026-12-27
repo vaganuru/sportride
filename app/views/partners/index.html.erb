@@ -6,6 +6,8 @@
     <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%] sm:text-[44px]"><%= t("services.title") %></h1>
     <p class="mt-3 max-w-2xl text-lg text-gray-600"><%= t("services.route.prompt") %></p>
   </div>
+  <%= ride_photo :dhaba, alt: t("about.dhaba_alt"), sizes: "(min-width: 1152px) 1152px, 100vw",
+        class: "mt-5 block aspect-[16/7] w-full rounded-2xl object-cover sm:aspect-[16/5]" %>
 
   <%= form_with url: partners_path, method: :get, class: "card mt-6 grid gap-4 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end",
                 data: { turbo_action: "advance" } do |form| %>

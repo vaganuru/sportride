@@ -142,3 +142,27 @@ class RideMediaTest < ActionDispatch::IntegrationTest
     assert_select "picture img[src*='ride-crew']"
   end
 end
+
+class RidePicturesTest < ActionDispatch::IntegrationTest
+  include RideMediaHelper
+
+  test "each page with a picture shows it" do
+    get partners_path
+    assert_select "picture img[src*='ride-dhaba'][alt]"
+    get new_partner_path
+    assert_select "picture img[src*='ride-workshop'][alt]"
+    get stories_path
+    assert_select "picture img[src*='ride-campfire'][alt]"
+    get ride_path(rides(:leh))
+    assert_select "picture img[src*='ride-himalaya']" # Manali → Leh, no cover photo yet
+  end
+
+  test "rides without a photo get a picture of the country they go through" do
+    ride = ->(origin, destination) { Ride.new(id: 1, region: "india", origin: origin, destination: destination) }
+    assert_equal :himalaya, ride_scene(ride.("Manali", "Leh"))
+    assert_equal :desert, ride_scene(ride.("Jaipur", "Jaisalmer"))
+    assert_equal :coast, ride_scene(ride.("Pune", "Goa"))
+    assert_equal :ghats, ride_scene(ride.("Bengaluru", "Madikeri"))
+    assert_nil ride_scene(Ride.new(region: "europe", origin: "Munich", destination: "Innsbruck"))
+  end
+end

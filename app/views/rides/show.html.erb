@@ -2,6 +2,14 @@
 
 <%= link_to "← #{t("rides.show.all_rides")}", rides_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
 
+<% if @ride.cover_photo.attached? %>
+  <%= image_tag rails_blob_path(@ride.cover_photo, disposition: "inline"), alt: "",
+        class: "mt-4 block aspect-[16/7] w-full rounded-2xl object-cover sm:aspect-[16/5]" %>
+<% elsif (scene = ride_scene(@ride)) %>
+  <%= ride_photo scene, alt: "", sizes: "(min-width: 1200px) 1200px, 100vw",
+        class: "mt-4 block aspect-[16/7] w-full rounded-2xl object-cover sm:aspect-[16/5]" %>
+<% end %>
+
 <div class="mt-4 grid gap-6 lg:grid-cols-5">
   <section class="card lg:col-span-3">
     <div class="flex flex-wrap items-center gap-2">
