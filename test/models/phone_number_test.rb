@@ -64,5 +64,4 @@ class PlaceLookupTest < ActiveSupport::TestCase
       assert town.lat.between?(6, 38) && town.lng.between?(68, 98), town.label
     end
   end
-  end
 end
