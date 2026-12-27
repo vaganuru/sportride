@@ -102,3 +102,13 @@ class HomeTest < ActionDispatch::IntegrationTest
     assert_select "img[src*='/rails/active_storage/']"
   end
 end
+
+class SharePreviewTest < ActionDispatch::IntegrationTest
+  test "shared links show the ThumpNation card" do
+    get root_path
+    assert_select "meta[property='og:image'][content$='/share-card.jpg']"
+    assert_select "meta[property='og:title'][content]"
+    assert_select "meta[name='twitter:card'][content=summary_large_image]"
+    assert_select "meta[name=description][content]"
+  end
+end

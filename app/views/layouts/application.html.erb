@@ -3,6 +3,20 @@
   <head>
     <title><%= content_for(:title).presence || t("layout.default_title") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <%# Link previews on WhatsApp, LinkedIn, Facebook and X. A page can set its own picture with content_for :og_image. %>
+    <% share_title = content_for(:title).presence || t("layout.default_title") %>
+    <% share_text = content_for(:description).presence || t("home.hero.subline") %>
+    <meta name="description" content="<%= share_text %>">
+    <meta property="og:site_name" content="ThumpNation">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<%= share_title %>">
+    <meta property="og:description" content="<%= share_text %>">
+    <meta property="og:url" content="<%= request.base_url + request.path %>">
+    <meta property="og:image" content="<%= content_for(:og_image).presence || "#{request.base_url}/share-card.jpg" %>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ThumpNation: <%= t("home.hero.eyebrow") %>">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="view-transition" content="same-origin">
     <meta name="theme-color" content="#111827">
     <meta name="apple-mobile-web-app-capable" content="yes">
