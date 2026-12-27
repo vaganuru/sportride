@@ -123,3 +123,19 @@ class AdminEnquiryStatusTest < ActionDispatch::IntegrationTest
     assert_equal "contacted", crew.reload.status
   end
 end
+
+class RideMediaTest < ActionDispatch::IntegrationTest
+  test "photos and the ride clip appear on About, private rides and sign-up" do
+    get about_path
+    assert_select "video[autoplay][muted][loop][playsinline][controls][aria-label] source[type='video/mp4']"
+    assert_select "picture source[type='image/webp'][srcset*='ride-crew-800']"
+    assert_select "img[alt][src*='ride-solo-1200'][loading=lazy]"
+
+    get new_registration_path
+    assert_select "picture img[src*='ride-solo']"
+
+    sign_in_as users(:alex)
+    get new_group_enquiry_path
+    assert_select "picture img[src*='ride-crew']"
+  end
+end

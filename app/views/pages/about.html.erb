@@ -15,6 +15,24 @@
     </div>
   </section>
 
+  <section class="mt-10" aria-labelledby="about-road">
+    <h2 id="about-road" class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.road_heading") %></h2>
+    <p class="mt-3 max-w-3xl text-lg text-gray-700"><%= t("about.road_text") %></p>
+    <div class="mt-5 grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <%# Muted, looping clip with controls so it can be paused. %>
+      <video class="aspect-[9/16] w-full rounded-2xl bg-ink object-cover" autoplay muted loop playsinline controls preload="metadata"
+             poster="<%= image_path("riders/ride-clip-poster.jpg") %>" aria-label="<%= t("about.video_label") %>">
+        <source src="<%= asset_path("riders/ride-clip.mp4") %>" type="video/mp4">
+      </video>
+      <div class="grid gap-4">
+        <%= ride_photo :crew, alt: t("about.crew_alt"), sizes: "(min-width: 640px) 520px, 100vw",
+              class: "h-full w-full rounded-2xl object-cover" %>
+        <%= ride_photo :solo, alt: t("about.solo_alt"), sizes: "(min-width: 640px) 520px, 100vw",
+              class: "aspect-[4/3] w-full rounded-2xl object-cover object-[50%_30%]" %>
+      </div>
+    </div>
+  </section>
+
   <section class="mt-10">
     <h2 class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.problem_heading") %></h2>
     <p class="mt-3 max-w-3xl text-lg text-gray-700"><%= t("about.problem") %></p>
