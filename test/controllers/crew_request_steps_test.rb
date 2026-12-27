@@ -130,6 +130,9 @@ class RideMediaTest < ActionDispatch::IntegrationTest
     assert_select "video[autoplay][muted][loop][playsinline][controls][aria-label] source[type='video/mp4']"
     assert_select "picture", 0 # photos are on private rides and sign-up, not on About
 
+    get rides_path
+    assert_select "picture img[src*='ride-road']"
+
     get new_registration_path
     assert_select "picture source[type='image/webp'][srcset*='ride-road-600']"
     assert_select "picture img[alt][src*='ride-road'][loading=lazy]"

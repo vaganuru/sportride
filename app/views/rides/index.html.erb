@@ -2,6 +2,9 @@
 <% filters = { season: @season, region: @region, lat: @near&.first, lng: @near&.last,
                 acc: (@near_accuracy if @near), place: (@near_place if @near) }.compact %>
 
+<%= ride_photo :road, alt: t("about.road_alt"), sizes: "(min-width: 1200px) 1200px, 100vw",
+      class: "mb-6 block aspect-[16/7] w-full rounded-2xl object-cover object-[50%_60%] sm:aspect-[16/4]" %>
+
 <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
   <div>
     <h1 class="text-3xl font-extrabold tracking-tight"><%= t("rides.index.heading") %></h1>
