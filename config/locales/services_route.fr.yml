@@ -17,4 +17,4 @@ fr:
       none: "Aucun service n'est encore référencé sur ce trajet. Ajoutez une étape ou essayez une ville plus grande à proximité."
       where: "à %{off} km du trajet · à %{km} km de %{from}"
       whole_trip: "Couvre tout le voyage"
-      pick_from_list: "Choisissez une ville dans la liste. Commencez à taper, puis cliquez dessus."
+      pick_from_list: "Choisissez votre ville dans la liste."

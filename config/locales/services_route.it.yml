@@ -17,4 +17,4 @@ it:
       none: "Lungo questo percorso non ci sono ancora servizi. Aggiungi una tappa intermedia o prova una città più grande vicina."
       where: "%{off} km dal percorso · %{km} km da %{from}"
       whole_trip: "Copre tutto il viaggio"
-      pick_from_list: "Scegli una località dall'elenco. Inizia a scrivere, poi fai clic."
+      pick_from_list: "Scegli la tua località dall'elenco."

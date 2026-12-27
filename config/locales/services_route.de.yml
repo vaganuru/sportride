@@ -17,4 +17,4 @@ de:
       none: "Entlang dieser Strecke ist noch nichts eingetragen. Füge einen Ort bei „Über“ hinzu oder versuche einen größeren Ort in der Nähe."
       where: "%{off} km abseits · %{km} km ab %{from}"
       whole_trip: "Gilt für die ganze Tour"
-      pick_from_list: "Wähle einen Ort aus der Liste. Fang an zu tippen und klicke ihn dann an."
+      pick_from_list: "Wähle deinen Ort aus der Liste."

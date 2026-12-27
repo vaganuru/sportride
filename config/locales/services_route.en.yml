@@ -17,4 +17,4 @@ en:
       none: "No services are listed along this way yet. Try adding a Via town, or a bigger town nearby."
       where: "%{off} km off the way · %{km} km from %{from}"
       whole_trip: "Covers the whole trip"
-      pick_from_list: "Choose a town from the list. Start typing, then click it."
+      pick_from_list: "Pick your town from the list."

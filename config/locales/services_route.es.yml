@@ -17,4 +17,4 @@ es:
       none: "Todavía no hay servicios en esta ruta. Añade una parada intermedia o prueba con una ciudad más grande cercana."
       where: "a %{off} km de la ruta · a %{km} km de %{from}"
       whole_trip: "Cubre todo el viaje"
-      pick_from_list: "Elige una ciudad de la lista. Empieza a escribir y haz clic en ella."
+      pick_from_list: "Elige tu ciudad de la lista."

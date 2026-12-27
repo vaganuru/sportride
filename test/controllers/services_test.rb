@@ -156,7 +156,7 @@ class ServicesTest < ActionDispatch::IntegrationTest
   test "half-typed towns are not guessed: the rider is asked to choose from the list" do
     get partners_path(from: "HY", to: "BN")
     assert_response :success
-    assert_select "#from-server-check", text: /Choose a town from the list/
+    assert_select "#from-server-check", text: "Pick your town from the list."
     assert_select "#to-server-check"
     assert_no_match "Keylong Bike Point", response.body
     assert_no_match "services within", response.body
