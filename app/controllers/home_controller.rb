@@ -9,7 +9,11 @@ class HomeController < ApplicationController
     @rides = upcoming.limit(2).to_a if @rides.empty?
     @reviews = Review.recent.includes(:user, :ride, photos_attachments: :blob).limit(3)
     @hero_video = ENV["HERO_VIDEO_URL"].presence
-    @hero_image = ENV["HERO_IMAGE_URL"].presence ||
-                  (@rides.find { |ride| ride.cover_photo.attached? }&.then { |ride| rails_blob_path(ride.cover_photo, disposition: "inline") })
+    # A group of touring riders on a mountain road (HERO_IMAGE_URL can replace it).
+    @hero_image = ENV["HERO_IMAGE_URL"].presence
+    unless @hero_image
+      @hero_image = helpers.image_path("riders/hero-group-1344.jpg")
+      @hero_srcset = [ 768, 1344, 1920 ].map { |w| "#{helpers.image_path("riders/hero-group-#{w}.jpg")} #{w}w" }.join(", ")
+    end
   end
 end

@@ -24,6 +24,8 @@ class HomeTest < ActionDispatch::IntegrationTest
     assert_select "nav a[aria-label='ThumpNation home'] img[src='/logo-shield-96.png']"
     assert_select "#bikes h3", count: 3
     assert_match "Royal Enfield Himalayan 450", response.body
+    # hero banner: a group of riders, sized for phones and big screens
+    assert_select "section img[fetchpriority=high][src*='hero-group-1344'][srcset*='hero-group-1920']"
   end
 
   test "the homepage is translated" do

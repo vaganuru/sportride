@@ -7,7 +7,8 @@
 <%# 1. Hero: video or photo, one clear sentence, one main button %>
 <section class="relative flex min-h-[600px] items-end overflow-hidden bg-[#26303B] text-white" data-controller="hero-video">
   <% if @hero_image %>
-    <img src="<%= @hero_image %>" alt="" class="absolute inset-0 h-full w-full object-cover" data-hero-video-target="poster">
+    <img src="<%= @hero_image %>" <% if @hero_srcset %>srcset="<%= @hero_srcset %>" sizes="100vw"<% end %> alt=""
+         fetchpriority="high" class="absolute inset-0 h-full w-full object-cover object-[72%_50%]" data-hero-video-target="poster">
   <% end %>
   <% if @hero_video %>
     <%= tag.video class: "absolute inset-0 hidden h-full w-full object-cover", muted: true, loop: true, playsinline: true,
@@ -24,7 +25,8 @@
       <%= render "shared/bikes/classic", css: "w-full h-auto" %>
     </div>
   <% end %>
-  <div class="absolute inset-0 <%= @hero_image ? 'bg-ink/60' : 'bg-transparent' %>"></div>
+  <%# Dark on the text side, lighter over the riders on wide screens; even on phones where text runs full width. %>
+  <div class="absolute inset-0 <%= @hero_image ? 'bg-ink/60 sm:bg-transparent sm:bg-gradient-to-r sm:from-ink/85 sm:via-ink/55 sm:to-ink/20' : 'bg-transparent' %>"></div>
   <div class="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-28">
     <p class="mb-4 text-base font-semibold text-[#F6C27A]"><%= t("home.hero.eyebrow") %></p>
     <h1 class="max-w-4xl text-5xl font-extrabold leading-[0.95] tracking-tight [font-stretch:72%] sm:text-7xl lg:text-[88px]">
