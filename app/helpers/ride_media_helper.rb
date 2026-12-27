@@ -2,7 +2,8 @@
 module RideMediaHelper
   PHOTOS = {
     crew: { sizes: [ 800, 1600 ], width: 1600, height: 1094 },
-    solo: { sizes: [ 600, 1200 ], width: 1200, height: 1600 }
+    solo: { sizes: [ 600, 1200 ], width: 1200, height: 1600 },
+    road: { sizes: [ 600, 1200 ], width: 1200, height: 675 }
   }.freeze
 
   def ride_photo(name, alt:, sizes: "100vw", **options)

@@ -131,8 +131,8 @@ class RideMediaTest < ActionDispatch::IntegrationTest
     assert_select "picture", 0 # photos are on private rides and sign-up, not on About
 
     get new_registration_path
-    assert_select "picture source[type='image/webp'][srcset*='ride-crew-800']"
-    assert_select "picture img[alt][src*='ride-crew'][loading=lazy]"
+    assert_select "picture source[type='image/webp'][srcset*='ride-road-600']"
+    assert_select "picture img[alt][src*='ride-road'][loading=lazy]"
 
     sign_in_as users(:alex)
     get new_group_enquiry_path
