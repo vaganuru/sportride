@@ -21,7 +21,9 @@
     <%# Muted, looping clip with controls so it can be paused. %>
     <video class="mt-5 aspect-[9/16] w-full max-w-sm rounded-2xl bg-ink object-cover" autoplay muted loop playsinline controls preload="metadata"
            poster="<%= image_path("riders/ride-clip-poster.jpg") %>" aria-label="<%= t("about.video_label") %>">
-      <source src="<%= asset_path("riders/ride-clip.mp4") %>" type="video/mp4">
+      <%# WebM first: some browsers (and app browsers) cannot play MP4/H.264 at all. %>
+      <source src="<%= asset_path("riders/ride-clip.webm") %>" type='video/webm; codecs="vp9"'>
+      <source src="<%= asset_path("riders/ride-clip.mp4") %>" type='video/mp4; codecs="avc1.64001F"'>
     </video>
   </section>
 

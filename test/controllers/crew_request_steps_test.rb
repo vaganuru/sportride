@@ -127,7 +127,8 @@ end
 class RideMediaTest < ActionDispatch::IntegrationTest
   test "photos and the ride clip appear on About, private rides and sign-up" do
     get about_path
-    assert_select "video[autoplay][muted][loop][playsinline][controls][aria-label] source[type='video/mp4']"
+    assert_select "video[autoplay][muted][loop][playsinline][controls][aria-label] source[src*='ride-clip'][type^='video/webm']"
+    assert_select "video source[src*='ride-clip'][type^='video/mp4']"
     assert_select "picture", 0 # photos are on private rides and sign-up, not on About
 
     get rides_path
@@ -139,7 +140,7 @@ class RideMediaTest < ActionDispatch::IntegrationTest
 
     sign_in_as users(:alex)
     get new_group_enquiry_path
-    assert_select "video[autoplay][muted][loop][playsinline][controls][aria-label] source[src*='crew-clip']"
+    assert_select "video[autoplay][muted][loop][playsinline][controls][aria-label] source[src*='crew-clip'][type^='video/webm']"
   end
 end
 

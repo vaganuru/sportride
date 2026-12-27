@@ -6,7 +6,9 @@
   <%# A real crew break, animated: silent loop with controls so it can be paused. %>
   <video class="mt-5 block aspect-video w-full rounded-2xl bg-ink object-cover" autoplay muted loop playsinline controls preload="metadata"
          poster="<%= image_path("riders/crew-clip-poster.jpg") %>" aria-label="<%= t("about.crew_video_label") %>">
-    <source src="<%= asset_path("riders/crew-clip.mp4") %>" type="video/mp4">
+    <%# WebM first: some browsers (and app browsers) cannot play MP4/H.264 at all. %>
+    <source src="<%= asset_path("riders/crew-clip.webm") %>" type='video/webm; codecs="vp9"'>
+    <source src="<%= asset_path("riders/crew-clip.mp4") %>" type='video/mp4; codecs="avc1.64001F"'>
   </video>
   <%= render "group_enquiries/form", enquiry: @enquiry, url: group_enquiries_path, method: :post,
              submit_label: t("group_enquiries.send") %>
