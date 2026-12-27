@@ -1,85 +1,91 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Town suggestions under a From / Via / To box: type "H" and pick Hyderabad, no spelling needed.
-// Old names work too ("Bangalore" → Bengaluru). The list is in <script id="city-suggestions">.
-// Arrow keys move, Enter picks, Esc closes. Typing anything else is still allowed (looked up on the map).
-let towns = null
-
-function load() {
-  if (towns) return towns
-  try {
-    towns = JSON.parse(document.getElementById("city-suggestions")?.textContent || "[]")
-  } catch (error) {
-    towns = []
-  }
-  return towns
-}
+// Town suggestions under a town box, from every city and town in India (asked from the server
+// as you type, GET /places?q=…). Type "Ka" and pick Kadapa; old names and small misspellings
+// work too ("Cuddapah", "Trishur"). Arrow keys move, Enter picks, Esc closes.
+// strict: the box is only valid once it holds a town from the list (Ride services search).
+const cache = new Map()
 
 function escapeHtml(value) {
-  return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
-}
-
-// Best matches first: name starts with, another name starts with, then any word of the name.
-export function match(query, list = load(), limit = 8) {
-  const q = query.trim().toLowerCase()
-  if (!q) return []
-  const scored = []
-  list.forEach((town) => {
-    const name = town.name.toLowerCase()
-    let score = null
-    let also = null
-    if (name.startsWith(q)) score = 1
-    else if ((also = town.aliases.find((a) => a.toLowerCase().startsWith(q)))) score = 2
-    else if (name.split(/[\s-]+/).some((w) => w.startsWith(q))) score = 3
-    if (score !== null) scored.push({ town, score, also })
-  })
-  return scored.sort((a, b) => a.score - b.score || a.town.name.localeCompare(b.town.name)).slice(0, limit)
-}
-
-// The typed text is a town only if it is exactly a name (or old name) from the list.
-export function exactTown(value, list = load()) {
-  const v = value.trim().toLowerCase()
-  if (!v) return null
-  return list.find((town) => [ town.name, ...town.aliases ].some((name) => name.toLowerCase() === v)) || null
+  return String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
 }
 
 export default class extends Controller {
   static targets = ["input", "list"]
-  static values = { invalid: String, strict: Boolean, lat: String, lng: String }
+  static values = { url: String, invalid: String, strict: Boolean, lat: String, lng: String }
 
   connect() {
     this.active = -1
     this.results = []
-    this.check()
+    this.known = new Set() // values the server confirmed as towns
+    const value = this.inputTarget.value.trim()
+    if (value) this.lookup(value, { show: false })
+    else this.check()
   }
 
-  // "HY" is not a town: the box stays invalid until a town is chosen, so the search can't run
-  // on a half-typed name. The shared form checks show the message under the box.
+  disconnect() {
+    this.request?.abort()
+  }
+
+  // The box is a town only when it holds exactly a town the server gave us.
   check() {
     if (!this.strictValue) return
-    const value = this.inputTarget.value.trim()
-    this.inputTarget.setCustomValidity(value && !exactTown(value) ? this.invalidValue : "")
+    const value = this.inputTarget.value.trim().toLowerCase()
+    const ok = !value || this.known.has(value) || this.inputTarget.dataset.picked?.toLowerCase() === value
+    this.inputTarget.setCustomValidity(ok ? "" : this.invalidValue)
   }
 
   search() {
     clearTimeout(this.closing)
+    clearTimeout(this.waiting)
+    const value = this.inputTarget.value.trim()
+    if (this.inputTarget.dataset.picked && this.inputTarget.dataset.picked !== value) delete this.inputTarget.dataset.picked
     this.check()
-    this.results = match(this.inputTarget.value)
-    this.active = this.results.length ? 0 : -1
+    if (!value || this.inputTarget.dataset.picked === value) return this.close()
+    this.waiting = setTimeout(() => this.lookup(value, { show: true }), 120)
+  }
+
+  async lookup(value, { show }) {
+    const key = value.toLowerCase()
+    let towns = cache.get(key)
+    if (!towns) {
+      this.request?.abort()
+      this.request = new AbortController()
+      try {
+        const response = await fetch(`${this.urlValue}?q=${encodeURIComponent(value)}`, {
+          headers: { Accept: "application/json" }, signal: this.request.signal
+        })
+        if (!response.ok) return
+        towns = await response.json()
+        cache.set(key, towns)
+      } catch (error) {
+        return // aborted or offline: keep what we have
+      }
+    }
+    towns.forEach((town) => {
+      this.known.add(town.value.toLowerCase())
+      if (town.value === town.name) this.known.add(town.name.toLowerCase())
+    })
+    // A town typed in full, or by its old name ("Bangalore"), is a town too.
+    if (towns.some((town) => town.exact)) this.known.add(key)
+    if (this.inputTarget.value.trim() !== value) return // the rider typed on meanwhile
+    this.check()
+    if (!show || document.activeElement !== this.inputTarget) return
+    this.results = towns
+    this.active = towns.length ? 0 : -1
     this.render()
   }
 
   render() {
     const list = this.listTarget
     if (!this.results.length) return this.close()
-    const q = this.inputTarget.value.trim()
-    list.innerHTML = this.results.map(({ town, also }, i) => {
+    const q = this.inputTarget.value.trim().toLowerCase()
+    list.innerHTML = this.results.map((town, i) => {
       const name = escapeHtml(town.name)
-      const lead = town.name.toLowerCase().startsWith(q.toLowerCase()) ? `<strong>${name.slice(0, q.length)}</strong>${name.slice(q.length)}` : name
-      const other = also ? ` <span class="text-gray-500">(${escapeHtml(also)})</span>` : ""
+      const lead = town.name.toLowerCase().startsWith(q) ? `<strong>${name.slice(0, q.length)}</strong>${name.slice(q.length)}` : name
       return `<li id="${list.id}-${i}" role="option" aria-selected="${i === this.active}" data-index="${i}"
-                  class="flex cursor-pointer items-center gap-2 px-3 py-2 ${i === this.active ? "bg-saffron-light" : "hover:bg-gray-50"}">
-                <span>${lead}${other}<span class="block text-xs text-gray-500">${escapeHtml(town.state || "")}</span></span>
+                  class="cursor-pointer px-3 py-2 ${i === this.active ? "bg-saffron-light" : "hover:bg-gray-50"}">
+                ${lead}${town.state ? `<span class="block text-xs text-gray-500">${escapeHtml(town.state)}</span>` : ""}
               </li>`
     }).join("")
     list.querySelectorAll("[role=option]").forEach((option) => {
@@ -113,17 +119,19 @@ export default class extends Controller {
   }
 
   pick(index) {
-    const town = this.results[index]?.town
+    const town = this.results[index]
     if (!town) return
-    this.inputTarget.value = town.name
+    this.inputTarget.value = town.value
     // Picked from the list: we know where it is, so other lookups (OpenStreetMap) can skip it.
-    this.inputTarget.dataset.picked = town.name
+    this.inputTarget.dataset.picked = town.value
+    this.known.add(town.value.toLowerCase())
     if (town.lat !== undefined) {
       if (this.latValue) document.getElementById(this.latValue).value = town.lat
       if (this.lngValue) document.getElementById(this.lngValue).value = town.lng
     }
     this.check()
     this.inputTarget.dispatchEvent(new Event("input", { bubbles: true }))
+    clearTimeout(this.waiting)
     this.results = []
     this.close()
   }

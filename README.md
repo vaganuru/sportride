@@ -138,3 +138,13 @@ db/seeds.rb, db/demo_*   Sample data
 5. Legal review of Privacy, Terms and consent wording (DPDP Act); IRDAI-registered partner for insurance.
 6. Optional: a payment gateway (Cashfree or Razorpay) to confirm payments automatically.
 7. For heavy map use: a tile provider with an API key (for example MapTiler).
+
+## Town data
+
+The town boxes (Ride services, private rides, partners) search every Indian city and town in
+`config/india_places.tsv` (about 6,400), plus our riding stops in `config/indian_places.yml`.
+The list is built by `script/build_india_places.py` from
+[GeoNames](https://www.geonames.org/) (CC BY 4.0, via the npm package `all-the-cities`) and
+[countries-states-cities-database](https://github.com/dr5hn/countries-states-cities-database) (ODbL 1.0).
+Both need a credit line, which is on the Ride services page.
+

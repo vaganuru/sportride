@@ -17,6 +17,7 @@ Rails.application.routes.draw do
     resource :insurance, only: %i[edit update], controller: "ride_insurances"
   end
   # Ride services: stays, food, mechanics, rentals, fuel, medical help, insurers.
+  get "places", to: "places#index", as: :places_search
   resources :partners, only: %i[index new create], path: "services"
   # One-page booking slip; the token link is what goes to WhatsApp (works without signing in).
   get "slip/:token", to: "booking_slips#show", as: :booking_slip

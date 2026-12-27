@@ -14,20 +14,9 @@ module TownFieldHelper
                             data: input_data.merge(city_picker_target: "input", action: actions))
     list = tag.ul(id: list_id, role: "listbox", hidden: true, data: { city_picker_target: "list" },
                   class: "absolute left-0 right-0 z-30 mt-1 max-h-72 overflow-auto rounded-lg border border-gray-200 bg-white py-1 text-sm shadow-lg")
-    safe_join([
-      town_suggestions_once,
-      tag.div(safe_join([ input, list ]), class: "relative",
-              data: { controller: "city-picker", city_picker_strict_value: strict,
+    tag.div(safe_join([ input, list ]), class: "relative",
+              data: { controller: "city-picker", city_picker_strict_value: strict, city_picker_url_value: places_search_path,
                       city_picker_invalid_value: t("services.route.pick_from_list"),
                       city_picker_lat_value: lat, city_picker_lng_value: lng }.compact)
-    ])
-  end
-
-  # The town list goes into the page once, however many town boxes it has.
-  def town_suggestions_once
-    return "".html_safe if @town_suggestions_rendered
-
-    @town_suggestions_rendered = true
-    tag.script(json_escape(PlaceLookup.suggestions.to_json).html_safe, type: "application/json", id: "city-suggestions")
   end
 end

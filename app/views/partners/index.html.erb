@@ -39,6 +39,8 @@
       <% if route_params.any? %><%= link_to t("services.route.clear"), partners_path, class: "btn-secondary" %><% end %>
     </div>
   <% end %>
+  <p class="mt-2 text-xs text-gray-500">Towns: <a class="underline" href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0),
+    <a class="underline" href="https://github.com/dr5hn/countries-states-cities-database" rel="noopener">countries-states-cities-database</a> (ODbL 1.0)</p>
 
   <% if @missing.present? %>
     <p class="card mt-6 border-l-4 border-red-500 text-gray-700" role="alert">

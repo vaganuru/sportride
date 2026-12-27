@@ -49,11 +49,20 @@ class PlaceLookupTest < ActiveSupport::TestCase
     assert_equal "Bengaluru", PlaceLookup.display_name("bangalore")
   end
 
-  test "every town in the list has a unique name and a point in India" do
-    names = PlaceLookup.towns.map { |t| t[:name] }
-    assert_equal names.uniq.size, names.size
+  test "every Indian city and town can be found, with old names and small misspellings" do
+    assert_operator PlaceLookup.towns.size, :>, 6000
+    assert_equal "Kadapa", PlaceLookup.search("Kada").first.name
+    assert_equal "Kadapa", PlaceLookup.known("Cuddapah").name
+    assert_equal "Thrissur", PlaceLookup.search("Trishur").first.name
+    assert_equal "Vijayawada", PlaceLookup.search("Vijaywada").first.name
+    assert_equal "Bengaluru", PlaceLookup.search("Bang").first.name
+    assert_includes PlaceLookup.search("Tiru").map(&:name), "Tirupati"
+    assert_equal "Keylong", PlaceLookup.search("Key").first.name # our riding stops are in too
+    assert_equal "Bihar", PlaceLookup.known("Aurangabad, Bihar").state
+    assert_nil PlaceLookup.known("HY")
     PlaceLookup.towns.each do |town|
-      assert town[:lat].between?(6, 37) && town[:lng].between?(68, 98), town[:name]
+      assert town.lat.between?(6, 38) && town.lng.between?(68, 98), town.label
     end
+  end
   end
 end

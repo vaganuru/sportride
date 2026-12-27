@@ -140,7 +140,12 @@ class ServicesTest < ActionDispatch::IntegrationTest
 
   test "riders get town suggestions and old names still work" do
     get partners_path
-    assert_select "script#city-suggestions", text: /Hyderabad/
+    assert_select "[data-controller=city-picker][data-city-picker-url-value='/places']"
+    get places_search_path(q: "Kada")
+    assert_equal "Kadapa", response.parsed_body.first["name"]
+    assert_equal "Andhra Pradesh", response.parsed_body.first["state"]
+    get places_search_path(q: "bangalore")
+    assert response.parsed_body.first["exact"]
     assert_select "input[name=from][role=combobox][data-city-picker-target=input]"
 
     get partners_path(from: "hyderabad", to: "Bangalore")

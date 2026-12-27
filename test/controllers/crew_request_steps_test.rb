@@ -17,7 +17,6 @@ class CrewRequestStepsTest < ActionDispatch::IntegrationTest
     assert_select "button[data-action='wizard#next']"
     assert_select "button[data-action='wizard#back']"
     # Start city suggests towns from the first letter, like everywhere else
-    assert_select "script#city-suggestions", 1
     assert_select "input[name='group_enquiry[start_city]'][role=combobox][data-city-picker-target=input]"
     assert_select "[data-controller=city-picker][data-city-picker-strict-value=false][data-city-picker-lat-value=group_enquiry_start_lat]"
   end
