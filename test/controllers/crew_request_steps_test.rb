@@ -127,9 +127,8 @@ end
 class RideMediaTest < ActionDispatch::IntegrationTest
   test "photos and the ride clip appear on About, private rides and sign-up" do
     get about_path
-    assert_select "video[autoplay][muted][loop][playsinline][controls][aria-label] source[src*='ride-clip'][type^='video/webm']"
-    assert_select "video source[src*='ride-clip'][type^='video/mp4']"
-    assert_select "picture", 0 # photos are on private rides and sign-up, not on About
+    assert_select "video", 0 # About has no video
+    assert_select "picture", 0
 
     get rides_path
     assert_select "picture img[src*='ride-road']"

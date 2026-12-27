@@ -15,18 +15,6 @@
     </div>
   </section>
 
-  <section class="mt-10" aria-labelledby="about-road">
-    <h2 id="about-road" class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.road_heading") %></h2>
-    <p class="mt-3 max-w-3xl text-lg text-gray-700"><%= t("about.road_text") %></p>
-    <%# Muted, looping clip with controls so it can be paused. %>
-    <video class="mt-5 aspect-[9/16] w-full max-w-sm rounded-2xl bg-ink object-cover" autoplay muted loop playsinline controls preload="metadata"
-           poster="<%= image_path("riders/ride-clip-poster.jpg") %>" aria-label="<%= t("about.video_label") %>">
-      <%# WebM first: some browsers (and app browsers) cannot play MP4/H.264 at all. %>
-      <source src="<%= asset_path("riders/ride-clip.webm") %>" type='video/webm; codecs="vp9"'>
-      <source src="<%= asset_path("riders/ride-clip.mp4") %>" type='video/mp4; codecs="avc1.64001F"'>
-    </video>
-  </section>
-
   <section class="mt-10">
     <h2 class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.problem_heading") %></h2>
     <p class="mt-3 max-w-3xl text-lg text-gray-700"><%= t("about.problem") %></p>
