@@ -139,7 +139,7 @@ class RideMediaTest < ActionDispatch::IntegrationTest
 
     sign_in_as users(:alex)
     get new_group_enquiry_path
-    assert_select "picture img[src*='ride-crew']"
+    assert_select "video[autoplay][muted][loop][playsinline][controls][aria-label] source[src*='crew-clip']"
   end
 end
 

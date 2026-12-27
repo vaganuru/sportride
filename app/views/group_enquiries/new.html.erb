@@ -3,8 +3,11 @@
 <div class="mx-auto max-w-2xl font-display">
   <h1 class="text-4xl font-extrabold leading-none [font-stretch:75%]"><%= t("group_enquiries.title") %></h1>
   <p class="mt-3 text-lg text-gray-600"><%= t("group_enquiries.intro") %></p>
-  <%= ride_photo :crew, alt: t("about.crew_alt"), sizes: "(min-width: 672px) 672px, 100vw",
-        class: "mt-5 block aspect-[16/7] w-full rounded-2xl object-cover object-[50%_45%]" %>
+  <%# A real crew break, animated: silent loop with controls so it can be paused. %>
+  <video class="mt-5 block aspect-video w-full rounded-2xl bg-ink object-cover" autoplay muted loop playsinline controls preload="metadata"
+         poster="<%= image_path("riders/crew-clip-poster.jpg") %>" aria-label="<%= t("about.crew_video_label") %>">
+    <source src="<%= asset_path("riders/crew-clip.mp4") %>" type="video/mp4">
+  </video>
   <%= render "group_enquiries/form", enquiry: @enquiry, url: group_enquiries_path, method: :post,
              submit_label: t("group_enquiries.send") %>
 </div>
