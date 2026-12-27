@@ -1,6 +1,6 @@
 // ThumpNation service worker: makes the site installable and keeps ride pages,
 // route maps and the ride-day list readable without signal (e.g. high passes on the Leh road).
-const VERSION = "v3"
+const VERSION = "v4"
 const STATIC = `tn-static-${VERSION}`
 const PAGES = "tn-pages-v1"
 const TILES = "tn-tiles-v1"
@@ -53,6 +53,11 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return
 
+  // Videos stream in pieces (Range requests, 206 answers) that can't be stored in a cache:
+  // let the browser fetch them directly, or the player gets an error.
+  if (request.headers.has("range") || request.destination === "video" || request.destination === "audio" ||
+      /\.(mp4|webm|mov|m4v|mp3|ogg)$/i.test(url.pathname)) return
+
   // Fingerprinted assets and icons never change: cache first.
   if (url.pathname.startsWith("/assets/") || /^\/(icon|apple-touch)/.test(url.pathname)) {
     event.respondWith(cacheFirst(request, STATIC))
@@ -70,7 +75,7 @@ async function cacheFirst(request, cacheName, maxEntries) {
   if (cached) return cached
   try {
     const response = await fetch(request)
-    if (response.ok || response.type === "opaque") {
+    if ((response.ok && response.status !== 206) || response.type === "opaque") {
       await cache.put(request, response.clone())
       if (maxEntries) trim(cache, maxEntries)
     }

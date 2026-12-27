@@ -156,6 +156,7 @@ class RiderFeaturesTest < ActionDispatch::IntegrationTest
 
     get "/service-worker.js"
     assert_response :success
+    assert_match 'request.headers.has("range")', response.body # videos stream past the cache
     assert_match "tn-pages-v1", response.body
 
     get offline_path
