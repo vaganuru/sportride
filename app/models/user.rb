@@ -142,6 +142,9 @@ class User < ApplicationRecord
     # "What do you ride?": "RE 350" is saved as "Royal Enfield 350".
     def tidy_bike_model
       return unless has_attribute?(:bike_model)
+      # Only when the bike itself is new or changed: an admin changing a role must not be blocked by a
+      # bike saved earlier (before this check existed, or as "not in the list").
+      return @bike_model_unknown = false unless new_record? || will_save_change_to_bike_model?
 
       self.bike_model = bike_model.to_s.squish.presence
       return @bike_model_unknown = false if bike_model.blank?

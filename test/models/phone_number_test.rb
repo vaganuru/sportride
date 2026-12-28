@@ -85,3 +85,19 @@ class BikeCatalogForgivingTest < ActiveSupport::TestCase
     assert_match "Did you mean", message
   end
 end
+
+class BikeOnlyCheckedWhenChangedTest < ActionDispatch::IntegrationTest
+  test "an admin can change the role of a rider whose saved bike isn't on the list" do
+    rider = users(:sam)
+    rider.update_column(:bike_model, "Himalayan 411 custom build")
+    sign_in_as users(:organizer)
+    patch admin_user_path(rider), params: { user: { role: "organizer" } }
+    assert_equal "organizer", rider.reload.role
+    assert_nil flash[:alert]
+  end
+
+  test "the older Himalayan 411 is recognised, while Himalayan alone means the 450" do
+    assert_equal "Royal Enfield Himalayan 411", BikeCatalog.normalize("Himalayan 411")
+    assert_equal "Royal Enfield Himalayan 450", BikeCatalog.normalize("Himalayan")
+  end
+end

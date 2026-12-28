@@ -48,6 +48,14 @@ module BikeCatalog
     "Honda Activa 6G", "Suzuki Access 125", "Ather 450X", "Ola S1 Pro", "Vespa VXL 150"
   ].freeze
 
+  # Older models riders still own. Recognised by their full model name ("Himalayan 411"), but never
+  # guessed from a bare word, so "Himalayan" still means today's Himalayan 450.
+  OLDER_MODELS = [
+    "Royal Enfield Himalayan 411", "Royal Enfield Classic 500", "Royal Enfield Bullet 500",
+    "Royal Enfield Thunderbird 350", "Royal Enfield Thunderbird 500", "Royal Enfield Electra 350",
+    "Bajaj Avenger 220", "KTM 390 Adventure X", "Hero Impulse", "Mahindra Mojo"
+  ].freeze
+
   ALIASES = MAKES.flat_map { |make, aliases| aliases.map { |a| [ a, make ] } }
                  .sort_by { |alias_, _| -alias_.length }.freeze # longest first: "royal enfield" before "re"
 
@@ -58,7 +66,7 @@ module BikeCatalog
 
     text = fix_make_typo(text)
     lower = text.downcase
-    exact = MODELS.find { |model| model.downcase == lower }
+    exact = (MODELS + OLDER_MODELS).find { |model| model.downcase == lower }
     return exact if exact
 
     ALIASES.each do |alias_, make|
@@ -68,7 +76,7 @@ module BikeCatalog
       return nil if rest.empty? # a make alone isn't a bike: "RE" → which one?
 
       candidate = "#{make} #{tidy(rest)}"
-      exact = MODELS.find { |model| model.casecmp?(candidate) }
+      exact = (MODELS + OLDER_MODELS).find { |model| model.casecmp?(candidate) }
       return exact if exact
 
       # One or two letters off a known model of that make ("Pulser" → Pulsar): use the known spelling.
@@ -79,7 +87,11 @@ module BikeCatalog
 
     # A model name without the make, e.g. "Himalayan" or "390 Duke", when exactly one model matches.
     matches = MODELS.select { |model| model.downcase.end_with?(" #{lower}") || model.downcase.include?(" #{lower} ") }
-    matches.one? ? matches.first : nil
+    return matches.first if matches.one?
+
+    # A full older model name without the make: "Himalayan 411" → Royal Enfield Himalayan 411.
+    older = OLDER_MODELS.select { |model| model.downcase.end_with?(" #{lower}") }
+    older.one? ? older.first : nil
   end
 
   # The closest known model, for "Did you mean …?" when nothing matched.

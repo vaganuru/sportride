@@ -61,6 +61,9 @@ class CrewMember < ApplicationRecord
 
   private
     def tidy_bike_model
+      # Only when the bike itself is new or changed: an admin changing a role must not be blocked by a
+      # bike saved earlier (before this check existed, or as "not in the list").
+      return @bike_model_unknown = false unless new_record? || will_save_change_to_bike_model?
       self.bike_model = bike_model.to_s.squish.presence
       return if bike_model.blank?
 
