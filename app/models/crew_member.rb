@@ -31,9 +31,6 @@ class CrewMember < ApplicationRecord
   validates :emergency_name, length: { maximum: 80 }
   validates :emergency_phone, format: { with: PhoneNumber::FORMAT, message: :phone_format }, allow_blank: true
   validate :emergency_contact_is_someone_else
-  # "My bike isn't in the list": save the bike as typed instead of rejecting an unknown make.
-  attribute :bike_not_listed, :boolean, default: false
-  validate :bike_model_is_recognised
 
   before_validation :tidy_bike_model
   before_save { self.details_given_at ||= Time.current if answering? }
@@ -60,23 +57,14 @@ class CrewMember < ApplicationRecord
   end
 
   private
+    # "What do you ride?" is free text: any bike is accepted as typed. Known short forms are only
+    # tidied ("RE 350" → "Royal Enfield 350"); nothing is ever rejected.
     def tidy_bike_model
-      # Only when the bike itself is new or changed: an admin changing a role must not be blocked by a
-      # bike saved earlier (before this check existed, or as "not in the list").
-      return @bike_model_unknown = false unless new_record? || will_save_change_to_bike_model?
+      return unless has_attribute?(:bike_model)
+      return unless new_record? || will_save_change_to_bike_model?
+
       self.bike_model = bike_model.to_s.squish.presence
-      return if bike_model.blank?
-
-      normalized = BikeCatalog.normalize(bike_model)
-      @bike_model_unknown = normalized.nil? && !(bike_not_listed && BikeCatalog.acceptable_as_typed?(bike_model))
-      self.bike_model = normalized if normalized
-    end
-
-    def bike_model_is_recognised
-      return unless @bike_model_unknown
-
-      suggestion = BikeCatalog.suggestion(bike_model)
-      errors.add(:bike_model, suggestion ? :unknown_bike_suggest : :unknown_bike, suggestion: suggestion)
+      self.bike_model = BikeCatalog.normalize(bike_model) || bike_model if bike_model
     end
 
     def emergency_contact_is_someone_else

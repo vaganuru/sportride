@@ -78,11 +78,10 @@ class BikeCatalogForgivingTest < ActiveSupport::TestCase
     assert_nil BikeCatalog.normalize("Royal Enfield") # a make alone still isn't a bike
   end
 
-  test "an unrecognised bike gets a did-you-mean hint" do
-    user = User.new(bike_model: "Himalyan")
+  test "admins and riders are never blocked by the bike" do
+    user = User.new(name: "Test", bike_model: "Some odd bike 123")
     user.validate
-    message = user.errors[:bike_model].join
-    assert_match "Did you mean", message
+    assert_empty user.errors[:bike_model]
   end
 end
 

@@ -3,7 +3,7 @@
 #   "re classic 350"    → "Royal Enfield Classic 350"
 #   "himalayan"         → "Royal Enfield Himalayan 450"   (a model name alone, when it's unique)
 #   "ktm 390 duke"      → "KTM 390 Duke"
-# Anything without a known make (or a known model name) is rejected with a helpful message.
+# Anything else is kept exactly as typed: the bike is free text and is never rejected.
 module BikeCatalog
   extend self
 
@@ -59,7 +59,7 @@ module BikeCatalog
   ALIASES = MAKES.flat_map { |make, aliases| aliases.map { |a| [ a, make ] } }
                  .sort_by { |alias_, _| -alias_.length }.freeze # longest first: "royal enfield" before "re"
 
-  # Returns the tidy name, or nil when the make (or a unique model name) isn't recognised.
+  # Returns the tidy name, or nil when it isn't recognised (the rider's text is then kept as typed).
   def normalize(input)
     text = clean(input)
     return if text.blank? || text.length > 60 || text !~ /\A[[:alnum:] .'\-\/+]+\z/
@@ -92,33 +92,6 @@ module BikeCatalog
     # A full older model name without the make: "Himalayan 411" → Royal Enfield Himalayan 411.
     older = OLDER_MODELS.select { |model| model.downcase.end_with?(" #{lower}") }
     older.one? ? older.first : nil
-  end
-
-  # The closest known model, for "Did you mean …?" when nothing matched.
-  def suggestion(input)
-    lower = clean(input).downcase
-    return if lower.length < 3
-
-    score = lambda do |model|
-      full = model.downcase
-      short = full.delete_prefix("#{make_of(model).downcase} ")
-      prefixes = [ lower.length - 1, lower.length, lower.length + 1 ].map { |n| distance(short[0, n], lower) + 1 }
-      [ distance(full, lower), distance(short, lower), *prefixes ].min
-    end
-    best = MODELS.min_by(&score)
-    best if best && score.(best) <= [ 2, lower.length / 4 ].max
-  end
-
-  def make_of(model)
-    MAKES.keys.select { |make| model.start_with?("#{make} ") }.max_by(&:length).to_s
-  end
-
-  # For "My bike isn't in the list": keep what the rider typed, as long as it looks like a bike name
-  # (letters, maybe numbers, 3–60 characters) and isn't a make on its own.
-  def acceptable_as_typed?(input)
-    text = clean(input)
-    text.length.between?(3, 60) && text.match?(/[[:alpha:]]/) && text.match?(/\A[[:alnum:] .'\-\/+]+\z/) &&
-      ALIASES.none? { |alias_, _| text.casecmp?(alias_) }
   end
 
   private

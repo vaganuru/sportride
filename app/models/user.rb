@@ -48,10 +48,8 @@ class User < ApplicationRecord
   validate :password_strength, if: -> { check_password_strength && password.present? }
   validates :experience_level, inclusion: { in: EXPERIENCE_LEVELS }
   validates :preferred_bike_type, inclusion: { in: BIKE_TYPES }, allow_blank: true
-  # "My bike isn't in the list": save the bike as typed instead of rejecting an unknown make.
-  attribute :bike_not_listed, :boolean, default: false
-  validate :bike_model_is_recognised
   before_validation :tidy_bike_model
+  validates :bike_model, length: { maximum: 60 }
   validates :phone_channel, inclusion: { in: PHONE_CHANNELS }
   validates :locale, inclusion: { in: LOCALES }
   validates :phone, :emergency_contact_phone,
@@ -140,26 +138,16 @@ class User < ApplicationRecord
 
 
     # "What do you ride?": "RE 350" is saved as "Royal Enfield 350".
+    # "What do you ride?" is free text: any bike is accepted as typed. Known short forms are only
+    # tidied ("RE 350" → "Royal Enfield 350"); nothing is ever rejected.
     def tidy_bike_model
       return unless has_attribute?(:bike_model)
-      # Only when the bike itself is new or changed: an admin changing a role must not be blocked by a
-      # bike saved earlier (before this check existed, or as "not in the list").
-      return @bike_model_unknown = false unless new_record? || will_save_change_to_bike_model?
+      return unless new_record? || will_save_change_to_bike_model?
 
       self.bike_model = bike_model.to_s.squish.presence
-      return @bike_model_unknown = false if bike_model.blank?
-
-      normalized = BikeCatalog.normalize(bike_model)
-      @bike_model_unknown = normalized.nil? && !(bike_not_listed && BikeCatalog.acceptable_as_typed?(bike_model))
-      self.bike_model = normalized if normalized
+      self.bike_model = BikeCatalog.normalize(bike_model) || bike_model if bike_model
     end
 
-    def bike_model_is_recognised
-      return unless @bike_model_unknown
-
-      suggestion = BikeCatalog.suggestion(bike_model)
-      errors.add(:bike_model, suggestion ? :unknown_bike_suggest : :unknown_bike, suggestion: suggestion)
-    end
     # Ticking the box records consent. Unticking it later withdraws consent and clears the medical details;
     # details given without ticking it are not saved (the form says why).
     def record_medical_consent

@@ -114,6 +114,6 @@ class CrewMembersController < ApplicationController
     end
 
     def member_params
-      params.expect(crew_member: %i[bike_model bike_not_listed experience pillion needs_rental emergency_name emergency_phone blood_group confirms_date])
+      params.expect(crew_member: %i[bike_model experience pillion needs_rental emergency_name emergency_phone blood_group confirms_date])
     end
 end
