@@ -3,7 +3,7 @@ fr:
   services:
     nav: Services
     title: Services de balade
-    intro: Hébergements, haltes repas, mécaniciens, loueurs, carburant et aide médicale pour les motards ThumpNation. Données d'exemple pour la démo.
+    intro: Hébergements, haltes repas, mécaniciens, loueurs, carburant et aide médicale pour les motards ThumpNation.
     filter: Filtrer par type
     all: Tous (%{n})
     map_label: Carte des services

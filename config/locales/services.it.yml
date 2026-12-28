@@ -3,7 +3,7 @@ it:
   services:
     nav: Servizi
     title: Servizi per i giri
-    intro: Alloggi, soste per mangiare, meccanici, noleggi, benzinai e assistenza medica per i motociclisti ThumpNation. Dati di esempio per la demo.
+    intro: Alloggi, soste per mangiare, meccanici, noleggi, benzinai e assistenza medica per i motociclisti ThumpNation.
     filter: Filtra per tipo
     all: Tutti (%{n})
     map_label: Mappa dei servizi

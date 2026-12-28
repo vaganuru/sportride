@@ -3,7 +3,7 @@ de:
   services:
     nav: Services
     title: Tour-Services
-    intro: Unterkünfte, Essensstopps, Werkstätten, Motorradverleihe, Tankstellen und medizinische Hilfe für ThumpNation-Fahrer. Beispieldaten für die Demo.
+    intro: Unterkünfte, Essensstopps, Werkstätten, Motorradverleihe, Tankstellen und medizinische Hilfe für ThumpNation-Fahrer.
     filter: Nach Art filtern
     all: Alle (%{n})
     map_label: Karte der Tour-Services

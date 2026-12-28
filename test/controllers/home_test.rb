@@ -112,3 +112,12 @@ class SharePreviewTest < ActionDispatch::IntegrationTest
     assert_select "meta[name=description][content]"
   end
 end
+
+class PilotLookTest < ActionDispatch::IntegrationTest
+  test "no demo bar or demo wording for pilot riders" do
+    get root_path
+    assert_no_match(/DEMO DATA|SAMPLE ONLY/i, response.body)
+    get partners_path
+    assert_no_match "Sample data for the demo", response.body
+  end
+end

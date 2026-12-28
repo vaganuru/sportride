@@ -18,7 +18,9 @@ RideRequest.suppressing_turbo_broadcasts do
     Ride.delete_all
     RentalItem.delete_all
 
-    password = "demo-password"
+    # Sample accounts. The code is public, so on the live site their password comes from DEMO_PASSWORD
+    # (set on Render), never from this file.
+    password = Rails.env.production? ? ENV.fetch("DEMO_PASSWORD") { SecureRandom.base58(24) } : "demo-password"
 
     organizer = User.create!(
       name: "Demo Organizer", email_address: "organizer@sportride.test", password: password,
@@ -84,8 +86,9 @@ RideRequest.suppressing_turbo_broadcasts do
     DemoRides.create_past_ride!
     Notification.delete_all # demo starts with a clean inbox
 
-    puts "  organizer: #{organizer.email_address} / #{password}"
-    puts "  riders:    #{riders.map(&:email_address).join(', ')} / #{password}"
+    shown = Rails.env.production? ? "(DEMO_PASSWORD)" : password
+    puts "  organizer: #{organizer.email_address} / #{shown}"
+    puts "  riders:    #{riders.map(&:email_address).join(', ')} / #{shown}"
   end
 end
 end

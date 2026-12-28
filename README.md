@@ -148,3 +148,9 @@ The list is built by `script/build_india_places.py` from
 [countries-states-cities-database](https://github.com/dr5hn/countries-states-cities-database) (ODbL 1.0).
 Both need a credit line, which is on the Ride services page.
 
+## Sample accounts
+
+The sample organizer and riders (`…@sportride.test`) are for testing. Locally their password is
+`demo-password`. On the live site it comes from the `DEMO_PASSWORD` setting on Render (never from the
+code, which is public). Without that setting they get a random password nobody knows.
+

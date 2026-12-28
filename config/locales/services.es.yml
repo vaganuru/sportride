@@ -3,7 +3,7 @@ es:
   services:
     nav: Servicios
     title: Servicios de ruta
-    intro: Alojamientos, paradas para comer, mecánicos, alquiler de motos, gasolineras y ayuda médica para los moteros de ThumpNation. Datos de ejemplo para la demo.
+    intro: Alojamientos, paradas para comer, mecánicos, alquiler de motos, gasolineras y ayuda médica para los moteros de ThumpNation.
     filter: Filtrar por tipo
     all: Todos (%{n})
     map_label: Mapa de servicios

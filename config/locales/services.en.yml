@@ -3,7 +3,7 @@ en:
   services:
     nav: Services
     title: Ride services
-    intro: Places to stay, food stops, mechanics, rental shops, fuel and medical help for ThumpNation riders. Sample data for the demo.
+    intro: Places to stay, food stops, mechanics, rental shops, fuel and medical help for ThumpNation riders.
     filter: Filter by type
     all: All (%{n})
     map_label: Map of ride services
