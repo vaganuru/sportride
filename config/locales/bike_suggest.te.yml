@@ -1,0 +1,13 @@
+# Bike field: suggestion when a bike isn't recognised
+te:
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            bike_model:
+              unknown_bike_suggest: "ఈ బైక్ మాకు తెలియదు. మీ ఉద్దేశం %{suggestion} ఆ? లేదా “నా బైక్ జాబితాలో లేదు” టిక్ చేయండి."
+        crew_member:
+          attributes:
+            bike_model:
+              unknown_bike_suggest: "ఈ బైక్ మాకు తెలియదు. మీ ఉద్దేశం %{suggestion} ఆ? లేదా “నా బైక్ జాబితాలో లేదు” టిక్ చేయండి."

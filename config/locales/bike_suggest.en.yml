@@ -1,0 +1,13 @@
+# Bike field: suggestion when a bike isn't recognised
+en:
+  activerecord:
+    errors:
+      models:
+        user:
+          attributes:
+            bike_model:
+              unknown_bike_suggest: "isn't a bike we recognise. Did you mean %{suggestion}? Or tick “My bike isn't in the list”."
+        crew_member:
+          attributes:
+            bike_model:
+              unknown_bike_suggest: "isn't a bike we recognise. Did you mean %{suggestion}? Or tick “My bike isn't in the list”."

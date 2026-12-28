@@ -53,9 +53,10 @@ module BikeCatalog
 
   # Returns the tidy name, or nil when the make (or a unique model name) isn't recognised.
   def normalize(input)
-    text = input.to_s.squish
+    text = clean(input)
     return if text.blank? || text.length > 60 || text !~ /\A[[:alnum:] .'\-\/+]+\z/
 
+    text = fix_make_typo(text)
     lower = text.downcase
     exact = MODELS.find { |model| model.downcase == lower }
     return exact if exact
@@ -67,7 +68,13 @@ module BikeCatalog
       return nil if rest.empty? # a make alone isn't a bike: "RE" → which one?
 
       candidate = "#{make} #{tidy(rest)}"
-      return MODELS.find { |model| model.casecmp?(candidate) } || candidate
+      exact = MODELS.find { |model| model.casecmp?(candidate) }
+      return exact if exact
+
+      # One or two letters off a known model of that make ("Pulser" → Pulsar): use the known spelling.
+      close = MODELS.select { |model| model.start_with?("#{make} ") }
+                    .find { |model| distance(model.downcase, candidate.downcase) <= 2 }
+      return close || candidate
     end
 
     # A model name without the make, e.g. "Himalayan" or "390 Duke", when exactly one model matches.
@@ -75,15 +82,73 @@ module BikeCatalog
     matches.one? ? matches.first : nil
   end
 
+  # The closest known model, for "Did you mean …?" when nothing matched.
+  def suggestion(input)
+    lower = clean(input).downcase
+    return if lower.length < 3
+
+    score = lambda do |model|
+      full = model.downcase
+      short = full.delete_prefix("#{make_of(model).downcase} ")
+      prefixes = [ lower.length - 1, lower.length, lower.length + 1 ].map { |n| distance(short[0, n], lower) + 1 }
+      [ distance(full, lower), distance(short, lower), *prefixes ].min
+    end
+    best = MODELS.min_by(&score)
+    best if best && score.(best) <= [ 2, lower.length / 4 ].max
+  end
+
+  def make_of(model)
+    MAKES.keys.select { |make| model.start_with?("#{make} ") }.max_by(&:length).to_s
+  end
+
   # For "My bike isn't in the list": keep what the rider typed, as long as it looks like a bike name
   # (letters, maybe numbers, 3–60 characters) and isn't a make on its own.
   def acceptable_as_typed?(input)
-    text = input.to_s.squish
+    text = clean(input)
     text.length.between?(3, 60) && text.match?(/[[:alpha:]]/) && text.match?(/\A[[:alnum:] .'\-\/+]+\z/) &&
       ALIASES.none? { |alias_, _| text.casecmp?(alias_) }
   end
 
   private
+    # Phones add dashes and riders add brackets: "Royal Enfield – 411 (Scram)" → "Royal Enfield 411 Scram".
+    def clean(input)
+      input.to_s.unicode_normalize(:nfkc).tr("\u2010\u2011\u2012\u2013\u2014\u2015", "-")
+           .gsub(/[(),;:]/, " ").gsub(/\s+-\s+/, " ").squish
+    end
+
+    # "Royal Enfeild 411", "Kawasaky Ninja": a make spelled one or two letters off is still that make.
+    def fix_make_typo(text)
+      words = text.split(" ")
+      [ 2, 1 ].each do |n|
+        next if words.size < n
+
+        head = words.first(n).join(" ").downcase
+        next if head.length < 5 || ALIASES.any? { |alias_, _| alias_ == head }
+
+        alias_, = ALIASES.find { |a, _| a.length >= 5 && a.count(" ") == n - 1 && distance(a, head) <= (a.length >= 8 ? 2 : 1) }
+        return ([ alias_ ] + words.drop(n)).join(" ") if alias_
+      end
+      text
+    end
+
+    # Levenshtein distance, counting a swap of two neighbouring letters as one change.
+    def distance(a, b)
+      return b.length if a.empty?
+      return a.length if b.empty?
+
+      rows = Array.new(a.length + 1) { |i| Array.new(b.length + 1) { |j| i.zero? ? j : (j.zero? ? i : 0) } }
+      (1..a.length).each do |i|
+        (1..b.length).each do |j|
+          cost = a[i - 1] == b[j - 1] ? 0 : 1
+          rows[i][j] = [ rows[i - 1][j] + 1, rows[i][j - 1] + 1, rows[i - 1][j - 1] + cost ].min
+          if i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]
+            rows[i][j] = [ rows[i][j], rows[i - 2][j - 2] + 1 ].min
+          end
+        end
+      end
+      rows[a.length][b.length]
+    end
+
     # "classic 350" → "Classic 350", keeps codes like "NS200", "RC" and "GS" as typed in capitals.
     def tidy(rest)
       rest.split(" ").map { |word| word.match?(/\d/) || word.length <= 3 ? word.upcase : word.capitalize }.join(" ")

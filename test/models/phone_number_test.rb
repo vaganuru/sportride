@@ -65,3 +65,23 @@ class PlaceLookupTest < ActiveSupport::TestCase
     end
   end
 end
+
+class BikeCatalogForgivingTest < ActiveSupport::TestCase
+  test "small typos, dashes and brackets don't block a rider" do
+    assert_equal "Royal Enfield 411", BikeCatalog.normalize("Royal Enfield 411")
+    assert_equal "Royal Enfield 411", BikeCatalog.normalize("Royal Enfeild 411")
+    assert_equal "Royal Enfield 411", BikeCatalog.normalize("Royal Enfiled 411")
+    assert_equal "Royal Enfield 411", BikeCatalog.normalize("Royal Enfield \u2013 411")
+    assert_equal "Royal Enfield Scram 411", BikeCatalog.normalize("royal enfeild scram 411")
+    assert_equal "Kawasaki Ninja 650", BikeCatalog.normalize("Kawasaky Ninja 650")
+    assert_equal "Bajaj Pulsar NS200", BikeCatalog.normalize("Bajaj Pulser NS200")
+    assert_nil BikeCatalog.normalize("Royal Enfield") # a make alone still isn't a bike
+  end
+
+  test "an unrecognised bike gets a did-you-mean hint" do
+    user = User.new(bike_model: "Himalyan")
+    user.validate
+    message = user.errors[:bike_model].join
+    assert_match "Did you mean", message
+  end
+end

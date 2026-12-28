@@ -152,7 +152,10 @@ class User < ApplicationRecord
     end
 
     def bike_model_is_recognised
-      errors.add(:bike_model, :unknown_bike) if @bike_model_unknown
+      return unless @bike_model_unknown
+
+      suggestion = BikeCatalog.suggestion(bike_model)
+      errors.add(:bike_model, suggestion ? :unknown_bike_suggest : :unknown_bike, suggestion: suggestion)
     end
     # Ticking the box records consent. Unticking it later withdraws consent and clears the medical details;
     # details given without ticking it are not saved (the form says why).

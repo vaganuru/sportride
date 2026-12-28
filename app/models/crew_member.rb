@@ -70,7 +70,10 @@ class CrewMember < ApplicationRecord
     end
 
     def bike_model_is_recognised
-      errors.add(:bike_model, :unknown_bike) if @bike_model_unknown
+      return unless @bike_model_unknown
+
+      suggestion = BikeCatalog.suggestion(bike_model)
+      errors.add(:bike_model, suggestion ? :unknown_bike_suggest : :unknown_bike, suggestion: suggestion)
     end
 
     def emergency_contact_is_someone_else
