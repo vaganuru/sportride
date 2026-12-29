@@ -1,8 +1,15 @@
 require "test_helper"
-require "minitest/mock"
 require Rails.root.join("db/migrate/20261229190001_remove_sample_data")
 
 class RemoveSampleDataTest < ActiveSupport::TestCase
+  def as_live_site
+    original = Rails.env
+    Rails.env = "production"
+    yield
+  ensure
+    Rails.env = original
+  end
+
   test "removes only the sample rides, partners, accounts and gear" do
     real_ride = rides(:leh)
     sample_ride = Ride.create!(real_ride.attributes.except("id", "created_at", "updated_at").merge("title" => "Spring Lakes Loop"))
@@ -13,9 +20,7 @@ class RemoveSampleDataTest < ActiveSupport::TestCase
                                experience_level: "advanced", consent: true)
     gear = RentalItem.create!(kind: "toolkit", name: "Roadside toolkit", quantity: 2)
 
-    Rails.stub(:env, ActiveSupport::EnvironmentInquirer.new("production")) do
-      ActiveRecord::Migration.suppress_messages { RemoveSampleData.new.up }
-    end
+    as_live_site { ActiveRecord::Migration.suppress_messages { RemoveSampleData.new.up } }
 
     refute Ride.exists?(sample_ride.id)
     refute Partner.exists?(sample_partner.id)
