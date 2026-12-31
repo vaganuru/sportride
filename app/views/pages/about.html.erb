@@ -53,6 +53,18 @@
     </section>
   </div>
 
+  <section class="mt-10">
+    <h2 class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.founders_heading") %></h2>
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+      <% ["Bharatii Vanganuri", "Suresh Kumar Karanam"].each do |name| %>
+        <li class="card flex items-center gap-4">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-lg font-extrabold text-white" aria-hidden="true"><%= name.split.values_at(0, -1).map { |w| w[0] }.join %></span>
+          <span class="text-lg font-semibold text-ink"><%= name %></span>
+        </li>
+      <% end %>
+    </ul>
+  </section>
+
   <section class="mt-10 rounded-2xl border-2 border-saffron px-6 py-8 text-center">
     <p class="text-2xl font-extrabold [font-stretch:85%]"><%= t("about.tagline") %></p>
     <div class="mt-5 flex flex-wrap justify-center gap-3">

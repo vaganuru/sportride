@@ -7,9 +7,13 @@ class AboutPagesTest < ActionDispatch::IntegrationTest
     assert_match "motorcycle touring platform", response.body
     assert_match "Ride More. Plan Less. Ride with ThumpNation.", response.body
     assert_select "a[href='#{rides_path}']"
+    assert_select "h2", text: "Founders"
+    assert_match "Bharatii Vanganuri", response.body
+    assert_match "Suresh Kumar Karanam", response.body
     get about_path(locale: "te")
     assert_response :success
     assert_match "ThumpNation గురించి", response.body
+    assert_match "వ్యవస్థాపకులు", response.body
   end
 
   test "contact page shows only the details that are set" do
